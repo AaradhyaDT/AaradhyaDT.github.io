@@ -618,6 +618,8 @@
 
       stroke-linejoin: round;
 
+      transform-box: view-box;
+
       transform-origin: 155px 155px;
 
       transform: scale(0.64) rotate(-18deg);
@@ -639,6 +641,8 @@
     /* Dual Interlocking Lotus Rings */
 
     .lotus-ring {
+
+      transform-box: view-box;
 
       transform-origin: 155px 155px;
 
@@ -673,6 +677,8 @@
     /* Individual Lotus Blades: synchronized per-petal cascade matching badge motion */
 
     .lotus-blade {
+
+      transform-box: view-box;
 
       transform-origin: 155px 155px;
 
@@ -794,9 +800,7 @@
 
       fill: none;
 
-      stroke: rgba(212, 168, 90, 0.5);
-
-      stroke-width: 1.3;
+      stroke: none;
 
     }
 
@@ -869,11 +873,17 @@
 
     .hero-portrait-stage {
 
-      position: relative;
+      position: absolute;
 
-      width: 196px;
+      left: 50%;
 
-      height: 196px;
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+      width: calc(194 / 310 * 100%);
+
+      height: calc(194 / 310 * 100%);
 
       box-sizing: border-box;
 
@@ -887,7 +897,7 @@
 
       background: var(--bg2);
 
-      box-shadow: var(--lotus-portrait-rest, 0 8px 24px -6px rgba(0, 0, 0, 0.45));
+      box-shadow: 0 0 0 1.5px var(--bg2), 0 0 0 2.8px var(--lotus-core-ring-color, rgba(212, 168, 90, 0.5)), var(--lotus-portrait-rest, 0 8px 24px -6px rgba(0, 0, 0, 0.45));
 
       z-index: 10;
 
@@ -1153,7 +1163,7 @@
 
       border-color: var(--accent);
 
-      box-shadow: var(--lotus-portrait-active, 0 10px 30px -4px rgba(0, 0, 0, 0.55), 0 0 22px -2px rgba(212, 168, 90, 0.35));
+      box-shadow: 0 0 0 1.5px var(--bg2), 0 0 0 2.8px var(--lotus-core-ring-color, rgba(212, 168, 90, 0.5)), var(--lotus-portrait-active, 0 10px 30px -4px rgba(0, 0, 0, 0.55), 0 0 22px -2px rgba(212, 168, 90, 0.35));
 
     }
 
@@ -1212,6 +1222,7 @@
     html[data-theme="light"] .status-card {
       --lotus-shadow-rest: drop-shadow(0 2px 3px rgba(99, 72, 30, 0.12));
       --lotus-shadow-active: drop-shadow(0 3px 5px rgba(99, 72, 30, 0.18));
+      --lotus-core-ring-color: rgba(139, 93, 25, 0.55);
       --lotus-portrait-rest: 0 3px 12px rgba(32, 30, 25, 0.12);
       --lotus-portrait-active: 0 4px 16px rgba(32, 30, 25, 0.16);
     }
@@ -1229,7 +1240,6 @@
       fill: rgba(227, 244, 255, 0.2);
       stroke: #32678a;
     }
-    html[data-theme="light"] .lotus-core-ring { stroke: rgba(139, 93, 25, 0.55); }
     html[data-theme="light"] .hero-star-stage .hero-portrait-stage {
       background: var(--bg2);
       border-color: #9b6a1d;
@@ -1264,14 +1274,6 @@
       .hero-star-stage {
 
         width: 280px;
-
-      }
-
-      .hero-portrait-stage {
-
-        width: 176px;
-
-        height: 176px;
 
       }
 
@@ -3735,7 +3737,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v59.1).</span><br />
+              (v59.2).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 
