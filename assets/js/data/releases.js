@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v59.2",
-    date: "2026-11-20",
-    sha: "42c45352b47a41d61d33f4a1b8daa61ea9db7871",
-    title: "bind Shift+2 view toggle, unhide keymap, and add 2-layer docs",
+    date: "2026-11-28",
+    sha: "e648568b8278e9be328e93cf3494d13bd339d516",
+    title: "lock portrait ring concentricity and SVG view-box origins",
     highlights: []
   },
   {
