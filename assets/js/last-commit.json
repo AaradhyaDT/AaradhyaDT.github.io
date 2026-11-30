@@ -1,6 +1,6 @@
 {
-  "sha": "e648568b8278e9be328e93cf3494d13bd339d516",
-  "shortSha": "e648568",
-  "date": "2026-11-28T16:59:21+05:45",
-  "message": "fix(hero): lock portrait ring concentricity and SVG view-box origins"
+  "sha": "7aae4da48a7819be4d2c6287e03ffcb1184fd396",
+  "shortSha": "7aae4da",
+  "date": "2026-11-30T21:01:28+05:45",
+  "message": "feat(projects): link BiasAperture web portal on p-025"
 }

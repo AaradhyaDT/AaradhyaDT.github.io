@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v59.3",
-    date: "2026-11-28",
-    sha: "e648568b8278e9be328e93cf3494d13bd339d516",
-    title: "lock portrait ring concentricity and SVG view-box origins",
+    date: "2026-11-30",
+    sha: "7aae4da48a7819be4d2c6287e03ffcb1184fd396",
+    title: "link BiasAperture web portal on p-025",
     highlights: []
   },
   {
