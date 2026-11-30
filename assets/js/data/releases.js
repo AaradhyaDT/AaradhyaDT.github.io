@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v59.2",
+    version: "v59.3",
     date: "2026-11-28",
     sha: "e648568b8278e9be328e93cf3494d13bd339d516",
     title: "lock portrait ring concentricity and SVG view-box origins",
