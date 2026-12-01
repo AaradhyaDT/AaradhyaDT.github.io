@@ -1,6 +1,6 @@
 {
-  "sha": "7aae4da48a7819be4d2c6287e03ffcb1184fd396",
-  "shortSha": "7aae4da",
-  "date": "2026-11-30T21:01:28+05:45",
-  "message": "feat(projects): link BiasAperture web portal on p-025"
+  "sha": "f055a7c48c864424fdfb4f0132be4b10528cf51d",
+  "shortSha": "f055a7c",
+  "date": "2026-12-01T14:52:25+05:45",
+  "message": "feat(ui): add semantic focus rings, editorial prose rhythm, and native details accordions (#66) (#67)"
 }
