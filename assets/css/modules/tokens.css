@@ -77,6 +77,19 @@
   --section-pad-y: 5.5rem;
   --section-pad-x: 3rem;
   --section-separator-gap: var(--section-pad-y);
+  /* ── Per-Region Semantic Focus Rings ── */
+  --focus-ring-default: 0 0 0 2px var(--bg), 0 0 0 5px var(--accent-a45);
+  --focus-ring-error: 0 0 0 2px var(--bg), 0 0 0 5px var(--glow-red-a35);
+  --focus-ring-nav: 0 0 0 2px var(--bg), 0 0 0 5px var(--glow-teal-a35);
+  /* ── Editorial Prose Rhythm & Tapered Rules ── */
+  --prose-block-gap: 1.5rem;
+  --prose-after-heading-gap: 0.875rem;
+  --prose-h2-gap: 3rem;
+  --prose-h3-gap: 2rem;
+  --prose-list-gap: 0.75rem;
+  --prose-nested-gap: 0.5rem;
+  --prose-rule-offset: 1.5rem;
+  --prose-rule-line: linear-gradient(90deg, rgba(238, 234, 226, 0) 0%, rgba(238, 234, 226, 0.22) 12%, rgba(238, 234, 226, 0.22) 88%, rgba(238, 234, 226, 0) 100%);
   /* Theme-invariant decorative glow */
   --glow-gold: #d4a85a;
   --glow-gold-a18: rgba(212, 168, 90, 0.18);
@@ -140,6 +153,10 @@ html[data-theme="light"] {
   --glow-violet-a35: rgba(124, 58, 237, 0.25);
   --glow-coral: #ea580c;
   --glow-coral-a35: rgba(234, 88, 12, 0.25);
+  --focus-ring-default: 0 0 0 2px var(--bg), 0 0 0 5px var(--accent-a40);
+  --focus-ring-error: 0 0 0 2px var(--bg), 0 0 0 5px var(--glow-red-a35);
+  --focus-ring-nav: 0 0 0 2px var(--bg), 0 0 0 5px rgba(13, 148, 136, 0.35);
+  --prose-rule-line: linear-gradient(90deg, rgba(31, 27, 22, 0) 0%, rgba(31, 27, 22, 0.18) 12%, rgba(31, 27, 22, 0.18) 88%, rgba(31, 27, 22, 0) 100%);
 }
 
 /* ── Dynamic Accent Color Themes ───────────────────────────── */

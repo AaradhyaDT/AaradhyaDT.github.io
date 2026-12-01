@@ -2658,3 +2658,160 @@ html[data-theme="light"] .shortcuts-modal-card::before {
 .cds-squish:active {
   transform: scale(0.96) !important;
 }
+
+/* ── Editorial Prose Rhythm & Tapered Hairlines ─────────── */
+.editorial-prose {
+  max-width: 65ch;
+  line-height: 1.7;
+}
+
+.editorial-prose > * + * {
+  margin-top: var(--prose-block-gap, 1.5rem);
+}
+
+.editorial-prose > * + h2 {
+  margin-top: var(--prose-h2-gap, 3rem);
+}
+
+.editorial-prose > * + h3 {
+  margin-top: var(--prose-h3-gap, 2rem);
+}
+
+.editorial-prose > h2 + *,
+.editorial-prose > h3 + * {
+  margin-top: var(--prose-after-heading-gap, 0.875rem);
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prose-list-gap, 0.75rem);
+  padding-left: 1.35rem;
+}
+
+.editorial-prose li > ul,
+.editorial-prose li > ol {
+  margin-top: var(--prose-nested-gap, 0.5rem);
+  gap: var(--prose-nested-gap, 0.5rem);
+}
+
+.editorial-prose hr {
+  height: 1px;
+  border: 0;
+  margin-top: var(--prose-h2-gap, 3rem);
+  background: var(--prose-rule-line);
+}
+
+.editorial-prose h2:not(:first-child),
+.editorial-prose h3:not(:first-child) {
+  position: relative;
+  padding-top: var(--prose-rule-offset, 1.5rem);
+}
+
+.editorial-prose h2:not(:first-child)::before,
+.editorial-prose h3:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--prose-rule-line);
+}
+
+/* ── Zero-JS Native <details> Spec Accordions ───────────── */
+.editorial-accordion {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+
+.editorial-accordion[open] {
+  border-color: var(--accent-a40);
+  box-shadow: var(--card-shadow);
+}
+
+.editorial-accordion > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+  color: var(--heading);
+  cursor: pointer;
+  user-select: none;
+  background: var(--glass-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.editorial-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.editorial-accordion > summary::marker {
+  content: "";
+}
+
+.editorial-accordion > summary:hover {
+  background: var(--accent-a07);
+}
+
+.editorial-accordion > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.editorial-accordion[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-accordion[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.editorial-accordion-body {
+  padding: 1rem 1.25rem 1.25rem;
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.editorial-accordion[open] > .editorial-accordion-body {
+  animation: editorialAccordionExpand 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes editorialAccordionExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme="light"] .editorial-accordion {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="light"] .editorial-accordion[open] {
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-accordion[open] > .editorial-accordion-body {
+    animation: none;
+  }
+}
