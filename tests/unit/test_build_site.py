@@ -33,7 +33,7 @@ class BuildSiteTests(unittest.TestCase):
     def test_runtime_selection(self):
         for path in ("index.html", "google123.html", "sw.js", "site.webmanifest",
                      "assets/images/branding/nepal-flag.svg", "assets/js/data/graph-data.js",
-                     "data/quantitative-claims.json"):
+                     "data/quantitative-claims.json", "WinGovernor/index.html"):
             self.assertTrue(BUILD.is_public(path), path)
         for path in ("AGENTS.md", "chat_history/private.md", "graphify-out/graph.json",
                      "clean_codebase_payload.txt", "dev-logs/export.md", "scripts/tool.py",
