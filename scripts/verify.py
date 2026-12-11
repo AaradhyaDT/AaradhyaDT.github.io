@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 verify.py — comprehensive structural integrity checker for
-aaradhyadt.github.io (v59.3)
+aaradhyadt.github.io (v59.4)
 
 26 check categories covering HTML structure, cross-page links, asset
 references, JS syntax, JS unit tests, CSP integrity, JS runtime safety,
@@ -1426,7 +1426,7 @@ def main():
     args = parser.parse_args()
 
     print(bold("=" * 60))
-    print(bold("  Portfolio Site Verification Suite (v59.3)"))
+    print(bold("  Portfolio Site Verification Suite (v59.4)"))
     print(bold("=" * 60))
     print()
 
