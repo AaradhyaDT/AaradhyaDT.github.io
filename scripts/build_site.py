@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_ROOT_FILES = {
     "site.webmanifest", "robots.txt", "sitemap.xml", "sw.js",
     "llms.txt", "llms-full.txt",
+    "WinGovernor/index.html",
 }
 PUBLIC_DATA_FILES = {
     "data/ecosystem.json", "data/output-captures.json",

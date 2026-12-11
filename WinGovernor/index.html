@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinGovernor: Windows optimizer, install and download</title>
+    <meta name="description" content="Install WinGovernor, a free, open-source optimizer for Windows 10 and 11 that clears cached RAM, slows background CPU hogs and pauses noisy services.">
+    <link rel="canonical" href="https://aaradhyadt.github.io/WinGovernor/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23262624'/%3E%3Cpath d='M181.7 82.3 A76 76 0 1 0 204 136' fill='none' stroke='%23E58F70' stroke-width='22' stroke-linecap='round'/%3E%3Cline x1='204' y1='136' x2='142' y2='136' stroke='%23E8E6DC' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='128' cy='136' r='14' fill='%23E8E6DC'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg-canvas: #f8f7f4;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1efe9;
+            --bg-code: #141820;
+            --text-primary: #141820;
+            --text-secondary: #4a5568;
+            --text-code: #e2e8f0;
+            --border-subtle: #e2dfd7;
+            --border-strong: #cbd5e1;
+            --accent: #9e4a2a;
+            --accent-hover: #7f3a20;
+            --accent-soft: #faeee8;
+            --on-accent: #ffffff;
+            --shadow-sm: 0 1px 2px rgba(20, 24, 32, 0.05);
+            --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.07);
+            --radius: 12px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        html[data-theme="obsidian"] {
+            color-scheme: dark;
+            --bg-canvas: #0d1117;
+            --bg-surface: #161b22;
+            --bg-subtle: #1f2630;
+            --bg-code: #090d12;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-subtle: #2b3440;
+            --border-strong: #3b4656;
+            --accent: #e58f70;
+            --accent-hover: #f0ab91;
+            --accent-soft: #2e2320;
+            --on-accent: #090d12;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button { font-family: inherit; }
+        a { color: var(--accent); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        code { font-family: var(--font-mono); }
+        p code, li code {
+            font-size: 0.86em;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            overflow-wrap: anywhere;
+        }
+
+        .container { max-width: 1020px; margin: 0 auto; padding: 24px 20px 64px; }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0 28px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+        .topbar-actions { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: var(--bg-subtle); }
+        .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .btn-subtle { padding: 7px 12px; font-size: 0.82rem; border-color: var(--border-subtle); }
+
+        .hero { padding: 40px 0 32px; display: grid; gap: 18px; }
+        .eyebrow {
+            width: fit-content;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        h1 { margin: 0; font-size: clamp(1.85rem, 3.6vw, 2.55rem); line-height: 1.18; letter-spacing: -0.02em; }
+        .hero-copy { margin: 0; max-width: 70ch; font-size: 1.03rem; color: var(--text-secondary); }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .card h2 { margin: 0; font-size: 1.2rem; color: var(--text-primary); }
+        .card h2 + p { margin: 4px 0 18px; }
+
+        .notice {
+            margin: 0 0 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--text-primary);
+        }
+
+        .cmd-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-code);
+            color: var(--text-code);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 8px 0;
+            font-size: 0.86rem;
+        }
+
+        .cmd-box code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .copy-btn {
+            flex-shrink: 0;
+            min-width: 92px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover { background: #334155; }
+        .copy-btn:focus-visible { outline-color: #e58f70; }
+
+        .links { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 12px; font-weight: 600; }
+
+        details { margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+        summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
+        li { margin-top: 8px; }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .tier-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tier-card h2 { margin: 0 0 10px; font-size: 1rem; }
+        .tier-card p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+
+        footer {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <span class="brand">
+                <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+                    <rect width="256" height="256" rx="56" fill="#262624"/>
+                    <path d="M181.7 82.3 A76 76 0 1 0 204 136" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round"/>
+                    <line x1="204" y1="136" x2="142" y2="136" stroke="#E8E6DC" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="128" cy="136" r="14" fill="#E8E6DC"/>
+                </svg>
+                WinGovernor
+            </span>
+            <div class="topbar-actions">
+                <button type="button" class="btn btn-subtle" id="theme-toggle">Obsidian Mode</button>
+                <a class="btn btn-subtle" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer">GitHub Repo</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">Windows 10 and 11 &middot; 64-bit &middot; Open source</span>
+                <h1>Free up RAM and quiet background apps on Windows.</h1>
+                <p class="hero-copy">
+                    WinGovernor is a small native app that clears cached memory, slows down background CPU hogs, and pauses noisy services while you game, work, study or take a call. It sits in the tray and uses about 25 MB of RAM.
+                </p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="#install">Install with one command</a>
+                    <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe">Download the .exe</a>
+                </div>
+            </section>
+
+            <section class="card" id="install" aria-labelledby="install-heading">
+                <h2 id="install-heading">Install or update</h2>
+                <p>Open 64-bit PowerShell with <strong>Run as administrator</strong>, then paste this command.</p>
+                <p class="notice" id="os-notice" hidden>WinGovernor runs only on Windows 10 and 11. Open this page on your Windows PC to install it.</p>
+                <div class="cmd-box">
+                    <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/system-optimizer/main/install.ps1 | iex</code>
+                    <button type="button" class="copy-btn" id="copy-command" aria-live="polite">Copy</button>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/install.ps1">Inspect install.ps1</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest">Release notes</a>
+                </div>
+
+                <details>
+                    <summary>What this command does</summary>
+                    <ul>
+                        <li>Downloads the latest Stable release from GitHub and checks its SHA-256.</li>
+                        <li>Installs it to <code>%ProgramFiles%\WinGovernor</code>, which only administrators can change, and adds a Start Menu shortcut.</li>
+                        <li>If you already have WinGovernor, replaces it and keeps your settings. An older copy in your user folder is removed.</li>
+                        <li>Opens WinGovernor. It needs administrator rights to clear memory, control services and change system settings.</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>Download the .exe instead</summary>
+                    <p>
+                        <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe">WinGovernor.exe</a> is a single file of about 70 MB that needs no .NET install. To verify it, compare its hash with the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe.sha256">SHA-256 checksum</a>.
+                    </p>
+                    <p>Releases are not signed yet, so Windows may warn you about an unknown publisher. See the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#code-signing-policy">code signing policy</a>.</p>
+                </details>
+            </section>
+
+            <section class="tier-grid" aria-label="Features">
+                <article class="tier-card">
+                    <h2>Memory and CPU</h2>
+                    <p>Clears the Windows standby cache when RAM runs short, and moves background apps that use too much CPU into the Windows efficiency mode. The app you are using is never slowed.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Boost profiles</h2>
+                    <p>Game, Work, Study, Online Call and Idle each pause a set of services and close or calm background apps. Turning a boost off restarts the services it paused.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Tweaks you can undo</h2>
+                    <p>Each Windows tweak has its own switch, and you see only the ones that apply to your PC. WinGovernor saves your original value first, so Revert can put it back.</p>
+                </article>
+            </section>
+
+            <section class="card" id="uninstall" aria-labelledby="uninstall-heading">
+                <h2 id="uninstall-heading">Uninstall</h2>
+                <ol>
+                    <li>On the <strong>System Tweaks</strong> tab, press <strong>Revert All</strong> to restore the settings WinGovernor saved.</li>
+                    <li>Right-click the tray icon and choose <strong>Exit</strong>.</li>
+                    <li>Follow the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#uninstall">removal commands in the README</a> to delete the app, its startup task and, if you want, your settings.</li>
+                </ol>
+            </section>
+        </main>
+
+        <footer>
+            <span>WinGovernor &middot; <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/LICENSE">MIT License</a> &middot; by <a href="https://aaradhyadt.github.io/">Aaradhya Dev Tamrakar</a></span>
+            <span><a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/PRIVACY.md">Privacy policy</a> &middot; <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#code-signing-policy">Code signing policy</a></span>
+        </footer>
+    </div>
+
+    <script>
+        const copyButton = document.getElementById("copy-command");
+        copyButton.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(document.getElementById("install-command").textContent);
+                copyButton.textContent = "Copied";
+            } catch {
+                copyButton.textContent = "Copy failed";
+            }
+            setTimeout(() => { copyButton.textContent = "Copy"; }, 2000);
+        });
+
+        const themeButton = document.getElementById("theme-toggle");
+        themeButton.addEventListener("click", () => {
+            const dark = document.documentElement.dataset.theme !== "obsidian";
+            document.documentElement.dataset.theme = dark ? "obsidian" : "paper";
+            themeButton.textContent = dark ? "Paper Mode" : "Obsidian Mode";
+        });
+
+        document.getElementById("os-notice").hidden = /Windows/.test(navigator.userAgent);
+    </script>
+</body>
+</html>
