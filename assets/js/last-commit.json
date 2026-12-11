@@ -1,6 +1,6 @@
 {
-  "sha": "ddda826b826caabcf8832d623911dea432ea1164",
-  "shortSha": "ddda826",
-  "date": "2026-12-11T17:20:22+05:45",
-  "message": "feat(wingovernor): animate the logo and add keyboard shortcuts (#70) (#71)"
+  "sha": "a468b675454ba8592fb8cb95e057fae412d3dcb7",
+  "shortSha": "a468b67",
+  "date": "2026-12-11T21:49:33+05:45",
+  "message": "docs(wingovernor): add PowerShell SHA-256 verification command (#129) (#72)"
 }
