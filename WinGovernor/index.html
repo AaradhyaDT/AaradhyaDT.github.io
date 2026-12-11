@@ -83,7 +83,14 @@
             flex-wrap: wrap;
         }
 
-        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+        /* Sweeps along the dial, from the needle's resting end to the other. */
+        .needle { transform-origin: 128px 136px; transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1); }
+        .brand:hover .needle, .brand:focus-visible .needle { transform: rotate(315deg); }
+        @media (prefers-reduced-motion: reduce) {
+            .needle { transition: none; }
+            .brand:hover .needle, .brand:focus-visible .needle { transform: none; }
+        }
         .topbar-actions { display: inline-flex; gap: 10px; flex-wrap: wrap; }
 
         .btn {
@@ -198,6 +205,31 @@
         .tier-card h2 { margin: 0 0 10px; font-size: 1rem; }
         .tier-card p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
 
+        dialog {
+            width: min(420px, calc(100% - 40px));
+            padding: 20px 24px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        dialog::backdrop { background: rgba(9, 13, 18, 0.6); }
+        .dialog-head, .shortcut { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .dialog-head h2 { margin: 0; font-size: 1.1rem; }
+        .shortcuts { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.9rem; }
+        kbd {
+            min-width: 28px;
+            padding: 2px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
         footer {
             margin-top: 36px;
             padding-top: 18px;
@@ -214,17 +246,18 @@
 <body>
     <div class="container">
         <header class="topbar">
-            <span class="brand">
+            <a class="brand" href="./">
                 <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
                     <rect width="256" height="256" rx="56" fill="#262624"/>
                     <path d="M181.7 82.3 A76 76 0 1 0 204 136" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round"/>
-                    <line x1="204" y1="136" x2="142" y2="136" stroke="#E8E6DC" stroke-width="10" stroke-linecap="round"/>
+                    <line class="needle" x1="204" y1="136" x2="142" y2="136" stroke="#E8E6DC" stroke-width="10" stroke-linecap="round"/>
                     <circle cx="128" cy="136" r="14" fill="#E8E6DC"/>
                 </svg>
                 WinGovernor
-            </span>
+            </a>
             <div class="topbar-actions">
-                <button type="button" class="btn btn-subtle" id="theme-toggle">Obsidian Mode</button>
+                <button type="button" class="btn btn-subtle" id="shortcuts-open" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-keyshortcuts="?">?</button>
+                <button type="button" class="btn btn-subtle" id="theme-toggle" title="Switch theme (0)" aria-keyshortcuts="0">Obsidian Mode</button>
                 <a class="btn btn-subtle" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer">GitHub Repo</a>
             </div>
         </header>
@@ -238,7 +271,7 @@
                 </p>
                 <div class="hero-ctas">
                     <a class="btn btn-primary" href="#install">Install with one command</a>
-                    <a class="btn" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe">Download the .exe</a>
+                    <a class="btn" id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download the .exe</a>
                 </div>
             </section>
 
@@ -248,7 +281,7 @@
                 <p class="notice" id="os-notice" hidden>WinGovernor runs only on Windows 10 and 11. Open this page on your Windows PC to install it.</p>
                 <div class="cmd-box">
                     <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/system-optimizer/main/install.ps1 | iex</code>
-                    <button type="button" class="copy-btn" id="copy-command" aria-live="polite">Copy</button>
+                    <button type="button" class="copy-btn" id="copy-command" aria-live="polite" title="Copy install command (c)" aria-keyshortcuts="c">Copy</button>
                 </div>
                 <div class="links">
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/install.ps1">Inspect install.ps1</a>
@@ -304,6 +337,19 @@
         </footer>
     </div>
 
+    <dialog id="shortcuts" closedby="any" aria-labelledby="shortcuts-heading">
+        <div class="dialog-head">
+            <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+            <form method="dialog"><button class="btn btn-subtle" aria-label="Close shortcuts">Esc</button></form>
+        </div>
+        <ul class="shortcuts">
+            <li class="shortcut"><span>Switch Paper / Obsidian theme</span><kbd>0</kbd></li>
+            <li class="shortcut"><span>Copy install command</span><kbd>c</kbd></li>
+            <li class="shortcut"><span>Download the .exe</span><kbd>d</kbd></li>
+            <li class="shortcut"><span>Show or hide this list</span><kbd>?</kbd></li>
+        </ul>
+    </dialog>
+
     <script>
         const copyButton = document.getElementById("copy-command");
         copyButton.addEventListener("click", async () => {
@@ -321,6 +367,17 @@
             const dark = document.documentElement.dataset.theme !== "obsidian";
             document.documentElement.dataset.theme = dark ? "obsidian" : "paper";
             themeButton.textContent = dark ? "Paper Mode" : "Obsidian Mode";
+        });
+
+        const shortcuts = document.getElementById("shortcuts");
+        const toggleShortcuts = () => shortcuts.open ? shortcuts.close() : shortcuts.showModal();
+        document.getElementById("shortcuts-open").addEventListener("click", toggleShortcuts);
+
+        const buttonForKey = { "0": themeButton, c: copyButton, d: document.getElementById("download") };
+        document.addEventListener("keydown", (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+            if (event.key === "?") toggleShortcuts();
+            else if (!shortcuts.open) buttonForKey[event.key.toLowerCase()]?.click();
         });
 
         document.getElementById("os-notice").hidden = /Windows/.test(navigator.userAgent);
