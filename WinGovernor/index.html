@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinGovernor: Windows optimizer, install and download</title>
-    <meta name="description" content="Install WinGovernor, a free, open-source optimizer for Windows 10 and 11 that clears cached RAM, slows background CPU hogs and pauses noisy services.">
+    <title>WinGovernor downloads for Windows, Linux and macOS</title>
+    <meta name="description" content="Install the WinGovernor desktop optimizer on Windows x64 or run read-only memory diagnostics on Ubuntu and Apple Silicon macOS.">
     <link rel="canonical" href="https://aaradhyadt.github.io/WinGovernor/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23262624'/%3E%3Cpath d='M181.7 82.3 A76 76 0 1 0 204 136' fill='none' stroke='%23E58F70' stroke-width='22' stroke-linecap='round'/%3E%3Cline x1='204' y1='136' x2='142' y2='136' stroke='%23E8E6DC' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='128' cy='136' r='14' fill='%23E8E6DC'/%3E%3C/svg%3E">
     <style>
@@ -144,14 +144,6 @@
         .card h2 { margin: 0; font-size: 1.2rem; color: var(--text-primary); }
         .card h2 + p { margin: 4px 0 18px; }
 
-        .notice {
-            margin: 0 0 14px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            background: var(--accent-soft);
-            color: var(--text-primary);
-        }
-
         .cmd-box {
             display: flex;
             align-items: center;
@@ -264,26 +256,27 @@
 
         <main>
             <section class="hero">
-                <span class="eyebrow">Windows 10 and 11 &middot; 64-bit &middot; Open source</span>
-                <h1>Free up RAM and quiet background apps on Windows.</h1>
+                <span class="eyebrow">Windows 10/11 &middot; Ubuntu 24.04 &middot; macOS 15+</span>
+                <h1>Get WinGovernor for your OS.</h1>
                 <p class="hero-copy">
-                    WinGovernor is a small native app that clears cached memory, slows down background CPU hogs, and pauses noisy services while you game, work, study or take a call. It sits in the tray and uses about 25 MB of RAM.
+                    The Windows desktop app clears cached memory, throttles background CPU use, and pauses selected services. Linux and macOS have read-only memory diagnostics you run from a terminal.
                 </p>
-                <div class="hero-ctas">
-                    <a class="btn btn-primary" href="#install">Install with one command</a>
-                    <a class="btn" id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download the .exe</a>
-                </div>
+                <nav class="hero-ctas" aria-label="Choose your operating system">
+                    <a class="btn btn-primary" href="#install">Windows</a>
+                    <a class="btn" href="#linux">Linux</a>
+                    <a class="btn" href="#macos">macOS</a>
+                </nav>
             </section>
 
             <section class="card" id="install" aria-labelledby="install-heading">
-                <h2 id="install-heading">Install or update</h2>
-                <p>Open 64-bit PowerShell with <strong>Run as administrator</strong>, then paste this command.</p>
-                <p class="notice" id="os-notice" hidden>WinGovernor runs only on Windows 10 and 11. Open this page on your Windows PC to install it.</p>
+                <h2 id="install-heading">Windows desktop app</h2>
+                <p>For x64 PCs running Windows 10 version 1607 or later, or Windows 11. To install or update to the latest stable release, open 64-bit PowerShell with <strong>Run as administrator</strong>, then paste this command.</p>
                 <div class="cmd-box">
                     <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/system-optimizer/main/install.ps1 | iex</code>
                     <button type="button" class="copy-btn" id="copy-command" aria-live="polite" title="Copy install command (c)" aria-keyshortcuts="c">Copy</button>
                 </div>
                 <div class="links">
+                    <a id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download WinGovernor.exe</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/install.ps1">Inspect install.ps1</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest">Release notes</a>
                 </div>
@@ -293,7 +286,7 @@
                     <ul>
                         <li>Downloads the latest Stable release from GitHub and checks its SHA-256.</li>
                         <li>Installs it to <code>%ProgramFiles%\WinGovernor</code>, which only administrators can change, and adds a Start Menu shortcut.</li>
-                        <li>If you already have WinGovernor, replaces it and keeps your settings. An older copy in your user folder is removed.</li>
+                        <li>Updates an existing installation and keeps your settings. If you have a legacy copy in your user folder, the installer migrates its shortcuts and attempts to remove the old files.</li>
                         <li>Opens WinGovernor. It needs administrator rights to clear memory, control services and change system settings.</li>
                     </ul>
                 </details>
@@ -307,10 +300,10 @@
                 </details>
             </section>
 
-            <section class="tier-grid" aria-label="Features">
+            <section class="tier-grid" aria-label="Windows desktop features">
                 <article class="tier-card">
                     <h2>Memory and CPU</h2>
-                    <p>Clears the Windows standby cache when RAM runs short, and moves background apps that use too much CPU into the Windows efficiency mode. The app you are using is never slowed.</p>
+                    <p>Clears the Windows standby cache when RAM runs short and applies Windows efficiency mode to eligible background apps using too much CPU.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Boost profiles</h2>
@@ -323,12 +316,40 @@
             </section>
 
             <section class="card" id="uninstall" aria-labelledby="uninstall-heading">
-                <h2 id="uninstall-heading">Uninstall</h2>
-                <ol>
-                    <li>On the <strong>System Tweaks</strong> tab, press <strong>Revert All</strong> to restore the settings WinGovernor saved.</li>
-                    <li>Right-click the tray icon and choose <strong>Exit</strong>.</li>
-                    <li>Follow the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#uninstall">removal commands in the README</a> to delete the app, its startup task and, if you want, your settings.</li>
-                </ol>
+                <h2 id="uninstall-heading">Uninstall on Windows</h2>
+                <p>Open <strong>Programs and Features</strong> in Control Panel, select WinGovernor, and choose <strong>Uninstall</strong>. You can choose whether to restore saved Windows settings and remove WinGovernor's preferences and logs.</p>
+                <p>If the entry is missing, follow the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#uninstall">manual uninstall steps</a>.</p>
+            </section>
+
+            <section class="card" id="linux" aria-labelledby="linux-heading">
+                <h2 id="linux-heading">Linux diagnostics preview</h2>
+                <p>Standalone terminal tool for Ubuntu 24.04 x64 and Arm64. Reports physical and available memory, swap usage, and kernel memory pressure as JSON. Run it as your regular user.</p>
+                <div class="links">
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/download/diagnostics-linux-v0.1.0/WinGovernor.Diagnostics-linux-x64.tar.gz">Download Linux x64</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/download/diagnostics-linux-v0.1.0/WinGovernor.Diagnostics-linux-x64.tar.gz.sha256">Linux x64 SHA-256</a>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/download/diagnostics-linux-v0.1.0/WinGovernor.Diagnostics-linux-arm64.tar.gz">Download Linux Arm64</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/download/diagnostics-linux-v0.1.0/WinGovernor.Diagnostics-linux-arm64.tar.gz.sha256">Linux Arm64 SHA-256</a>
+                </div>
+                <details>
+                    <summary>Verify, extract, and run</summary>
+                    <p>Save the archive and its checksum in the same folder. On Arm64, use <code>linux-arm64</code> in the first two commands.</p>
+                    <pre class="cmd-box"><code>sha256sum --check WinGovernor.Diagnostics-linux-x64.tar.gz.sha256
+tar -xzf WinGovernor.Diagnostics-linux-x64.tar.gz
+./WinGovernor.Diagnostics memory --json</code></pre>
+                </details>
+            </section>
+
+            <section class="card" id="macos" aria-labelledby="macos-heading">
+                <h2 id="macos-heading">macOS diagnostics source preview</h2>
+                <p>For Apple Silicon on macOS 15 or later. Reports physical memory, swap used, and memory occupied by compressed pages as JSON.</p>
+                <div class="links">
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/archive/refs/tags/diagnostics-macos-v0.1.0.tar.gz">Download macOS source archive</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/tag/diagnostics-macos-v0.1.0">macOS release notes</a>
+                </div>
+                <p>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">Arm64 .NET 10 SDK</a>, extract the source, and run this command as your regular user from the extracted folder.</p>
+                <pre class="cmd-box"><code>dotnet run --project tools/WinGovernor.Diagnostics -c Release -- memory --json</code></pre>
             </section>
         </main>
 
@@ -345,8 +366,8 @@
         </div>
         <ul class="shortcuts">
             <li class="shortcut"><span>Switch Paper / Obsidian theme</span><kbd>0</kbd></li>
-            <li class="shortcut"><span>Copy install command</span><kbd>c</kbd></li>
-            <li class="shortcut"><span>Download the .exe</span><kbd>d</kbd></li>
+            <li class="shortcut"><span>Copy Windows install command</span><kbd>c</kbd></li>
+            <li class="shortcut"><span>Download Windows .exe</span><kbd>d</kbd></li>
             <li class="shortcut"><span>Show or hide this list</span><kbd>?</kbd></li>
         </ul>
     </dialog>
@@ -362,7 +383,6 @@
             }
             setTimeout(() => { copyButton.textContent = "Copy"; }, 2000);
         });
-
         const themeButton = document.getElementById("theme-toggle");
         themeButton.addEventListener("click", () => {
             const dark = document.documentElement.dataset.theme !== "obsidian";
@@ -381,7 +401,6 @@
             else if (!shortcuts.open) buttonForKey[event.key.toLowerCase()]?.click();
         });
 
-        document.getElementById("os-notice").hidden = /Windows/.test(navigator.userAgent);
     </script>
 </body>
 </html>
