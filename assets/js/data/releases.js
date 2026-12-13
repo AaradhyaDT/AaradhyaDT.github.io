@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v59.5",
-    date: "2026-12-11",
-    sha: "a468b675454ba8592fb8cb95e057fae412d3dcb7",
-    title: "add PowerShell SHA-256 verification command (#129) (#72)",
+    date: "2026-12-13",
+    sha: "71dc672ed55fb14ad5e147d2363e92ac1e2332bf",
+    title: "update WinGovernor page for v2.6.4 and shipped features",
     highlights: []
   },
   {
