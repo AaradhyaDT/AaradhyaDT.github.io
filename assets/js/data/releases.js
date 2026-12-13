@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v59.4",
+    version: "v59.5",
     date: "2026-12-11",
     sha: "a468b675454ba8592fb8cb95e057fae412d3dcb7",
     title: "add PowerShell SHA-256 verification command (#129) (#72)",

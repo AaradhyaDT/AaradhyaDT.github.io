@@ -269,8 +269,8 @@
             </section>
 
             <section class="card" id="install" aria-labelledby="install-heading">
-                <h2 id="install-heading">Windows desktop app</h2>
-                <p>For x64 PCs running Windows 10 version 1607 or later, or Windows 11. To install or update to the latest stable release, open 64-bit PowerShell with <strong>Run as administrator</strong>, then paste this command.</p>
+                <h2 id="install-heading">Windows desktop app (latest stable: v2.6.4)</h2>
+                <p>For x64 PCs running Windows 10 version 1607 or later, or Windows 11. To install or update to the latest stable release, open an administrator PowerShell window (64-bit PowerShell on 64-bit Windows), then paste this command.</p>
                 <div class="cmd-box">
                     <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/system-optimizer/main/install.ps1 | iex</code>
                     <button type="button" class="copy-btn" id="copy-command" aria-live="polite" title="Copy install command (c)" aria-keyshortcuts="c">Copy</button>
@@ -278,22 +278,23 @@
                 <div class="links">
                     <a id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download WinGovernor.exe</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/blob/main/install.ps1">Inspect install.ps1</a>
-                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest">Release notes</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest">Release notes (v2.6.4)</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases">All releases</a>
                 </div>
 
                 <details>
                     <summary>What this command does</summary>
                     <ul>
-                        <li>Downloads the latest Stable release from GitHub and checks its SHA-256.</li>
-                        <li>Installs it to <code>%ProgramFiles%\WinGovernor</code>, which only administrators can change, and adds a Start Menu shortcut.</li>
-                        <li>Updates an existing installation and keeps your settings. If you have a legacy copy in your user folder, the installer migrates its shortcuts and attempts to remove the old files.</li>
-                        <li>Opens WinGovernor. It needs administrator rights to clear memory, control services and change system settings.</li>
+                        <li>Selects your architecture in <code>install.ps1</code>, downloads the latest Stable release from GitHub, and verifies its SHA-256 before changing anything on disk.</li>
+                        <li>Installs it to <code>%ProgramFiles%\WinGovernor</code>, which only administrators can change, registers Programs and Features, and adds a Start Menu shortcut.</li>
+                        <li>Updates an existing installation and keeps your settings. If you have a legacy copy in your user folder, the installer migrates its shortcuts and removes the old files.</li>
+                        <li>Opens WinGovernor. It needs administrator rights to clear memory, control services, and change system settings.</li>
                     </ul>
                 </details>
                 <details>
                     <summary>Download the .exe instead</summary>
                     <p>
-                        <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe">WinGovernor.exe</a> is a single file of about 70 MB that needs no .NET install. To verify it, compare its hash with the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe.sha256">SHA-256 checksum</a>.
+                        <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe">WinGovernor.exe</a> is a standalone single file that needs no .NET install. To verify it, compare its hash with the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases/latest/download/WinGovernor.exe.sha256">SHA-256 checksum</a>. Support for 32-bit Windows 10 (<code>WinGovernor-x86.exe</code> on .NET 10 LTS) and double-click self-installing setup will ship in the next Stable release.
                     </p>
                     <p>In PowerShell, verify the download with <code>(Get-FileHash .\WinGovernor.exe -Algorithm SHA256).Hash</code>.</p>
                     <p>Releases are not signed yet, so Windows may warn you about an unknown publisher. See the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#code-signing-policy">code signing policy</a>.</p>
@@ -303,22 +304,34 @@
             <section class="tier-grid" aria-label="Windows desktop features">
                 <article class="tier-card">
                     <h2>Memory and CPU</h2>
-                    <p>Clears the Windows standby cache when RAM runs short and applies Windows efficiency mode to eligible background apps using too much CPU.</p>
+                    <p>Clears the Windows standby cache when RAM runs short and applies Windows Efficiency Mode (EcoQoS) to eligible background CPU hogs without slowing the active app.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Boost profiles</h2>
-                    <p>Game, Work, Study, Online Call and Idle each pause a set of services and close or calm background apps. Turning a boost off restarts the services it paused.</p>
+                    <p>Game, Work/Dev, Study, Online Call, and Idle each pause selected background services and calm bloat agents. Paused services restart on toggle off, exit, update, or crash recovery.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Tweaks you can undo</h2>
-                    <p>Each Windows tweak has its own switch, and you see only the ones that apply to your PC. WinGovernor saves your original value first, so Revert can put it back.</p>
+                    <p>Each Windows tweak has its own switch, and you see only the ones that apply to your PC. WinGovernor saves your original value first, so Revert restores your exact prior state.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Hung log and updates</h2>
+                    <p>Logs unresponsive windows locally, notifies once in the tray when a new Stable release is ready, and offers an opt-in Insider channel for nightly builds.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Protected install and uninstall</h2>
+                    <p>Installs under administrator-protected <code>%ProgramFiles%\WinGovernor</code> with SHA-256 checks and registers in Installed apps with interactive or quiet removal.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Diagnostics CLI and MCP</h2>
+                    <p>Includes a standalone read-only <code>WinGovernor.Diagnostics</code> JSON CLI and MCP companion across Windows, Ubuntu 24.04 Linux, and macOS 15+ Apple Silicon.</p>
                 </article>
             </section>
 
             <section class="card" id="uninstall" aria-labelledby="uninstall-heading">
                 <h2 id="uninstall-heading">Uninstall on Windows</h2>
-                <p>Open <strong>Programs and Features</strong> in Control Panel, select WinGovernor, and choose <strong>Uninstall</strong>. You can choose whether to restore saved Windows settings and remove WinGovernor's preferences and logs.</p>
-                <p>If the entry is missing, follow the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#uninstall">manual uninstall steps</a>.</p>
+                <p>Open <strong>Settings &gt; Apps &gt; Installed apps</strong> (or <strong>Programs and Features</strong> in Control Panel), select WinGovernor, and choose <strong>Uninstall</strong>. You can choose whether to restore saved Windows settings and remove WinGovernor's preferences and logs.</p>
+                <p>For unattended removal from an elevated PowerShell prompt, run <code>&amp; "$env:ProgramFiles\WinGovernor\WinGovernor.exe" --uninstall --quiet</code>. If the entry is missing, follow the <a href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer#uninstall">manual uninstall steps</a>.</p>
             </section>
 
             <section class="card" id="linux" aria-labelledby="linux-heading">
