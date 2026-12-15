@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60",
+    version: "v60.1",
     date: "2026-12-15",
     sha: "f57bb7eb1439eb5474e9a4e45525dc21d9d96967",
     title: "update verify.yml, README.md +38 more - agent entrypoints. (+180/-72)",

@@ -296,7 +296,7 @@ const SEARCH_STATIC_INDEX = {
     "title": "BiasAperture — Vision Fairness & Bias Audit",
     "meta": "In Progress · AIF360, Fairlearn, FairFace",
     "href": "projects.html#p-025",
-    "text": "biasaperture — vision fairness & bias audit the problem aggregate accuracy can hide demographic performance gaps in facial-analysis models. our work co-developed with tisha manandhar as our fuse ai fellowship capstone. the pipeline ingests predictions and demographic metadata, compares binary group-rate metrics through aif360 and fairlearn, and generates standalone audit reports. engineering focus consistent metric definitions, cohort support checks, uncertainty reporting, and traceable evaluation outputs. backend agreement checks point estimates; it does not independently validate the shared statistical code. current boundary a diagnostic tool, not a debiasing method or a certification of legal compliance. statistical validation and matched model comparisons remain areas of active work. aif360 fairlearn fairface utkface computer vision bias auditing statistical testing shap eu ai act nist rmf html/jinja2 in progress"
+    "text": "biasaperture — vision fairness & bias audit the problem aggregate accuracy can hide demographic performance gaps in facial-analysis models. our work co-developed with tisha manandhar as our fuse ai fellowship capstone. the pipeline ingests predictions and demographic metadata, compares binary group-rate metrics through aif360 and fairlearn, and generates standalone audit reports alongside companion fairness learning materials. engineering focus consistent metric definitions, cohort support checks, uncertainty reporting, and traceable evaluation outputs. backend agreement checks point estimates; it does not independently validate the shared statistical code. current boundary a diagnostic tool, not a debiasing method or a certification of legal compliance. statistical validation and matched model comparisons remain areas of active work. aif360 fairlearn fairface utkface computer vision bias auditing statistical testing shap eu ai act nist rmf html/jinja2 in progress"
   },
   {
     "type": "project",
@@ -454,10 +454,10 @@ const SEARCH_STATIC_INDEX = {
   },
   {
     "type": "project",
-    "title": "Win-Governor — Windows OS Kernel Tuning & Task Governance Utility",
+    "title": "WinGovernor — Windows Memory & Task Governance Desktop Utility",
     "meta": "C# / .NET 10, WPF, Win32 NT Kernel",
     "href": "projects.html#p-030",
-    "text": "win-governor — windows os kernel tuning & task governance utility the problem windows memory-management operations need a usable interface and clear control over when system changes run. what i built built a c# and wpf utility (win-governor, formerly novaoptimizer) targeting .net 8 with memory-management operations and a background monitoring workflow. engineering focus expose working-set and standby-list operations through windows apis rather than relying on a model to interpret and execute shell instructions. current boundary some operations require elevated permissions or undocumented windows interfaces. their effect depends on workload and os behaviour; reclaimed memory is not a general performance benchmark. c# / .net 10 wpf win32 nt kernel memory management task manager turbo boost windows 11"
+    "text": "wingovernor — windows memory & task governance desktop utility the problem windows memory-management operations need a usable interface and clear control over when system changes run. what i built shipped wingovernor (v2.6.4, formerly novaoptimizer), a c# and wpf desktop utility targeting .net 10 with memory-management operations, background cpu throttling, and linux/macos read-only diagnostic previews. engineering focus expose working-set and standby-list operations through windows apis rather than relying on a model to interpret and execute shell instructions. current boundary some operations require elevated permissions or undocumented windows interfaces. their effect depends on workload and os behaviour; reclaimed memory is not a general performance benchmark. c# / .net 10 wpf win32 nt kernel memory management task manager turbo boost windows 11"
   },
   {
     "type": "project",

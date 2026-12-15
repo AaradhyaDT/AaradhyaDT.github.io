@@ -85,7 +85,7 @@ window.ECOSYSTEM_DATA = {
    "label": "BiasAperture",
    "kind": "project",
    "group": "research",
-   "description": "Co-developed with Tisha Manandhar as our Fuse AI Fellowship capstone. The pipeline ingests predictions and demographic metadata, compares binary group-rate metrics through AIF360 and Fairlearn, and generates standalone audit reports.",
+   "description": "Co-developed with Tisha Manandhar as our Fuse AI Fellowship capstone. The pipeline ingests predictions and demographic metadata, compares binary group-rate metrics through AIF360 and Fairlearn, and generates standalone audit reports alongside companion fairness learning materials.",
    "search": "BiasAperture BiasAperture — Vision Fairness & Bias Audit AIF360 Fairlearn FairFace UTKFace Computer Vision Bias Auditing Statistical Testing SHAP EU AI Act NIST RMF HTML/Jinja2",
    "status": "active",
    "column": 3,
@@ -318,11 +318,11 @@ window.ECOSYSTEM_DATA = {
   },
   {
    "id": "p-030",
-   "label": "Win-Governor",
+   "label": "WinGovernor",
    "kind": "project",
    "group": "applications",
-   "description": "Built a C# and WPF utility (Win-Governor, formerly NovaOptimizer) targeting .NET 8 with memory-management operations and a background monitoring workflow.",
-   "search": "Win-Governor Win-Governor — Windows OS Kernel Tuning & Task Governance Utility C# / .NET 10 WPF Win32 NT Kernel Memory Management Task Manager Turbo Boost Windows 11",
+   "description": "Shipped WinGovernor (v2.6.4, formerly NovaOptimizer), a C# and WPF desktop utility targeting .NET 10 with memory-management operations, background CPU throttling, and Linux/macOS read-only diagnostic previews.",
+   "search": "WinGovernor WinGovernor — Windows Memory & Task Governance Desktop Utility C# / .NET 10 WPF Win32 NT Kernel Memory Management Task Manager Turbo Boost Windows 11",
    "column": 3,
    "order": 1024
   },

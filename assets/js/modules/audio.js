@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: audio.js — aaradhyadt.github.io (v60)
+   MODULE: audio.js — aaradhyadt.github.io (v60.1)
    Web Audio synthesized micro-sounds with user toggle.
    ============================================================ */
 
