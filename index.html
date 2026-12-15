@@ -2928,6 +2928,83 @@
 
     }
 
+    #live-showcases {
+      padding: var(--section-pad-y) var(--section-pad-x);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .showcase-card:hover,
+    .showcase-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .showcase-title {
+      margin: 0;
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .showcase-host {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .showcase-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .showcase-cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
   </style>
 
 <style>
@@ -3553,6 +3630,72 @@
 
     </section>
 
+    <div class="divider-wrap" aria-hidden="true">
+
+      <div class="divider-edge divider-edge--left"></div>
+
+      <div class="divider"></div>
+
+      <div class="divider-node"></div>
+
+      <div class="divider"></div>
+
+      <div class="divider-edge divider-edge--right"></div>
+
+    </div>
+
+    <section id="live-showcases" class="cv-auto" aria-label="Live Web Showcases">
+
+      <div class="section-header reveal">
+
+        <div class="section-num">Live</div>
+
+        <h2 class="section-title">Live <em>Showcases</em></h2>
+
+      </div>
+
+      <div class="showcase-grid reveal">
+
+        <a href="WinGovernor/" class="showcase-card">
+          <div class="showcase-head">
+            <h3 class="showcase-title">WinGovernor</h3>
+            <span class="showcase-host">GitHub Pages</span>
+          </div>
+          <p class="showcase-desc">Windows x64 memory &amp; task governance desktop release with Linux and macOS diagnostic previews.</p>
+          <span class="showcase-cta">Open Release Page →</span>
+        </a>
+
+        <a href="https://aaradhyadt.github.io/BiasAperture/" class="showcase-card" target="_blank" rel="noopener">
+          <div class="showcase-head">
+            <h3 class="showcase-title">BiasAperture</h3>
+            <span class="showcase-host">GitHub Pages</span>
+          </div>
+          <p class="showcase-desc">Vision-model demographic fairness &amp; bias auditing portal across 126 intersectional bins.</p>
+          <span class="showcase-cta">Open Live Portal ↗</span>
+        </a>
+
+        <a href="https://aaradhyadt.github.io/SPARK/" class="showcase-card" target="_blank" rel="noopener">
+          <div class="showcase-head">
+            <h3 class="showcase-title">SPARK</h3>
+            <span class="showcase-host">GitHub Pages</span>
+          </div>
+          <p class="showcase-desc">Two-layer ESP32-S3 Edge AI fall-detection wearable showcase and architecture overview.</p>
+          <span class="showcase-cta">Open Live Portal ↗</span>
+        </a>
+
+        <a href="https://rsvp-reading-six.vercel.app" class="showcase-card" target="_blank" rel="noopener">
+          <div class="showcase-head">
+            <h3 class="showcase-title">RSVP Reader</h3>
+            <span class="showcase-host">Vercel</span>
+          </div>
+          <p class="showcase-desc">Browser speed-reading tool using Rapid Serial Visual Presentation with PDF/EPUB support and adjustable WPM.</p>
+          <span class="showcase-cta">Launch Web App ↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
 
 
     <div class="divider-wrap" aria-hidden="true">
@@ -3737,7 +3880,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.3).</span><br />
+              (v60.4).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 

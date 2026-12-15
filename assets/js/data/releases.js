@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.3",
+    version: "v60.4",
     date: "2026-12-15",
     sha: "193b4b7bce71cbab9ad20472b7d7ac9055f3d362",
     title: "precache WinGovernor offline and expand Lighthouse coverage",

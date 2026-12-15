@@ -28,6 +28,9 @@ Rather than disconnected horizontal demos, ADT's ecosystem spans an integrated v
 - [Home](https://aaradhyadt.github.io/): Overview of engineering background, interactive terminal, radar skills matrix, and featured work.
 - [Projects](https://aaradhyadt.github.io/projects.html): Complete catalog of engineering projects across embedded systems, hardware, and machine learning (including SPARK, STRANGLER-IPU, and 14 weeks of Fusemachines AI pipelines).
 - [WinGovernor](https://aaradhyadt.github.io/WinGovernor/): Dedicated download and verification page for WinGovernor v2.6.4 (Windows x64) and Linux/macOS read-only memory diagnostic previews.
+- [BiasAperture Portal](https://aaradhyadt.github.io/BiasAperture/): Live web portal for the BiasAperture demographic vision fairness & bias auditing suite.
+- [SPARK Portal](https://aaradhyadt.github.io/SPARK/): Live web portal for the SPARK two-layer Edge AI fall-detection wearable.
+- [RSVP Reader](https://rsvp-reading-six.vercel.app): Browser speed-reading tool using Rapid Serial Visual Presentation (PDF/EPUB support, adjustable WPM).
 - [Experience](https://aaradhyadt.github.io/experience.html): Professional fellowships (Fuse AI Fellow, NSSR DataCamp Fellow) and leadership history (IEEE KEC KTM Vice Chair, EPC Event Manager).
 - [Achievements](https://aaradhyadt.github.io/achievements.html): 39 verified certificates, awards, hackathons, and technical credentials.
 - [About](https://aaradhyadt.github.io/about.html): In-depth biography, vertical systems stack, coursework, and frequently asked questions.
