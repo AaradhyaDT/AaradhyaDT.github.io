@@ -3000,9 +3000,8 @@
     .work-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1.35rem 1.5rem;
+      overflow: hidden;
+      padding: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -3016,11 +3015,56 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
     }
 
+    .work-card-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .work-card:hover .work-card-media img {
+      transform: scale(1.02);
+    }
+
+    .work-card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 1.2rem 1.35rem 1.25rem;
+      flex: 1;
+    }
+
     .work-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+    }
+
+    .work-card-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .work-card-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      object-fit: contain;
     }
 
     .work-card-title {
@@ -3336,7 +3380,7 @@
 
             <div class="hero-affiliation-caption">
               <button type="button" class="btn-ghost hero-affiliation-toggle" id="heroAffiliationToggle" aria-controls="heroStarSvg" aria-expanded="false">Explore affiliations</button>
-              <p id="heroAffiliationDetail" class="hero-affiliation-detail" aria-live="polite">Five organizations behind my work.</p>
+              <p id="heroAffiliationDetail" class="hero-affiliation-detail" aria-live="polite">Six organizations behind my work.</p>
             </div>
 
             <div class="status-label">
@@ -3541,114 +3585,190 @@
 
         <div class="work-tabs" role="tablist" aria-label="Work views">
 
-          <button type="button" class="work-tab active" role="tab" id="tab-featured" aria-selected="true" aria-controls="panel-featured" data-work-tab="featured">Featured <span class="work-tab-count">4</span></button>
+          <button type="button" class="work-tab active" role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live" data-work-tab="live">Live Showcases <span class="work-tab-count">4</span></button>
 
-          <button type="button" class="work-tab" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live" data-work-tab="live">Live Demos <span class="work-tab-count">4</span></button>
-
-        </div>
-
-      </div>
-
-      <div class="work-panel" id="panel-featured" role="tabpanel" aria-labelledby="tab-featured">
-
-        <div class="work-grid reveal">
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">WinGovernor</h3>
-              <span class="work-badge">Shipped · v2.6.4</span>
-            </div>
-            <p class="work-card-desc">Native Windows x64 memory &amp; task governance desktop utility (.NET 10 / WPF) with Linux and macOS diagnostic previews.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="WinGovernor/">Download ↗</a>
-              <a class="work-card-link work-card-link--muted" href="projects.html#p-030">Case Study →</a>
-            </div>
-          </article>
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">BiasAperture</h3>
-              <span class="work-badge">Fairness · Capstone</span>
-            </div>
-            <p class="work-card-desc">Demographic fairness &amp; bias auditing for vision models across 126 bins (co-developed with Tisha Manandhar).</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener">Live Portal ↗</a>
-              <a class="work-card-link work-card-link--muted" href="projects.html#p-025">Case Study →</a>
-            </div>
-          </article>
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">SPARK</h3>
-              <span class="work-badge">Edge AI · Wearable</span>
-            </div>
-            <p class="work-card-desc">Two-layer ESP32-S3 fall-detection wearable with 18.5 KB INT8 CNN and gateway explainability (4-person team).</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener">Live Portal ↗</a>
-              <a class="work-card-link work-card-link--muted" href="projects.html#p-018">Case Study →</a>
-            </div>
-          </article>
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">Fleet Orchestrator</h3>
-              <span class="work-badge">AI Infra · MCP</span>
-            </div>
-            <p class="work-card-desc">FastAPI multi-provider AI workflow coordinator with quota-aware scheduling and MCP integration.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="projects.html#p-040">Case Study →</a>
-            </div>
-          </article>
+          <button type="button" class="work-tab" role="tab" id="tab-systems" aria-selected="false" aria-controls="panel-systems" data-work-tab="systems">Systems &amp; Tooling <span class="work-tab-count">4</span></button>
 
         </div>
 
       </div>
 
-      <div class="work-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <div class="work-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live">
 
         <div class="work-grid reveal">
 
           <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">WinGovernor</h3>
-              <span class="work-badge">GitHub Pages</span>
-            </div>
-            <p class="work-card-desc">Windows x64 installer, SHA-256 verification, and Linux/macOS diagnostic previews.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="WinGovernor/">Open Release Page →</a>
-            </div>
-          </article>
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">BiasAperture</h3>
-              <span class="work-badge">GitHub Pages</span>
-            </div>
-            <p class="work-card-desc">Interactive vision fairness audit portal &amp; companion learning materials.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener">Open Live Portal ↗</a>
-            </div>
-          </article>
-
-          <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">SPARK</h3>
-              <span class="work-badge">GitHub Pages</span>
-            </div>
-            <p class="work-card-desc">Edge AI wearable architecture &amp; SisFall benchmark showcase.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener">Open Live Portal ↗</a>
+            <a class="work-card-media" href="WinGovernor/" aria-label="Open WinGovernor release page">
+              <picture>
+                <source srcset="assets/images/showcases/wingovernor-preview.webp" type="image/webp" />
+                <img src="assets/images/showcases/wingovernor-preview.png" alt="WinGovernor release page preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <div class="work-card-id">
+                  <img class="work-card-logo" src="assets/images/showcases/logos/wingovernor.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <h3 class="work-card-title">WinGovernor</h3>
+                </div>
+                <span class="work-badge">Shipped · v2.6.4</span>
+              </div>
+              <p class="work-card-desc">Native Windows x64 memory &amp; task governance desktop utility (.NET 10 / WPF) with Linux and macOS diagnostic previews.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="WinGovernor/">Download ↗</a>
+                <a class="work-card-link work-card-link--muted" href="projects.html#p-030">Case Study →</a>
+              </div>
             </div>
           </article>
 
           <article class="work-card">
-            <div class="work-card-head">
-              <h3 class="work-card-title">RSVP Reader</h3>
-              <span class="work-badge">Vercel</span>
+            <a class="work-card-media" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener" aria-label="Open BiasAperture live portal">
+              <picture>
+                <source srcset="assets/images/showcases/biasaperture-preview.webp" type="image/webp" />
+                <img src="assets/images/showcases/biasaperture-preview.png" alt="BiasAperture live portal preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <div class="work-card-id">
+                  <img class="work-card-logo" src="assets/images/showcases/logos/biasaperture.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <h3 class="work-card-title">BiasAperture</h3>
+                </div>
+                <span class="work-badge">GitHub Pages</span>
+              </div>
+              <p class="work-card-desc">Demographic fairness &amp; bias auditing for vision models across 126 bins (co-developed with Tisha Manandhar).</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener">Live Portal ↗</a>
+                <a class="work-card-link work-card-link--muted" href="projects.html#p-025">Case Study →</a>
+              </div>
             </div>
-            <p class="work-card-desc">Browser speed-reading tool using Rapid Serial Visual Presentation with PDF/EPUB support and adjustable WPM.</p>
-            <div class="work-card-actions">
-              <a class="work-card-link" href="https://rsvp-reading-six.vercel.app" target="_blank" rel="noopener">Launch Web App ↗</a>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card-media" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener" aria-label="Open SPARK live portal">
+              <picture>
+                <source srcset="assets/images/showcases/spark-preview.webp" type="image/webp" />
+                <img src="assets/images/showcases/spark-preview.png" alt="SPARK live portal preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <div class="work-card-id">
+                  <img class="work-card-logo" src="assets/images/showcases/logos/spark.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <h3 class="work-card-title">SPARK</h3>
+                </div>
+                <span class="work-badge">GitHub Pages</span>
+              </div>
+              <p class="work-card-desc">Two-layer ESP32-S3 fall-detection wearable with 18.5 KB INT8 CNN and gateway explainability (4-person team).</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener">Live Portal ↗</a>
+                <a class="work-card-link work-card-link--muted" href="projects.html#p-018">Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card-media" href="https://rsvp-reading-six.vercel.app" target="_blank" rel="noopener" aria-label="Launch RSVP Reader web app">
+              <picture>
+                <source srcset="assets/images/showcases/rsvp-reader-preview.webp" type="image/webp" />
+                <img src="assets/images/showcases/rsvp-reader-preview.png" alt="RSVP Reader web app preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <div class="work-card-id">
+                  <img class="work-card-logo" src="assets/images/showcases/logos/rsvp-reader.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <h3 class="work-card-title">RSVP Reader</h3>
+                </div>
+                <span class="work-badge">Vercel</span>
+              </div>
+              <p class="work-card-desc">Browser speed-reading tool using Rapid Serial Visual Presentation with PDF/EPUB support and adjustable WPM.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="https://rsvp-reading-six.vercel.app" target="_blank" rel="noopener">Launch Web App ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+      <div class="work-panel" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" hidden>
+
+        <div class="work-grid reveal">
+
+          <article class="work-card">
+            <a class="work-card-media" href="projects.html#p-040" aria-label="View Fleet Orchestrator case study">
+              <picture>
+                <source srcset="assets/images/projects/fleet-orchestrator/capture.webp" type="image/webp" />
+                <img src="assets/images/projects/fleet-orchestrator/capture.png" alt="Fleet Orchestrator workflow graph preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <h3 class="work-card-title">Fleet Orchestrator</h3>
+                <span class="work-badge">AI Infra · MCP</span>
+              </div>
+              <p class="work-card-desc">FastAPI multi-provider AI workflow coordinator with quota-aware scheduling and MCP integration.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="projects.html#p-040">Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card-media" href="projects.html#p-041" aria-label="View Agent-Customization-Sync case study">
+              <picture>
+                <source srcset="assets/images/projects/agent-customization-sync/capture.webp" type="image/webp" />
+                <img src="assets/images/projects/agent-customization-sync/capture.png" alt="Agent-Customization-Sync snapshot output preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <h3 class="work-card-title">Agent-Customization-Sync</h3>
+                <span class="work-badge">Shipped · Tooling</span>
+              </div>
+              <p class="work-card-desc">Snapshot, restore, and audit agent rules and MCP settings across IDEs with deterministic checks.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="projects.html#p-041">Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card-media" href="projects.html#p-033" aria-label="View Windows Pilot case study">
+              <picture>
+                <source srcset="assets/images/projects/windows-pilot/hero.webp" type="image/webp" />
+                <img src="assets/images/projects/windows-pilot/hero.png" alt="Windows Pilot desktop automation preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <h3 class="work-card-title">Windows Pilot</h3>
+                <span class="work-badge">Desktop · MCP</span>
+              </div>
+              <p class="work-card-desc">Semantic UI Automation (UIA) and Win32 desktop automation engine with native MCP server.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="projects.html#p-033">Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="work-card-media" href="projects.html#p-001" aria-label="View GCSBR case study">
+              <picture>
+                <source srcset="assets/images/projects/gcsbr/hero.webp" type="image/webp" />
+                <img src="assets/images/projects/gcsbr/hero.png" alt="GCSBR self-balancing robot preview" width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+            </a>
+            <div class="work-card-body">
+              <div class="work-card-head">
+                <h3 class="work-card-title">GCSBR</h3>
+                <span class="work-badge">Robotics · PID</span>
+              </div>
+              <p class="work-card-desc">Gesture-controlled self-balancing robot combining MediaPipe hand tracking, Bluetooth, and PID control.</p>
+              <div class="work-card-actions">
+                <a class="work-card-link" href="projects.html#p-001">Case Study →</a>
+              </div>
             </div>
           </article>
 
@@ -3848,7 +3968,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.5).</span><br />
+              (v60.6).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 

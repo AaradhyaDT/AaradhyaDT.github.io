@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.5)
+   HOME WIDGETS — index.html-only status widgets (v60.6)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -609,6 +609,20 @@
       logo: 'assets/images/logos/epc-club-circle.webp',
 
       url: 'experience.html#exp-epc'
+
+    },
+
+    {
+
+      id: 'kec-music',
+
+      name: 'KEC Music Club',
+
+      org: 'KEC Music Club',
+
+      logo: 'assets/images/logos/kec-music-circle.webp',
+
+      url: 'experience.html#exp-kec-music'
 
     }
 

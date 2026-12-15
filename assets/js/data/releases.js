@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.5",
+    version: "v60.6",
     date: "2026-12-15",
     sha: "f3231ec628b6865dacce4cc83791691dfee40902",
     title: "overhaul Work section into unified tabbed layout with lean cards",
