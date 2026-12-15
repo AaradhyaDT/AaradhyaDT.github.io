@@ -303,6 +303,8 @@
         var pathname = window.location.pathname || "/";
         // User/org page (aaradhyadt.github.io) — site root is always "/".
         var target = "/404.html";
+        // Pages paths are case-sensitive; the exact-path check prevents a loop if that page ever goes missing.
+        if (/^\/wingovernor(\/(index(\.html)?)?)?$/i.test(pathname) && pathname !== "/WinGovernor/") target = "/WinGovernor/";
         // avoid redirect loop if already at canonical 404
         if (pathname !== target && pathname !== (target.replace(/\/$/, ''))) {
           window.location.replace(target + window.location.search + window.location.hash);

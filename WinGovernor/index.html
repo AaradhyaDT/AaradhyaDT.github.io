@@ -251,7 +251,8 @@
                 <button type="button" class="btn btn-subtle" id="shortcuts-open" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-keyshortcuts="?">?</button>
                 <button type="button" class="btn btn-subtle" id="theme-toggle" title="Switch theme (0)" aria-keyshortcuts="0">Obsidian Mode</button>
                 <a class="btn btn-subtle" href="../projects.html#p-030">← Portfolio</a>
-                <a class="btn btn-subtle" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer">GitHub Repo</a>
+                <a class="btn btn-subtle" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/issues/new?template=bug.md">Report a bug</a>
+                <a class="btn btn-subtle" href="https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer"><span><span aria-hidden="true">★</span> Star on GitHub<span id="star-count"></span></span></a>
             </div>
         </header>
 
@@ -415,6 +416,13 @@ tar -xzf WinGovernor.Diagnostics-linux-x64.tar.gz
             else if (!shortcuts.open) buttonForKey[event.key.toLowerCase()]?.click();
         });
 
+        // The count is optional: a rate-limited or failed request leaves the button without one.
+        fetch("https://api.github.com/repos/Aaradhya-Dev-Tamrakar/system-optimizer")
+            .then((response) => response.json())
+            .then(({ stargazers_count: stars }) => {
+                if (stars) document.getElementById("star-count").textContent = ` · ${stars}`;
+            })
+            .catch(() => {});
     </script>
 </body>
 </html>
