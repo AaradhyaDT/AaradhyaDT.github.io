@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 verify.py — comprehensive structural integrity checker for
-aaradhyadt.github.io (v60.1)
+aaradhyadt.github.io (v60.2)
 
 26 check categories covering HTML structure, cross-page links, asset
 references, JS syntax, JS unit tests, CSP integrity, JS runtime safety,
@@ -782,11 +782,17 @@ def check_sitemap_sync(fix=False):
         if p == "" or p == "/":
             sitemap_pages_norm.add("index.html")
         else:
-            sitemap_pages_norm.add(p.lstrip("/"))
+            norm = p.lstrip("/")
+            if norm.endswith("/index.html"):
+                norm = norm[:-len("index.html")]
+            sitemap_pages_norm.add(norm)
 
     actual_pages = {f.name for f in get_html_files()}
     actual_pages -= {f.name for f in ROOT.glob("google*.html")}
     actual_pages -= {"404.html"}
+    # Include tracked public subpages (e.g., WinGovernor/index.html -> WinGovernor/)
+    if (ROOT / "WinGovernor" / "index.html").exists():
+        actual_pages.add("WinGovernor/")
 
     missing_from_sitemap = actual_pages - sitemap_pages_norm
     stale_in_sitemap = sitemap_pages_norm - actual_pages
@@ -1426,7 +1432,7 @@ def main():
     args = parser.parse_args()
 
     print(bold("=" * 60))
-    print(bold("  Portfolio Site Verification Suite (v60.1)"))
+    print(bold("  Portfolio Site Verification Suite (v60.2)"))
     print(bold("=" * 60))
     print()
 

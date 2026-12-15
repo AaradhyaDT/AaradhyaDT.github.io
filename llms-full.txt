@@ -41,11 +41,11 @@
 - **Category:** Edge AI / Embedded Systems / Assistive Health Tech
 - **Architecture:** Two-layer, on-device fall detection wearable for eldercare (Layer 1 ISR threshold gate at 200 Hz + Layer 2 TFLite Micro 1D CNN).
 - **Hardware & Firmware:** ESP32-S3 microcontroller, MPU6050 6-DOF IMU, 18.5 KB INT8 quantized model (87.7% compression vs FP32) with 56 passing unit tests.
-- **AI/ML:** 1D CNN trained under leakage-free subject-grouped split on SisFall (0.9185 AUC-ROC, 87.81% sensitivity).
+- **AI/ML:** 1D CNN trained under leakage-free subject-grouped split on SisFall (0.9185 AUC-ROC, 87.81% sensitivity). Hardware validation on physical cohort data remains pending.
 - **Gateway & Explainability:** Edge gateway with local SHAP attribution across 4 distinct biomechanical fall profiles, automated clinical PDF generation, and Nepal cohort data collection campaign.
 
 ### Fuse AI Fellowship 14-Week Capstone & Pipelines
-- **Week 14 (Capstone):** BiasAperture — Vision-model fairness & demographic disparity diagnostic suite.
+- **Week 14 (Capstone):** BiasAperture — Vision-model fairness & demographic disparity diagnostic suite (co-developed with Tisha Manandhar) with companion fairness learning materials.
 - **Week 13:** Text-to-SQL Agentic Pipeline — 5-stage agentic LLM code generation pipeline achieving 100% benchmark execution accuracy.
 - **Week 12:** Customer Churn & CLV Modeling with XGBoost, LightGBM, and Bayesian PyMC survival analysis (ROC-AUC 0.841).
 - **Week 11:** Production PyTorch Deep Learning with DDP, mixed-precision (FP16), and TensorBoard profiling.
@@ -64,10 +64,10 @@
 - **Category:** Full-Stack & Agentic AI
 - **Stack:** FastAPI, WebSockets, Local Vector DB (ChromaDB), Ollama / OpenAI API orchestration.
 
-### NovaOptimizer — High-Efficiency Windows Task Manager & System Optimizer
-- **Category:** Desktop Systems Software & Kernel Utilities
-- **Stack:** C# / .NET 10, WPF, Win32 NT Kernel APIs (`NtSetSystemInformation`), Windows 10/11.
-- **Specs:** Native ~25 MB RAM footprint; undocumented kernel standby list & system working set purging; Turbo Boost profiles (Game, Work, Study with integrated Pomodoro focus timer); hung-process watchdog.
+### WinGovernor (v2.6.4, formerly NovaOptimizer) — Windows Memory & Task Governance Utility
+- **Category:** Desktop Systems Software & Cross-Platform Diagnostics
+- **Stack:** C# / .NET 10, WPF, Win32 NT Kernel APIs (`NtSetSystemInformation`), Windows 10/11; Linux & macOS CLI diagnostics.
+- **Specs:** Shipped Windows x64 installer (`https://aaradhyadt.github.io/WinGovernor/`) with native ~25 MB RAM footprint, standby list & working-set purging, Turbo Boost profiles (Game, Work, Study), hung-process watchdog, and read-only memory diagnostics for Ubuntu 24.04 and Apple Silicon macOS.
 
 ### Claude Desktop Multi-Profile & Autonomous Worker Fleet
 - **Category:** Distributed Agentic Systems & Developer Ergonomics
@@ -87,12 +87,12 @@ Rather than disconnected horizontal project demos, ADT's ecosystem spans an inte
 
 | Layer | Repository | What It Demonstrates |
 | :--- | :--- | :--- |
-| **Living Archive & Knowledge Engine** | [`AaradhyaDT.github.io`](https://github.com/Aaradhya-Dev-Tamrakar/AaradhyaDT.github.io) | Living, continuously synchronized digital portfolio with 3D AST knowledge graphs, automated pre-commit verification, and dual-tier release engineering. |
+| **Living Archive & Knowledge Engine** | [`AaradhyaDT.github.io`](https://github.com/AaradhyaDT/AaradhyaDT.github.io) | Living, continuously synchronized digital portfolio with 3D AST knowledge graphs, automated pre-commit verification, and dual-tier release engineering. |
 | **Control Plane & Architecture** | [`brainstorm`](https://github.com/Aaradhya-Dev-Tamrakar/brainstorm) | Systems R&D control plane: capability registries, E0–E5 evidence audits, compound workflows, and headless invariant assurance. |
 | **Knowledge Systems & Sync** | [`super-nlm`](https://github.com/Aaradhya-Dev-Tamrakar/super-nlm) | Multi-account AI knowledge infrastructure: batch/queued queries, GitHub-to-Drive sync, and automated research ingestion. |
 | **Engineering Workflow Automation** | [`github-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/github-pilot) | Developer ergonomics: AI-assisted git automation, issue routing, and workflow orchestration. |
 | **OS-Level Agentic Control** | [`windows-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/windows-pilot) | Operating-system-level automation and agentic runtime interfaces extending beyond the browser sandbox. |
-| **Computing Environment & Kernel** | [`system-optimizer`](https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer) | Direct Win32 NT kernel memory optimization (`EmptyWorkingSet`, standby lists), process watchdogs, and hardware resource profiling. |
+| **Computing Environment & Kernel** | [`WinGovernor (system-optimizer)`](https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer) | Shipped Windows x64 memory & task governance desktop utility (.NET 10 / WPF) using Win32 NT kernel APIs, plus Linux/macOS read-only diagnostic previews. |
 
 ---
 
@@ -100,7 +100,7 @@ Rather than disconnected horizontal project demos, ADT's ecosystem spans an inte
 
 1. **The Systems Leverage Cycle:** Identify recurring friction $\longrightarrow$ model contractually $\longrightarrow$ build reusable tooling $\longrightarrow$ compose capabilities into autonomous pipelines $\longrightarrow$ verify deterministically.
 2. **Four-Tier Evidence Classification (E0–E5):**
-   - **`[EXPERIMENTALLY_VERIFIED]` (E4):** Physical hardware / public benchmark execution with measured metrics (e.g. SPARK 18.5 KB INT8 CNN on ESP32-S3, 0.9185 SisFall AUC-ROC; BiasAperture 126 demographic bins with BCa bootstrap CIs).
+   - **`[EXPERIMENTALLY_VERIFIED]` (E4):** Public benchmark execution with measured metrics (e.g. SPARK 18.5 KB INT8 CNN on SisFall 0.9185 AUC-ROC, 56 firmware unit tests, hardware validation pending; BiasAperture 126 demographic bins with BCa bootstrap CIs).
    - **`[IMPLEMENTED]` (E2/E3):** Committed, buildable code with local unit tests / FastMCP microservices (e.g. Super-NLM Hub, Text-to-SQL pipeline).
    - **`[RESEARCH_PROTOTYPE]` (E3):** Discrete-event queueing simulation (SimPy) modeling hardware architectures (e.g. STRANGLER-IPU 4.12× tail-latency reduction across CXL fabrics).
    - **`[PROPOSED]` (E0/E1):** Formal architectural specification or schema awaiting empirical test (e.g. Headless Invariant Assurance).

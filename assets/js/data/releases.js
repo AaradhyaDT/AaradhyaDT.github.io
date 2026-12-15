@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.1",
+    version: "v60.2",
     date: "2026-12-15",
     sha: "57f233843a345fd2dbf9f2524f7a6043b5490e19",
     title: "align WinGovernor v2.6.4 catalog card and subpage polish",
