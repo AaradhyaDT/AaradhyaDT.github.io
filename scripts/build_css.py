@@ -5,7 +5,6 @@ Zero-dependency Python CSS compressor that strips comments, normalizes whitespac
 and optimizes CSS modules while preserving CSS variables, calc(), and view-transitions.
 """
 
-import os
 import re
 import sys
 from pathlib import Path

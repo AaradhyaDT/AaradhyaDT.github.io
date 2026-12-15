@@ -340,6 +340,7 @@ def check_search_index_sync():
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         import importlib
+
         import extract_index as ei
         importlib.reload(ei)
 
@@ -649,7 +650,7 @@ def check_version_consistency():
         m = re.search(r'version\s*=\s*"([\d.]+)"', py_text)
         if m:
             raw_py = m.group(1)
-            norm_py = raw_py[:-4] if raw_py.endswith(".0.0") else (raw_py[:-2] if raw_py.endswith(".0") else raw_py)
+            norm_py = raw_py[:-4] if raw_py.endswith(".0.0") else (raw_py.removesuffix(".0"))
             versions["pyproject.toml"] = norm_py
         else:
             log_error(cat, "pyproject.toml version not found")
@@ -1400,7 +1401,7 @@ def check_csp_integrity():
 
     for f in get_html_files():
         soup = parse_html(f)
-        csp_meta = soup.find("meta", attrs={"http-equiv": re.compile(r"^Content-Security-Policy$", re.I)})
+        csp_meta = soup.find("meta", attrs={"http-equiv": re.compile(r"^Content-Security-Policy$", re.IGNORECASE)})
         if not csp_meta or not csp_meta.get("content"):
             log_error(cat, f"{f.name}: missing <meta http-equiv='Content-Security-Policy'> tag in <head>")
             all_ok = False
@@ -1561,7 +1562,7 @@ def main():
     print(bold(f"  Category Summary ({len(all_cats)} Categories)"))
     print(bold("-" * 60))
     for cat in all_cats:
-        cat_e, cat_w, cat_p = cat_status[cat]
+        cat_e, cat_w, _cat_p = cat_status[cat]
         if cat_e:
             status = red(f"FAIL ({len(cat_e)} error(s))")
         elif cat_w:

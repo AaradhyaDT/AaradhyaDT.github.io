@@ -1,7 +1,7 @@
 """Attach reviewed project output captures to existing cards using DOM operations."""
-from pathlib import Path
 import hashlib
 import json
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 from PIL import Image

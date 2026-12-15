@@ -27,7 +27,6 @@ Standard Usage:
 
 import importlib.util
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -637,7 +636,7 @@ def run_stdio_server():
             err_resp = {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "error": {"code": -32603, "message": f"Internal error: {str(e)}"}
+                "error": {"code": -32603, "message": f"Internal error: {e!s}"}
             }
             sys.stdout.write(json.dumps(err_resp) + "\n")
             sys.stdout.flush()

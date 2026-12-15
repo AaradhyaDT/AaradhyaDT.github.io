@@ -17,7 +17,7 @@ import re
 import sys
 from collections import deque
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 # Ensure safe UTF-8 output on Windows consoles
 if hasattr(sys.stdout, "reconfigure"):
@@ -46,7 +46,7 @@ class Style:
                 setattr(cls, attr, "")
 
 
-def find_graph_path(start_path: Optional[str] = None) -> Optional[Path]:
+def find_graph_path(start_path: str | None = None) -> Path | None:
     """Find graphify-out/graph.json starting at start_path and walking upwards."""
     curr = Path(start_path or os.getcwd()).resolve()
     for parent in [curr] + list(curr.parents):
@@ -58,7 +58,7 @@ def find_graph_path(start_path: Optional[str] = None) -> Optional[Path]:
     return None
 
 
-def parse_line_number(loc: Any) -> Optional[int]:
+def parse_line_number(loc: Any) -> int | None:
     """Parse 'L72', '72', 'L72-L85', or integer into an integer line number."""
     if loc is None:
         return None
@@ -69,7 +69,7 @@ def parse_line_number(loc: Any) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
-def extract_code_snippet(file_path: Path, start_line: Optional[int], count: int = 20) -> List[Tuple[int, str]]:
+def extract_code_snippet(file_path: Path, start_line: int | None, count: int = 20) -> list[tuple[int, str]]:
     """Extract snippet lines from file around start_line."""
     if not file_path.is_file() or not start_line or start_line < 1:
         return []
@@ -92,11 +92,11 @@ class GraphIndex:
     def __init__(self, graph_path: Path):
         self.graph_path = graph_path
         self.root_dir = graph_path.parent.parent.resolve()
-        self.data: Dict[str, Any] = {}
-        self.nodes: List[Dict[str, Any]] = []
-        self.nodes_by_id: Dict[str, Dict[str, Any]] = {}
-        self.incoming_edges: Dict[str, List[Dict[str, Any]]] = {}
-        self.outgoing_edges: Dict[str, List[Dict[str, Any]]] = {}
+        self.data: dict[str, Any] = {}
+        self.nodes: list[dict[str, Any]] = []
+        self.nodes_by_id: dict[str, dict[str, Any]] = {}
+        self.incoming_edges: dict[str, list[dict[str, Any]]] = {}
+        self.outgoing_edges: dict[str, list[dict[str, Any]]] = {}
         self._load()
 
     def _load(self):
@@ -124,17 +124,17 @@ class GraphIndex:
         self,
         query: str,
         exact: bool = False,
-        file_filter: Optional[str] = None,
-        type_filter: Optional[str] = None,
+        file_filter: str | None = None,
+        type_filter: str | None = None,
         limit: int = 10,
-    ) -> List[Tuple[float, Dict[str, Any]]]:
+    ) -> list[tuple[float, dict[str, Any]]]:
         """Search nodes by symbol name or concept with relevance ranking."""
         query_norm = query.strip().lower()
         if not query_norm:
             return []
 
         tokens = [t for t in re.split(r"[^\w]+", query_norm) if t]
-        scored_results: List[Tuple[float, Dict[str, Any]]] = []
+        scored_results: list[tuple[float, dict[str, Any]]] = []
 
         for node in self.nodes:
             source_file = node.get("source_file") or ""
@@ -147,11 +147,7 @@ class GraphIndex:
                 is_callable = node.get("_callable", False)
                 is_class = node.get("_callable_class", False)
                 tf = type_filter.lower()
-                if tf in ("func", "function") and not (is_callable and not is_class):
-                    continue
-                elif tf in ("class", "struct") and not is_class:
-                    continue
-                elif tf not in ("func", "function", "class", "struct") and tf not in node_type:
+                if tf in ("func", "function") and not (is_callable and not is_class) or tf in ("class", "struct") and not is_class or tf not in ("func", "function", "class", "struct") and tf not in node_type:
                     continue
 
             label = node.get("label", "")
@@ -208,7 +204,7 @@ class GraphIndex:
         scored_results.sort(key=lambda x: x[0], reverse=True)
         return scored_results[:limit]
 
-    def get_callers(self, node_id: str) -> List[Dict[str, Any]]:
+    def get_callers(self, node_id: str) -> list[dict[str, Any]]:
         results = []
         for edge in self.incoming_edges.get(node_id, []):
             src_id = edge.get("source")
@@ -217,7 +213,7 @@ class GraphIndex:
                 results.append({"node": src_node, "edge": edge})
         return results
 
-    def get_callees(self, node_id: str) -> List[Dict[str, Any]]:
+    def get_callees(self, node_id: str) -> list[dict[str, Any]]:
         results = []
         for edge in self.outgoing_edges.get(node_id, []):
             tgt_id = edge.get("target")
@@ -226,7 +222,7 @@ class GraphIndex:
                 results.append({"node": tgt_node, "edge": edge})
         return results
 
-    def shortest_path(self, start_query: str, target_query: str) -> Optional[List[Dict[str, Any]]]:
+    def shortest_path(self, start_query: str, target_query: str) -> list[dict[str, Any]] | None:
         start_matches = self.search(start_query, limit=1)
         target_matches = self.search(target_query, limit=1)
 
@@ -240,13 +236,13 @@ class GraphIndex:
             return [{"node": self.nodes_by_id[start_id], "edge": None}]
 
         queue: deque = deque([(start_id, [])])
-        visited: Set[str] = {start_id}
+        visited: set[str] = {start_id}
 
         while queue:
             curr_id, path = queue.popleft()
             curr_node = self.nodes_by_id[curr_id]
 
-            neighbors: List[Tuple[str, Dict[str, Any], str]] = []
+            neighbors: list[tuple[str, dict[str, Any], str]] = []
             for edge in self.outgoing_edges.get(curr_id, []):
                 tgt = edge.get("target")
                 if tgt and tgt in self.nodes_by_id:
@@ -269,7 +265,7 @@ class GraphIndex:
         return None
 
 
-def format_node_badge(node: Dict[str, Any]) -> str:
+def format_node_badge(node: dict[str, Any]) -> str:
     if node.get("_callable_class"):
         return f"{Style.MAGENTA}[CLASS]{Style.RESET}"
     if node.get("_callable"):
@@ -280,7 +276,7 @@ def format_node_badge(node: Dict[str, Any]) -> str:
 
 def print_search_results(
     index: GraphIndex,
-    results: List[Tuple[float, Dict[str, Any]]],
+    results: list[tuple[float, dict[str, Any]]],
     show_snippet: bool = False,
     snippet_lines: int = 20,
     show_callers: bool = False,
@@ -345,7 +341,7 @@ def print_search_results(
         print()
 
 
-def run_callers_command(index: GraphIndex, symbol: str, file_filter: Optional[str] = None, limit: int = 15):
+def run_callers_command(index: GraphIndex, symbol: str, file_filter: str | None = None, limit: int = 15):
     matches = index.search(symbol, exact=False, file_filter=file_filter, limit=3)
     if not matches:
         print(f"{Style.YELLOW}Symbol '{symbol}' not found in knowledge graph.{Style.RESET}")
@@ -372,7 +368,7 @@ def run_callers_command(index: GraphIndex, symbol: str, file_filter: Optional[st
         print()
 
 
-def run_callees_command(index: GraphIndex, symbol: str, file_filter: Optional[str] = None, limit: int = 15):
+def run_callees_command(index: GraphIndex, symbol: str, file_filter: str | None = None, limit: int = 15):
     matches = index.search(symbol, exact=False, file_filter=file_filter, limit=3)
     if not matches:
         print(f"{Style.YELLOW}Symbol '{symbol}' not found in knowledge graph.{Style.RESET}")
@@ -421,7 +417,7 @@ def run_path_command(index: GraphIndex, start: str, target: str):
     print()
 
 
-def run_explain_command(index: GraphIndex, symbol: str, file_filter: Optional[str] = None, snippet_lines: int = 15):
+def run_explain_command(index: GraphIndex, symbol: str, file_filter: str | None = None, snippet_lines: int = 15):
     matches = index.search(symbol, exact=False, file_filter=file_filter, limit=1)
     if not matches:
         print(f"{Style.YELLOW}Symbol '{symbol}' not found.{Style.RESET}\n")

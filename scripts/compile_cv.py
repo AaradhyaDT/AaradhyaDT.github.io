@@ -20,10 +20,10 @@ Usage:
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -44,9 +44,9 @@ HEX_LINK = "1E3A8A"
 def _load_docx_modules():
     """Lazy-import python-docx so pure-Python SSOT checks run in minimal CI."""
     import docx
+    from docx.opc.constants import RELATIONSHIP_TYPE
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
-    from docx.opc.constants import RELATIONSHIP_TYPE
     from docx.shared import Inches, Pt, RGBColor
 
     palette = {
@@ -85,10 +85,10 @@ def add_hyperlink(
     rPr.append(rFonts)
 
     sz = OxmlElement("w:sz")
-    sz.set(qn("w:val"), str(int(round(font_size_pt * 2))))
+    sz.set(qn("w:val"), str(round(font_size_pt * 2)))
     rPr.append(sz)
     szCs = OxmlElement("w:szCs")
-    szCs.set(qn("w:val"), str(int(round(font_size_pt * 2))))
+    szCs.set(qn("w:val"), str(round(font_size_pt * 2)))
     rPr.append(szCs)
 
     if bold:
@@ -192,7 +192,7 @@ def build_docx(data: dict, preset: str, output_path: Path):
     p_contact.paragraph_format.space_before = Pt(0)
     p_contact.paragraph_format.space_after = Pt(6)
 
-    def add_contact_item(label: str, url: str = None):
+    def add_contact_item(label: str, url: str | None = None):
         if url:
             add_hyperlink(p_contact, url, label, color_hex=HEX_LINK, underline=False)
         else:

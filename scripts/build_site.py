@@ -1,8 +1,8 @@
 """Package tracked public runtime files for GitHub Pages."""
 
-from pathlib import Path
 import shutil
 import subprocess
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_ROOT_FILES = {

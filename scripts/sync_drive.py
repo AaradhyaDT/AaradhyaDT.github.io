@@ -18,7 +18,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Optional, Tuple
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 DRIVE_UPLOAD_ENDPOINT = "https://www.googleapis.com/upload/drive/v3/files"
@@ -30,9 +29,9 @@ def request_with_retry(
     max_retries: int = 5,
     initial_delay: float = 1.0,
     backoff_factor: float = 2.0
-) -> Tuple[int, bytes]:
+) -> tuple[int, bytes]:
     """Executes urllib request with exponential backoff and jitter for transient HTTP errors."""
-    last_err: Optional[Exception] = None
+    last_err: Exception | None = None
     for attempt in range(max_retries):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
@@ -61,7 +60,7 @@ def request_with_retry(
     raise RuntimeError("Unexpected request failure without error.")
 
 
-def get_oauth_credentials() -> Tuple[Optional[str], Optional[str], Optional[str]]:
+def get_oauth_credentials() -> tuple[str | None, str | None, str | None]:
     """Resolves OAuth credentials from environment variables or local credential files."""
     client_id = os.environ.get("GDRIVE_CLIENT_ID")
     client_secret = os.environ.get("GDRIVE_CLIENT_SECRET")
@@ -115,7 +114,7 @@ def obtain_access_token(client_id: str, client_secret: str, refresh_token: str) 
     req.add_header("Content-Type", "application/x-www-form-urlencoded")
 
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         data = json.loads(body_bytes.decode("utf-8"))
         return data["access_token"]
     except Exception as e:
@@ -123,14 +122,14 @@ def obtain_access_token(client_id: str, client_secret: str, refresh_token: str) 
         raise
 
 
-def find_drive_file_by_name(access_token: str, folder_id: str, file_name: str) -> Optional[str]:
+def find_drive_file_by_name(access_token: str, folder_id: str, file_name: str) -> str | None:
     """Checks if a file with the given name already exists in the target folder."""
     safe_name = file_name.replace("'", "\\'")
     query = f"'{folder_id}' in parents and name = '{safe_name}' and trashed = false"
     url = f"{DRIVE_FILES_ENDPOINT}?q={urllib.parse.quote(query)}&fields=files(id,name,mimeType)"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"})
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         data = json.loads(body_bytes.decode("utf-8"))
         files = data.get("files", [])
         if files:
@@ -183,7 +182,7 @@ def create_drive_file(
         f"{json.dumps(metadata)}\r\n"
         f"--{boundary}\r\n"
         f"Content-Type: {mime_type}; charset=utf-8\r\n\r\n"
-    ).encode("utf-8") + content_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    ).encode() + content_bytes + f"\r\n--{boundary}--\r\n".encode()
 
     url = f"{DRIVE_UPLOAD_ENDPOINT}?uploadType=multipart"
     req = urllib.request.Request(url, data=body, method="POST")
@@ -191,7 +190,7 @@ def create_drive_file(
     req.add_header("Content-Type", f"multipart/related; boundary={boundary}")
 
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         res_data = json.loads(body_bytes.decode("utf-8"))
         return res_data["id"]
     except urllib.error.HTTPError as e:
@@ -234,7 +233,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
 def sync_manifest(
     manifest_path: Path,
     dry_run: bool = False,
-    target_file_filter: Optional[str] = None,
+    target_file_filter: str | None = None,
     sync_nlm: bool = False,
     force: bool = False
 ) -> int:

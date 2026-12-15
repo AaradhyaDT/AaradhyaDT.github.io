@@ -2959,19 +2959,21 @@
       border: 0;
       border-radius: 999px;
       background: transparent;
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.72;
       font-family: var(--mono);
       font-size: 0.78rem;
       letter-spacing: 0.03em;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
     }
 
-    .work-tab:hover { color: var(--text); }
+    .work-tab:hover { opacity: 1; }
 
     .work-tab.active {
       background: var(--accent);
       color: #0b0d12;
+      opacity: 1;
       font-weight: 600;
     }
 
@@ -3035,6 +3037,15 @@
 
     .work-card:hover .work-card-media img {
       transform: scale(1.02);
+    }
+
+    .work-card-media--contain {
+      background: #0f1115;
+    }
+
+    .work-card-media--contain img {
+      object-fit: contain;
+      object-position: center;
     }
 
     .work-card-body {
@@ -3803,7 +3814,7 @@
         <div class="work-grid reveal">
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-040" aria-label="View Fleet Orchestrator case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-040" aria-label="View Fleet Orchestrator case study">
               <picture>
                 <source srcset="assets/images/projects/fleet-orchestrator/capture.webp" type="image/webp" />
                 <img src="assets/images/projects/fleet-orchestrator/capture.png" alt="Fleet Orchestrator workflow graph preview" width="960" height="540" loading="lazy" decoding="async" />
@@ -3822,7 +3833,7 @@
           </article>
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-041" aria-label="View Agent-Customization-Sync case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-041" aria-label="View Agent-Customization-Sync case study">
               <picture>
                 <source srcset="assets/images/projects/agent-customization-sync/capture.webp" type="image/webp" />
                 <img src="assets/images/projects/agent-customization-sync/capture.png" alt="Agent-Customization-Sync snapshot output preview" width="960" height="540" loading="lazy" decoding="async" />
@@ -3841,7 +3852,7 @@
           </article>
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-033" aria-label="View Windows Pilot case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-033" aria-label="View Windows Pilot case study">
               <picture>
                 <source srcset="assets/images/projects/windows-pilot/hero.webp" type="image/webp" />
                 <img src="assets/images/projects/windows-pilot/hero.png" alt="Windows Pilot desktop automation preview" width="960" height="540" loading="lazy" decoding="async" />

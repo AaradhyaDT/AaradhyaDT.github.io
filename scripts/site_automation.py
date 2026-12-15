@@ -14,7 +14,6 @@ Provides automated workflows for:
 import argparse
 import datetime
 import json
-import os
 import re
 import subprocess
 import sys
@@ -181,7 +180,7 @@ def evaluate_bump_recommendation():
     decision matrix to determine whether a Major (v52) or Minor/Patch (v51.x) release
     is warranted, providing human- and machine-readable explanations.
     """
-    code, stdout, _ = run_command(["git", "status", "--porcelain"])
+    _code, stdout, _ = run_command(["git", "status", "--porcelain"])
     status_lines = [
         line.rstrip("\r\n") for line in stdout.splitlines()
         if line.strip() and "assets/js/last-commit.json" not in line
@@ -302,7 +301,7 @@ def evaluate_bump_recommendation():
         "suggested_version": next_major if recommended == "major" else next_patch,
         "score": major_score,
         "triggers": triggers,
-        "domains_touched": sorted(list(domains)),
+        "domains_touched": sorted(domains),
         "explanation": explanation
     }
 
@@ -760,9 +759,9 @@ def cmd_sync(args):
     print(f"[8/8] [Git] Staging and committing: '{commit_msg}'...")
 
     if getattr(args, "dry_run", False):
-        print(f"      [Dry-Run] Would stage: git add .")
+        print("      [Dry-Run] Would stage: git add .")
         print(f"      [Dry-Run] Would commit: git commit -m \"{commit_msg}\"")
-        print(f"      [Dry-Run] Would push: git push origin main")
+        print("      [Dry-Run] Would push: git push origin main")
         print("\n[Done] Dry run complete.\n")
         return 0
 

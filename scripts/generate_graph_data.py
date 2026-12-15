@@ -6,9 +6,8 @@ edges, cross-file dependency links, and explorer tree hierarchy from graphify-ou
 """
 
 import json
-import os
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAPH_JSON = ROOT / "graphify-out" / "graph.json"

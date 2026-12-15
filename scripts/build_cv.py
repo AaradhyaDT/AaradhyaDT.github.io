@@ -7,9 +7,9 @@ Derived outputs:
   - assets/js/data/resume-data.js (interactive on-site CV viewer)
 """
 import argparse
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPILER = ROOT / "scripts" / "compile_cv.py"

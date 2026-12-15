@@ -10,7 +10,6 @@ Spins up a lightweight local server and validates:
 
 import http.server
 import mimetypes
-import os
 import re
 import socketserver
 import sys

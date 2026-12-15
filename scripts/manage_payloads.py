@@ -176,7 +176,7 @@ def cmd_list(as_json: bool = False):
     print()
 
 
-def cmd_get(key: str, passcode: str = None, as_json: bool = False):
+def cmd_get(key: str, passcode: str | None = None, as_json: bool = False):
     payloads = read_access_payloads()
     if key not in payloads:
         print(f"Error: Payload key '{key}' not found.", file=sys.stderr)
@@ -194,7 +194,7 @@ def cmd_get(key: str, passcode: str = None, as_json: bool = False):
         sys.exit(1)
 
 
-def cmd_set(key: str, content: str, passcode: str = None):
+def cmd_set(key: str, content: str, passcode: str | None = None):
     payloads = read_access_payloads()
     is_new = key not in payloads
     code = passcode or get_default_passcode_for_key(key)
