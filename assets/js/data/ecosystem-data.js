@@ -317,6 +317,16 @@ window.ECOSYSTEM_DATA = {
    "order": 4
   },
   {
+   "id": "p-049",
+   "label": "RSVP Reader",
+   "kind": "project",
+   "group": "applications",
+   "description": "RSVP Reader displays one word at a time in a fixed position using Rapid Serial Visual Presentation. Open a PDF or EPUB and adjust the pace in words per minute.",
+   "search": "RSVP Reader RSVP Reader — Browser Speed Reading PDF EPUB Svelte",
+   "column": 3,
+   "order": 1024
+  },
+  {
    "id": "p-030",
    "label": "WinGovernor",
    "kind": "project",
@@ -324,7 +334,7 @@ window.ECOSYSTEM_DATA = {
    "description": "Shipped WinGovernor (v2.6.4, formerly NovaOptimizer), a C# and WPF desktop utility targeting .NET 10 with memory-management operations, background CPU throttling, and Linux/macOS read-only diagnostic previews.",
    "search": "WinGovernor WinGovernor — Windows Memory & Task Governance Desktop Utility C# / .NET 10 WPF Win32 NT Kernel Memory Management Task Manager Turbo Boost Windows 11",
    "column": 3,
-   "order": 1024
+   "order": 1025
   },
   {
    "id": "p-021",
@@ -334,7 +344,7 @@ window.ECOSYSTEM_DATA = {
    "description": "Developed a React and TypeScript polling project with choice questions, Q&A, word clouds, and QR-code joining.",
    "search": "Pulse Live Pulse Live — Real-Time Interactive Polling Platform React 19 TypeScript Vite Supabase WebSockets React Router v7 Lucide Icons QR Code",
    "column": 3,
-   "order": 1025
+   "order": 1026
   },
   {
    "id": "p-020",
@@ -344,7 +354,7 @@ window.ECOSYSTEM_DATA = {
    "description": "Built a column-by-column backtracking solver, an answer checker, and a FastAPI wrapper for puzzle requests and optional metrics.",
    "search": "Cryptarithmetic Solver & API Cryptarithmetic Solver & API Python FastAPI Backtracking Docker Algorithm Design",
    "column": 3,
-   "order": 1026
+   "order": 1027
   },
   {
    "id": "p-015",
@@ -354,7 +364,7 @@ window.ECOSYSTEM_DATA = {
    "description": "Prepared a Vite-based teaching application for the IEEE KEC workshop, progressing from greeting and props examples to counters and a live clock.",
    "search": "IEEE KEC React Workshop IEEE KEC React Workshop React Vite JavaScript Teaching Material",
    "column": 3,
-   "order": 1027
+   "order": 1028
   },
   {
    "id": "p-003",
@@ -365,7 +375,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 1 · Cardiac Event Data Wrangling Cardiac Event Data Wrangling Python Pandas EDA Data Wrangling",
    "week": 1,
    "column": 3,
-   "order": 1028
+   "order": 1029
   },
   {
    "id": "p-004",
@@ -376,7 +386,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 2 · Customer API App Customer API App FastAPI PostgreSQL SQLAlchemy Pydantic Docker 12-Factor App",
    "week": 2,
    "column": 3,
-   "order": 1029
+   "order": 1030
   },
   {
    "id": "p-005",
@@ -387,7 +397,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 3 · Text-to-SQL Agentic Pipeline Text-to-SQL Agentic Pipeline Python FastAPI Streamlit GPT-4o-mini PostgreSQL Docker Prompt Chaining",
    "week": 3,
    "column": 3,
-   "order": 1030
+   "order": 1031
   },
   {
    "id": "p-006",
@@ -398,7 +408,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 4 · Telco Churn & CLV ML Pipeline Telco Churn & CLV ML Pipeline Python scikit-learn Logistic Regression Ridge Lasso Pandas Papermill",
    "week": 4,
    "column": 3,
-   "order": 1031
+   "order": 1032
   },
   {
    "id": "p-008",
@@ -409,7 +419,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 5 · Telco Churn Tree-Based Ensemble Pipeline Telco Churn Tree-Based Ensemble Pipeline Python XGBoost Random Forest SHAP ImbPipeline SMOTE Joblib scikit-learn",
    "week": 5,
    "column": 3,
-   "order": 1032
+   "order": 1033
   },
   {
    "id": "p-009",
@@ -420,7 +430,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 6 · Probabilistic Models Probabilistic Models Python PyMC ArviZ pgmpy Bayesian Inference scikit-learn Pandas",
    "week": 6,
    "column": 3,
-   "order": 1033
+   "order": 1034
   },
   {
    "id": "p-011",
@@ -431,7 +441,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 7 · Customer Segmentation Customer Segmentation Python scikit-learn K-Means Hierarchical Clustering DBSCAN RFM Pandas scipy",
    "week": 7,
    "column": 3,
-   "order": 1034
+   "order": 1035
   },
   {
    "id": "p-016",
@@ -442,7 +452,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 8 · Forecasting Forecasting Python statsmodels SARIMA Holt-Winters Prophet LightGBM LSTM XGBoost",
    "week": 8,
    "column": 3,
-   "order": 1035
+   "order": 1036
   },
   {
    "id": "p-017",
@@ -453,7 +463,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 9 · NEU Steel Defect CNN NEU Steel Defect CNN Python PyTorch torchvision CNN Optuna scikit-learn",
    "week": 9,
    "column": 3,
-   "order": 1036
+   "order": 1037
   },
   {
    "id": "p-019",
@@ -464,7 +474,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 10 · Image Processing Image Processing Python OpenCV NumPy Matplotlib HSV Segmentation Canny Edge Detection Hough Transform",
    "week": 10,
    "column": 3,
-   "order": 1037
+   "order": 1038
   },
   {
    "id": "p-022",
@@ -475,7 +485,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 11 · Vision Transformers Vision Transformers Python PyTorch torchvision timm CLIP ONNX GradCAM Vision Transformers",
    "week": 11,
    "column": 3,
-   "order": 1038
+   "order": 1039
   },
   {
    "id": "p-024",
@@ -486,7 +496,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 12 · NER for Customer Support NER for Customer Support Python NER CoNLL-2003 Feature Engineering NLP",
    "week": 12,
    "column": 3,
-   "order": 1039
+   "order": 1040
   },
   {
    "id": "p-027",
@@ -497,7 +507,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 13 · LSTM Text Classification LSTM Text Classification Python PyTorch LSTM AG_NEWS NLP",
    "week": 13,
    "column": 3,
-   "order": 1040
+   "order": 1041
   },
   {
    "id": "p-028",
@@ -508,7 +518,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 14 · Agentic Intent Routing Agentic Intent Routing Python BERT Fine-Tuning SLM Intent Classification Stratified Split",
    "week": 14,
    "column": 3,
-   "order": 1041
+   "order": 1042
   },
   {
    "id": "p-045",
@@ -519,7 +529,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 15 · RAG AI Assistant RAG AI Assistant Python FastAPI RAG Qdrant Streamlit vLLM Docker",
    "week": 15,
    "column": 3,
-   "order": 1042
+   "order": 1043
   },
   {
    "id": "p-046",
@@ -530,7 +540,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 16 · Verified Agentic Assistant Verified Agentic Assistant Python Agentic AI RAG Context Engineering Evaluation FastAPI",
    "week": 16,
    "column": 3,
-   "order": 1043
+   "order": 1044
   },
   {
    "id": "p-043",
@@ -541,7 +551,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 17 · Agentic AI & Telco Churn MLOps Agentic AI & Telco Churn MLOps Python MLOps MLflow Evidently AI Airflow LLM Evaluation FastAPI",
    "week": 17,
    "column": 3,
-   "order": 1044
+   "order": 1045
   },
   {
    "id": "p-044",
@@ -552,7 +562,7 @@ window.ECOSYSTEM_DATA = {
    "search": "Week 18 · Trustworthy AI Guardrails Trustworthy AI Guardrails Python AI Safety Prompt Injection PII Pydantic LLM Guardrails",
    "week": 18,
    "column": 3,
-   "order": 1045
+   "order": 1046
   },
   {
    "id": "p-026",

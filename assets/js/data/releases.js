@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.9",
+    version: "v60.10",
     date: "2026-12-15",
     sha: "7c0ccfb933fe642e90bd3fa5dfb840c1cc9da056",
     title: "update hero portrait and KEC Makerspace label (#81) (#82)",

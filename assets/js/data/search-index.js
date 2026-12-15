@@ -454,6 +454,13 @@ const SEARCH_STATIC_INDEX = {
   },
   {
     "type": "project",
+    "title": "RSVP Reader — Browser Speed Reading",
+    "meta": "PDF, EPUB, Svelte",
+    "href": "projects.html#p-049",
+    "text": "rsvp reader — browser speed reading rsvp reader displays one word at a time in a fixed position using rapid serial visual presentation. open a pdf or epub and adjust the pace in words per minute. pdf epub svelte"
+  },
+  {
+    "type": "project",
     "title": "WinGovernor — Windows Memory & Task Governance Desktop Utility",
     "meta": "C# / .NET 10, WPF, Win32 NT Kernel",
     "href": "projects.html#p-030",
