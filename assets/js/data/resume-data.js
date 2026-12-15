@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-11-19, sha256:42c35094c16841aa).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-11-19, sha256:307239b0c4be1ac6).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -91,10 +91,10 @@ const RESUME_DATA = {
               ]
             },
             {
-              "header": "Win-Governor (NovaOptimizer) & Win-Vault — Windows Systems & Privacy Utilities",
-              "sub": "C# / .NET · WPF · Python · Win32 / NT Kernel APIs · NTFS ACLs · PowerShell",
+              "header": "WinGovernor (v2.6.4) & Win-Vault — Systems & Privacy Utilities",
+              "sub": "C# / .NET 10 · WPF · Python · Win32 / NT Kernel APIs · NTFS ACLs · PowerShell",
               "bullets": [
-                "Built Win-Governor / NovaOptimizer (#p-030) using Win32 memory APIs to reclaim 1.2–3.4 GB working-set RAM under heavy multitasking with explicit user control over when operations run.",
+                "Shipped WinGovernor v2.6.4 (#p-030) for Windows x64 using Win32 memory APIs to reclaim 1.2–3.4 GB working-set RAM under heavy multitasking with explicit user control, plus Linux and macOS read-only diagnostic previews.",
                 "Built Win-Vault, a lightweight directory privacy utility enforcing kernel-level NTFS ACL access restrictions without third-party drivers."
               ]
             },
@@ -382,10 +382,10 @@ const RESUME_DATA = {
               ]
             },
             {
-              "header": "Win-Governor (NovaOptimizer) & Win-Vault — Windows Systems & Privacy Utilities",
-              "sub": "C# / .NET · WPF · Python · Win32 / NT Kernel APIs · NTFS ACLs · PowerShell",
+              "header": "WinGovernor (v2.6.4) & Win-Vault — Systems & Privacy Utilities",
+              "sub": "C# / .NET 10 · WPF · Python · Win32 / NT Kernel APIs · NTFS ACLs · PowerShell",
               "bullets": [
-                "Built Win-Governor / NovaOptimizer (#p-030) using Win32 memory APIs to reclaim 1.2–3.4 GB working-set RAM under heavy multitasking with explicit user control over when operations run.",
+                "Shipped WinGovernor v2.6.4 (#p-030) for Windows x64 using Win32 memory APIs to reclaim 1.2–3.4 GB working-set RAM under heavy multitasking with explicit user control, plus Linux and macOS read-only diagnostic previews.",
                 "Built Win-Vault, a lightweight directory privacy utility enforcing kernel-level NTFS ACL access restrictions without third-party drivers."
               ]
             },

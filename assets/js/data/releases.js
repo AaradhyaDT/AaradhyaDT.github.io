@@ -7,6 +7,15 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
+    version: 'v60',
+    date: '2026-12-15',
+    sha: 'eb8c3516',
+    title: "Public Product & Research Positioning Refresh",
+    highlights: [
+      "Featured WinGovernor v2.6.4 on homepage; aligned balanced AI/Systems positioning across core pages; added X and Instagram links; logged journey j-040; recompiled ATS CV suite."
+    ]
+  },
+  {
     version: "v59.5",
     date: "2026-12-13",
     sha: "71dc672ed55fb14ad5e147d2363e92ac1e2332bf",

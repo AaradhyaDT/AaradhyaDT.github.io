@@ -28,7 +28,7 @@
     "profiles_by_preset": {
       "master": "Final-year (8th Semester) Electronics, Communication and Information Engineering student at IOE, Kathmandu Engineering College, building applied ML systems, AI workflow tooling, and embedded ML software. Fuse AI Fellow (Fusemachines) and NSSR DataCamp Fellow. I use AI where it adds value, turn repeatable work into reusable tools, and verify results with tests and explicit evaluation. Work spans demographic fairness auditing, multi-provider agent coordination, Model Context Protocol (MCP) infrastructure, edge ML inference on ESP32-S3, near-memory ingress simulation, and native Windows systems utilities.",
       "research": "Final-year Electronics, Communication and Information Engineering undergraduate focusing on applied AI fairness auditing, empirical model evaluation, and near-memory systems research. Fuse AI Fellow co-developing diagnostic prediction-auditing frameworks measuring canonical demographic parity and error-rate disparities across intersectional cohorts (AIF360, Fairlearn), alongside SimPy discrete-event modeling of ingress processing architectures and edge classifier validation on wearable IMU benchmarks.",
-      "systems": "Final-year Electronics, Communication and Information Engineering undergraduate building embedded ML software, control firmware, desktop systems utilities, and zero-cloud transport tools. ML and gateway lead for SPARK (ESP32-S3 wearable fall detection combining kinematic gating with an 18.5 KB INT8 CNN under FreeRTOS), developer of Win-Governor, Win-Vault, and Headless LocalSend Substrate. Experienced in C/C++, TFLite Micro, Win32/NTFS APIs, and deterministic verification.",
+      "systems": "Final-year Electronics, Communication and Information Engineering undergraduate building embedded ML software, control firmware, desktop systems utilities, and zero-cloud transport tools. ML and gateway lead for SPARK (ESP32-S3 wearable fall detection combining kinematic gating with an 18.5 KB INT8 CNN under FreeRTOS), developer of WinGovernor, Win-Vault, and Headless LocalSend Substrate. Experienced in C/C++, C#/.NET 10, TFLite Micro, Win32/NTFS APIs, and deterministic verification.",
       "aiml": "Final-year engineering student and Fuse AI Fellow building applied machine learning pipelines, model-evaluation frameworks, and trustworthy AI guardrails. Experienced in demographic fairness auditing (AIF360, Fairlearn), RAG and citation-verified agentic pipelines, tabular classification with explainability (XGBoost, LightGBM, SHAP), and MLOps workflows (FastAPI, Docker, MLflow, Evidently, Airflow).",
       "fullstack": "Final-year engineering student building AI workflow tooling, multi-provider coordination harnesses, and developer infrastructure. Developer of Fleet Orchestrator (task state, provider adapters, scheduling, and live inspection), Agent-Customization-Sync (cross-IDE configuration snapshots and SHA-256 drift audits), Super-NLM, Windows Pilot, GitHub Pilot, and custom Model Context Protocol (MCP) bridges.",
       "compact": "Final-year Electronics & Information Engineering student at IOE Kathmandu Engineering College and Fuse AI Fellow. Builds applied ML systems, embedded Edge AI (ESP32-S3 / TFLite Micro), and AI workflow tooling. Uses AI where it adds value, turns repeatable work into reusable tools, and checks results with tests and explicit evaluation."
@@ -537,12 +537,12 @@
     },
     {
       "id": "win_governor_vault",
-      "title": "Win-Governor (NovaOptimizer) & Win-Vault — Windows Systems & Privacy Utilities",
+      "title": "WinGovernor (v2.6.4) & Win-Vault — Systems & Privacy Utilities",
       "subtitle": "Native OS Kernel Memory & NTFS Security Tooling",
       "context": "Windows Systems Utilities",
       "dates": "2025 – 2026",
       "tech_stack": [
-        "C# / .NET",
+        "C# / .NET 10",
         "WPF",
         "Python",
         "Win32 / NT Kernel APIs",
@@ -550,17 +550,17 @@
         "PowerShell"
       ],
       "links": {
-        "portfolio": "https://aaradhyadt.github.io/projects.html#p-030",
+        "portfolio": "https://aaradhyadt.github.io/WinGovernor/",
         "github": "https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer"
       },
       "tags": [
         "master",
         "systems"
       ],
-      "summary": "Native Windows memory-management controls and zero-dependency NTFS Access Control List folder locking.",
+      "summary": "Native Windows x64 memory-management and task governance utility (.NET 10 / WPF) with Linux/macOS diagnostic previews, plus zero-dependency NTFS folder locking.",
       "bullets": [
         {
-          "text": "Built **Win-Governor / NovaOptimizer** (#p-030) using Win32 memory APIs to reclaim **1.2–3.4 GB working-set RAM** under heavy multitasking with explicit user control over when operations run.",
+          "text": "Shipped **WinGovernor v2.6.4** (#p-030) for Windows x64 using Win32 memory APIs to reclaim **1.2–3.4 GB working-set RAM** under heavy multitasking with explicit user control, plus Linux and macOS read-only diagnostic previews.",
           "tags": [
             "master",
             "systems"

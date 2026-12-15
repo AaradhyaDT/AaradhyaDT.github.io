@@ -1,7 +1,11 @@
-﻿# Portfolio Website Tracker — v59.5
+﻿# Portfolio Website Tracker — v60
 
-Last updated: _2026-12-13_
+Last updated: _2026-12-15_
 
+
+
+- **v60 (Major Release) — Public Product & Research Positioning Refresh.** Shipped public product & research positioning refresh.
+  - Featured WinGovernor v2.6.4 on homepage; aligned balanced AI/Systems positioning across core pages; added X and Instagram links; logged journey j-040; recompiled ATS CV suite.
 
 - **v59 (Major Release) — Project Constellation 4-Layer Architecture.** Shipped project constellation 4-layer architecture.
   - Core updates and architectural improvements for v59
@@ -909,7 +913,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v59.5`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 
