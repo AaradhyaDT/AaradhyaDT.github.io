@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.9",
     date: "2026-12-15",
-    sha: "2aede489d4db9dd2cfb911a1e85c3ea9a4395f30",
-    title: "set KEC Music Club role to Member and link Instagram",
+    sha: "7c0ccfb933fe642e90bd3fa5dfb840c1cc9da056",
+    title: "update hero portrait and KEC Makerspace label (#81) (#82)",
     highlights: []
   },
   {
