@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.6",
+    version: "v60.7",
     date: "2026-12-15",
     sha: "fdfe693a6353593bf5288624652c27c90afa3ab2",
     title: "add KEC Music Club 6th lotus petal and visual Work previews",
