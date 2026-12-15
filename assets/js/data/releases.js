@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.4",
     date: "2026-12-15",
-    sha: "193b4b7bce71cbab9ad20472b7d7ac9055f3d362",
-    title: "precache WinGovernor offline and expand Lighthouse coverage",
+    sha: "d181d42523f8f59a481f6b2e52dff37fefb4c232",
+    title: "add Live Showcases section for GitHub Pages and Vercel apps",
     highlights: []
   },
   {
