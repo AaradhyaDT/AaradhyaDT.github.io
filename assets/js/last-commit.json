@@ -1,6 +1,6 @@
 {
-  "sha": "f57bb7eb1439eb5474e9a4e45525dc21d9d96967",
-  "shortSha": "f57bb7e",
-  "date": "2026-12-15T08:08:07+05:45",
-  "message": "update(about): update verify.yml, README.md +38 more - agent entrypoints. (+180/-72)"
+  "sha": "57f233843a345fd2dbf9f2524f7a6043b5490e19",
+  "shortSha": "57f2338",
+  "date": "2026-12-15T08:10:07+05:45",
+  "message": "feat(projects): align WinGovernor v2.6.4 catalog card and subpage polish"
 }
