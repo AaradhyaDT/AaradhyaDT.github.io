@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.10",
     date: "2026-12-15",
-    sha: "7c0ccfb933fe642e90bd3fa5dfb840c1cc9da056",
-    title: "update hero portrait and KEC Makerspace label (#81) (#82)",
+    sha: "d1cb893a389c9be068b4c42f6dad1cd60fe487d5",
+    title: "share logo motion and keep RSVP static (#80) (#83)",
     highlights: []
   },
   {
