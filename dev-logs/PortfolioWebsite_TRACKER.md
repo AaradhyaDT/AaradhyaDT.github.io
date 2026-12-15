@@ -6,6 +6,7 @@ Last updated: _2026-12-15_
 
 - **v60 (Major Release) — Public Product & Research Positioning Refresh.** Shipped public product & research positioning refresh.
   - Featured WinGovernor v2.6.4 on homepage; aligned balanced AI/Systems positioning across core pages; added X and Instagram links; logged journey j-040; recompiled ATS CV suite.
+  - **Portfolio Overhaul `v60.0–v60.6` (#75)**: Shipped `f57bb7eb` (`v60.0` positioning, socials, `j-040`, 6 CV presets), `57f23384` (`v60.1` `p-030` WinGovernor v2.6.4 & `WinGovernor/index.html` back-link), `8244849a` (`v60.2` `llms.txt` & `verify.py` subpage sitemap), `193b4b7b` (`v60.3` `sw.js` & `.lighthouserc.json`), `d181d425` (`v60.4` Live Showcases & `p-018` SPARK portal), `f3231ec6` (`v60.5` unified tabbed `#work`), and `fdfe693a` (`v60.6` KEC Music Club 6th Tang Lotus petal `#exp-kec-music`, official SVG logos, 16:9 previews, zero-overlap tabs). Verified via `verify.py` (26/26 PASS), `pytest` (22/22), and E2E smoke (42/42).
 
 - **v59 (Major Release) — Project Constellation 4-Layer Architecture.** Shipped project constellation 4-layer architecture.
   - Core updates and architectural improvements for v59
