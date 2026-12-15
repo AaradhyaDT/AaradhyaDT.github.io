@@ -33,7 +33,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 with open(ROOT / '404.html', 'rb') as f:
                     self.wfile.write(f.read())
-            except Exception:
+            except OSError:
                 super().send_error(code, message, explain)
         else:
             super().send_error(code, message, explain)

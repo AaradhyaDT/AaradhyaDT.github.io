@@ -365,7 +365,7 @@ def check_search_index_sync():
         else:
             log_pass(cat, f"search index up to date ({len(achievements)} achievements, "
                           f"{len(projects)} projects)")
-    except Exception as e:
+    except (ImportError, OSError, ValueError, KeyError, TypeError, RuntimeError) as e:
         log_warning(cat, f"could not run search index check: {e}")
 
 
@@ -532,7 +532,7 @@ def check_js_syntax():
             continue
         try:
             result = subprocess.run(
-                [node, "--check", str(js_file)],
+                [node, "--check", str(js_file)], check=False,
                 capture_output=True, text=True, timeout=10
             )
             if result.returncode != 0:
@@ -542,7 +542,7 @@ def check_js_syntax():
         except subprocess.TimeoutExpired:
             log_warning(cat, f"{js_file.name} — node --check timed out")
             all_ok = False
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError, UnicodeError) as e:
             log_warning(cat, f"{js_file.name} — check failed: {e}")
             all_ok = False
 
@@ -1343,7 +1343,7 @@ def check_unit_tests():
         else:
             try:
                 proc = subprocess.run(
-                    [node_bin, "--test"],
+                    [node_bin, "--test"], check=False,
                     cwd=str(ROOT),
                     capture_output=True,
                     text=True,
@@ -1361,14 +1361,14 @@ def check_unit_tests():
                     log_pass(cat, f"all JS unit tests passed cleanly{count_str}")
             except subprocess.TimeoutExpired:
                 log_error(cat, "JS unit tests timed out after 15s")
-            except Exception as e:
+            except (OSError, subprocess.SubprocessError, UnicodeError) as e:
                 log_error(cat, f"failed to execute JS unit tests: {e}")
 
     # Python regression tests
     py_bin = sys.executable
     try:
         proc_py = subprocess.run(
-            [py_bin, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_*.py"],
+            [py_bin, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_*.py"], check=False,
             cwd=str(ROOT),
             capture_output=True,
             text=True,
@@ -1386,7 +1386,7 @@ def check_unit_tests():
             log_pass(cat, f"all Python unit tests passed cleanly{count_str}")
     except subprocess.TimeoutExpired:
         log_error(cat, "Python unit tests timed out after 25s")
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError, UnicodeError) as e:
         log_error(cat, f"failed to execute Python unit tests: {e}")
 
 

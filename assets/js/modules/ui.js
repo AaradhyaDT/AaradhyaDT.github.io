@@ -1233,8 +1233,8 @@ function initResponsiveReading() {
     update();
     media.addEventListener('change', update);
   }
-  disclose([...document.querySelectorAll('#hero .hero-right')], 'Portrait and background', '(max-width: 600px)', 'responsive-profile');
-  disclose([...document.querySelectorAll('#hero .hero-pills')], 'Focus areas', '(max-width: 600px)', 'responsive-focus');
+
+  disclose([...document.querySelectorAll('#hero .status-label, #hero .status-items')], 'Profile details', '(max-width: 600px)');
   disclose([...document.querySelectorAll('#ecosystem-browser')], 'Explore project connections', '(max-width: 1024px)');
   disclose([...document.querySelectorAll('#projects > .project-category-nav, #projects > .projects-header-bar')], 'Browse categories and filters', '(max-width: 600px)', 'responsive-browse');
   disclose([...document.querySelectorAll('#site-tools')], 'Tools, shortcuts, and research notes', '(max-width: 600px)');

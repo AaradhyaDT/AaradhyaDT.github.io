@@ -150,18 +150,13 @@ function initSwipeNav() {
   if (!window.matchMedia('(pointer: coarse)').matches) return;
   if (typeof SITE === 'undefined' || !SITE.navLinks) return;
 
-  const pages = SITE.navLinks.map(l => ({
-    label: l.label,
-    href: l.href
-  }));
-  // Add Contact at the end
-  pages.push({ label: 'Contact', href: '/contact.html' });
-
-  // Find current page index
-  const currentPath = location.pathname.replace(/\/$/, '/index.html');
-  let currentIdx = pages.findIndex(p =>
-    currentPath.endsWith(p.href) || currentPath.endsWith(p.href.replace('/', ''))
-  );
+  const pages = [
+    { label: 'Home', href: '/index.html' },
+    ...SITE.navLinks,
+    { label: 'Contact', href: '/contact.html' }
+  ];
+  const currentPath = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/index';
+  const currentIdx = pages.findIndex(page => page.href === currentPath + '.html');
   if (currentIdx === -1) return;
 
   // Create swipe indicator elements
@@ -182,12 +177,24 @@ function initSwipeNav() {
   let startX = 0, startY = 0, swiping = false;
   const THRESHOLD = 80;
 
+  function resetSwipe() {
+    swiping = false;
+    leftIndicator.classList.remove('visible');
+    rightIndicator.classList.remove('visible');
+  }
+
+  document.addEventListener('touchcancel', resetSwipe, { passive: true });
+
   document.addEventListener('touchstart', e => {
+    resetSwipe();
     if (e.touches.length !== 1) return;
-    // Don't swipe when interacting with terminal, modals, or drawer
+    // Leave controls and horizontally scrollable regions to their own gestures.
     const el = e.target;
     if (el.closest('.terminal-card, .nav-drawer, #cmdk, #cert-lightbox, #whatsNewModal, #shortcutsModal, #accessModalOverlay, #resumeModalOverlay, #tourOverlay, #skillRadarModalOverlay, .access-modal-overlay, .resume-modal-overlay, .tour-overlay, [role="dialog"], [aria-modal="true"], .form-input, .form-textarea, input, textarea, summary, .responsive-disclosure')) return;
 
+    for (let node = el; node && node !== document.body; node = node.parentElement) {
+      if (node.scrollWidth > node.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(node).overflowX)) return;
+    }
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
     swiping = true;
@@ -200,9 +207,7 @@ function initSwipeNav() {
 
     // Only track horizontal swipes
     if (dy > Math.abs(dx) * 0.6) {
-      swiping = false;
-      leftIndicator.classList.remove('visible');
-      rightIndicator.classList.remove('visible');
+      resetSwipe();
       return;
     }
 
@@ -222,13 +227,10 @@ function initSwipeNav() {
 
   document.addEventListener('touchend', e => {
     if (!swiping) return;
-    swiping = false;
+    resetSwipe();
 
     const dx = e.changedTouches[0].clientX - startX;
     const dy = Math.abs(e.changedTouches[0].clientY - startY);
-
-    leftIndicator.classList.remove('visible');
-    rightIndicator.classList.remove('visible');
 
     if (Math.abs(dx) < THRESHOLD || dy > Math.abs(dx) * 0.6) return;
 

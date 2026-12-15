@@ -38,7 +38,7 @@ def generate_payload():
                         # Format the payload for Ox Alpha
                         output_payload.append(f"\n--- FILE: {file_path} ---")
                         output_payload.append(clean_text)
-                except Exception as e:
+                except (OSError, UnicodeError) as e:
                     print(f"Skipping {file_path} due to error: {e}")
 
     # Save the combined payload to a single text document

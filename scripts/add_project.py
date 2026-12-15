@@ -367,7 +367,7 @@ def add_project(
             subprocess.run([sys.executable, str(EXTRACT_INDEX_PY)], check=False)
             index_success = True
         if VERIFY_PY.exists():
-            res = subprocess.run([sys.executable, str(VERIFY_PY)], capture_output=True, text=True)
+            res = subprocess.run([sys.executable, str(VERIFY_PY)], check=False, capture_output=True, text=True)
             verify_output = res.stdout
 
     return {

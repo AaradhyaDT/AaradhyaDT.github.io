@@ -78,9 +78,11 @@ class ReleaseStampTests(unittest.TestCase):
 
     def test_git_resolution_failure_does_not_invent_a_sha(self):
         before = self.releases.read_bytes()
-        with patch.object(automation, "run_command", return_value=(1, "", "No history")):
-            with self.assertRaisesRegex(RuntimeError, "Cannot resolve"):
-                automation.stamp_release()
+        with (
+            patch.object(automation, "run_command", return_value=(1, "", "No history")),
+            self.assertRaisesRegex(RuntimeError, "Cannot resolve"),
+        ):
+            automation.stamp_release()
         self.assertEqual(self.releases.read_bytes(), before)
 
 

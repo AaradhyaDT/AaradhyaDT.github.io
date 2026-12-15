@@ -474,7 +474,7 @@ def convert_docx_to_pdf(docx_path: Path, pdf_path: Path):
         raise FileNotFoundError(f"WordCraft CLI not found at: {WORDCRAFT_CLI}")
 
     cmd = [str(WORDCRAFT_CLI), "convert", str(docx_path), str(pdf_path)]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, check=False, capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"WordCraft conversion failed: {res.stderr}\n{res.stdout}")
     print(f"Generated PDF: {pdf_path} ({pdf_path.stat().st_size:,} bytes)")

@@ -72,7 +72,7 @@ def get_oauth_credentials() -> tuple[str | None, str | None, str | None]:
             inst = raw.get("installed") or raw.get("web") or raw
             client_id = inst.get("client_id")
             client_secret = inst.get("client_secret")
-        except Exception as e:
+        except (OSError, ValueError, AttributeError) as e:
             print(f"[WARN] Failed to parse GDRIVE_CLIENT_SECRET_JSON: {e}")
 
     # Fallback to local credential files if environment variables are not set
@@ -85,7 +85,7 @@ def get_oauth_credentials() -> tuple[str | None, str | None, str | None]:
                     keys = oauth.get("installed") or oauth.get("web") or oauth
                     client_id = keys.get("client_id")
                     client_secret = keys.get("client_secret")
-            except Exception as e:
+            except (OSError, ValueError, AttributeError) as e:
                 print(f"[WARN] Failed to read local OAuth credentials from {oauth_path}: {e}")
 
     if not refresh_token:
@@ -95,7 +95,7 @@ def get_oauth_credentials() -> tuple[str | None, str | None, str | None]:
                 with open(creds_path, "r", encoding="utf-8") as f:
                     creds = json.load(f)
                     refresh_token = creds.get("refresh_token")
-            except Exception as e:
+            except (OSError, ValueError, AttributeError) as e:
                 print(f"[WARN] Failed to read local server credentials from {creds_path}: {e}")
 
     return client_id, client_secret, refresh_token
@@ -134,7 +134,7 @@ def find_drive_file_by_name(access_token: str, folder_id: str, file_name: str) -
         files = data.get("files", [])
         if files:
             return files[0]["id"]
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"[WARN] Could not query Drive files: {e}")
     return None
 
@@ -152,7 +152,7 @@ def update_drive_file(access_token: str, file_id: str, content_bytes: bytes, mim
     except urllib.error.HTTPError as e:
         print(f"[ERROR] Drive PATCH failed ({e.code}): {e.msg}")
         return False
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"[ERROR] Drive PATCH failed: {e}")
         return False
 
@@ -217,7 +217,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
     print(f"[NOTEBOOKLM] Triggering source sync for notebook {notebook_id}...")
     try:
         res = subprocess.run(
-            [str(nlm_bin), "source", "sync", notebook_id, "--confirm"],
+            [str(nlm_bin), "source", "sync", notebook_id, "--confirm"], check=False,
             capture_output=True,
             text=True,
             timeout=120
@@ -225,7 +225,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
         out = (res.stdout or res.stderr or "").strip()
         print(f"[NOTEBOOKLM] Sync output: {out}")
         return res.returncode == 0
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError) as e:
         print(f"[NOTEBOOKLM] Sync invocation failed: {e}")
         return False
 
@@ -359,7 +359,7 @@ def sync_manifest(
                 meta["sha256"] = content_hash
                 manifest_modified = True
                 success_count += 1
-            except Exception as e:
+            except (OSError, ValueError, KeyError, TypeError) as e:
                 print(f"FAILED: {e}")
                 failure_count += 1
 

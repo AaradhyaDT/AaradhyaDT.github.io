@@ -31,7 +31,7 @@ def sha(path):
 
 
 def run(path, args):
-    result = subprocess.run(args,cwd=path,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60,
+    result = subprocess.run(args, check=False, cwd=path,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60,
                             env=dict(os.environ,PYTHONIOENCODING='utf-8'))
     if result.returncode:
         raise RuntimeError(result.stdout+result.stderr)

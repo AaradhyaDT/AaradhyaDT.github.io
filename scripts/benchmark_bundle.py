@@ -45,7 +45,7 @@ def get_file_metrics(filepath: Path) -> dict:
             "lines": lines,
             "ratio": round((1 - len(gz) / max(len(content), 1)) * 100, 1)
         }
-    except Exception as e:
+    except (OSError, UnicodeError) as e:
         return {"raw": 0, "gzip": 0, "lines": 0, "error": str(e)}
 
 

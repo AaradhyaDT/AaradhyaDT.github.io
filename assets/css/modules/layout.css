@@ -38,10 +38,9 @@
 @media (max-width: 600px) {
   .phone-copy { display: inline; }
   .tablet-copy { display: none; }
-  #hero .responsive-focus { order: 2; }
-  #hero .responsive-profile { width: 100%; margin: 0; }
+  #hero .hero-right { width: 100%; margin: 0; }
   #hero .hero-content-row { gap: 1rem; }
-  #hero:has(.responsive-profile) { min-height: auto; }
+  #hero { min-height: auto; }
   #hero .hero-actions { flex-direction: row; flex-wrap: wrap; }
   #work .featured-grid { grid-template-columns: 1fr; }
   #page-header .color-legend, #page-header .reading-time-badge { display: none; }

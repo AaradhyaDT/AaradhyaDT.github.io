@@ -75,7 +75,7 @@ def extract_code_snippet(file_path: Path, start_line: int | None, count: int = 2
         return []
     try:
         lines = file_path.read_text(encoding="utf-8", errors="replace").splitlines()
-    except Exception:
+    except OSError:
         return []
 
     total = len(lines)
@@ -138,9 +138,12 @@ class GraphIndex:
 
         for node in self.nodes:
             source_file = node.get("source_file") or ""
-            if file_filter:
-                if not fnmatch.fnmatch(source_file.lower(), file_filter.lower()) and file_filter.lower() not in source_file.lower():
-                    continue
+            if (
+                file_filter
+                and not fnmatch.fnmatch(source_file.lower(), file_filter.lower())
+                and file_filter.lower() not in source_file.lower()
+            ):
+                continue
 
             if type_filter:
                 node_type = (node.get("file_type") or node.get("node_kind") or node.get("type") or "").lower()
