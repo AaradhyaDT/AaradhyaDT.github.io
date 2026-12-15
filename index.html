@@ -3089,53 +3089,56 @@
       object-fit: contain;
     }
 
-    .wg-needle {
-      transform-origin: 128px 136px;
-      transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    /* BiasAperture site/index.html and SPARK docs/site/index.html */
+    .work-card-logo {
+      --brand-lens-ground: #0f172a;
+      --brand-lens-border: rgba(148, 163, 184, 0.28);
+      --brand-blade-primary: #e2e8f0;
+      --brand-blade-accent: #38bdf8;
     }
-    .work-card:hover .wg-needle,
-    .work-card:focus-within .wg-needle { transform: rotate(315deg); }
+    html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
+    .brand-iris-stage { transform: translate(12px, 12px) scale(0.76); }
 
-    .ba-iris {
-      transform-origin: 50px 50px;
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .work-card:hover .ba-iris,
-    .work-card:focus-within .ba-iris { transform: rotate(60deg); }
-
-    .spark-arc-outer,
-    .spark-arc-inner {
-      transform-origin: 11px 84px;
-      transition: transform 450ms ease, opacity 450ms ease;
-    }
-    .work-card:hover .spark-arc-outer,
-    .work-card:focus-within .spark-arc-outer { transform: scale(1.05); }
-    .work-card:hover .spark-arc-inner,
-    .work-card:focus-within .spark-arc-inner { transform: scale(1.03); opacity: 0.85; }
-
-    .rsvp-tick-top,
-    .rsvp-tick-bot {
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .work-card:hover .rsvp-tick-top,
-    .work-card:focus-within .rsvp-tick-top { transform: translateY(1.5px); }
-    .work-card:hover .rsvp-tick-bot,
-    .work-card:focus-within .rsvp-tick-bot { transform: translateY(-1.5px); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .wg-needle, .ba-iris, .spark-arc-outer, .spark-arc-inner, .rsvp-tick-top, .rsvp-tick-bot {
-        transition: none;
-        transform: none;
+    @media (prefers-reduced-motion: no-preference) {
+      .wg-needle {
+        transform-origin: 128px 136px;
+        transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
       }
-      .work-card:hover .wg-needle, .work-card:focus-within .wg-needle,
-      .work-card:hover .ba-iris, .work-card:focus-within .ba-iris,
-      .work-card:hover .spark-arc-outer, .work-card:focus-within .spark-arc-outer,
-      .work-card:hover .spark-arc-inner, .work-card:focus-within .spark-arc-inner,
-      .work-card:hover .rsvp-tick-top, .work-card:focus-within .rsvp-tick-top,
-      .work-card:hover .rsvp-tick-bot, .work-card:focus-within .rsvp-tick-bot {
-        transform: none;
+      .work-card:is(:hover, :focus-within, .logo-intro) .wg-needle { transform: rotate(315deg); }
+
+      .brand-iris-blade, .brand-eye-iris, .brand-eye-pupil {
+        transform-box: view-box;
+        transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
       }
+      .brand-eye-iris, .brand-eye-pupil { transform-origin: 50px 50px; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .brand-iris-blade { transform: rotate(14deg); }
+      .work-card:is(:hover, :focus-within, .logo-intro) .brand-eye-iris { transform: scale(2); }
+      .work-card:is(:hover, :focus-within, .logo-intro) .brand-eye-pupil { transform: scale(3); }
+
+      .rsvp-tick-top, .rsvp-tick-bot {
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .work-card:is(:hover, :focus-within, .logo-intro) .rsvp-tick-top { transform: translateY(1.5px); }
+      .work-card:is(:hover, :focus-within, .logo-intro) .rsvp-tick-bot { transform: translateY(-1.5px); }
+
+      .work-card:is(:hover, :focus-within, .logo-intro) .fallen { transform-origin: 11.25px 84.5px; animation: mark-fall 1.1s 0.15s both; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .pose { animation: mark-appear 0.15s both; }
+      /* Delays match when the falling body sweeps past 30 and 60 degrees. */
+      .work-card:is(:hover, :focus-within, .logo-intro) .pose-1 { animation-delay: 0.3s; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .pose-2 { animation-delay: 0.67s; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .pose-3 { animation-delay: 0.88s; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .lit { animation: mark-light 0.3s ease-out both; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .lit-1 { animation-delay: 1.3s; }
+      .work-card:is(:hover, :focus-within, .logo-intro) .lit-2 { animation-delay: 1.6s; }
     }
+    @keyframes mark-fall {
+        0% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+        82% { transform: rotate(0deg); animation-timing-function: ease-out; }
+        90% { transform: rotate(-5deg); animation-timing-function: ease-in; }
+        100% { transform: rotate(0deg); }
+    }
+    @keyframes mark-appear { from { opacity: 0; } }
+    @keyframes mark-light { from { opacity: 0.15; } }
 
     .work-card-title {
       margin: 0;
@@ -3705,15 +3708,25 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
-                    <rect x="1.5" y="1.5" width="97" height="97" rx="22" fill="#0f172a" stroke="#334155" stroke-width="3"/>
-                    <g class="ba-iris">
-                      <g transform="translate(11,11) scale(.78)">
-                        <path fill="#e2e8f0" d="M65.00 22.00L94.70 39.15A46 46 0 0 0 78.73 14.07ZM80.55 39.06L80.55 84.39A46 46 0 0 0 95.95 47.95ZM73.55 61.06L25.39 88.87A46 46 0 0 0 73.55 89.51ZM51.00 66.00L5.20 39.56A46 46 0 0 0 19.33 84.28ZM35.45 48.94L35.45 6.36A46 46 0 0 0 7.37 32.73ZM42.45 26.94L72.24 9.74A46 46 0 0 0 42.45 4.62Z"/>
-                        <circle fill="#38bdf8" cx="50" cy="50" r="7"/>
-                      </g>
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="97" height="97" rx="22" fill="var(--brand-lens-ground)" stroke="var(--brand-lens-border)" stroke-width="3"/>
+                    <g class="brand-iris-stage">
+                        <clipPath id="brand-iris-clip">
+                            <circle cx="50" cy="50" r="46"/>
+                        </clipPath>
+                        <g class="brand-iris" fill="var(--brand-blade-primary)" clip-path="url(#brand-iris-clip)">
+                            <path class="brand-iris-blade" style="transform-origin: 95.75px 45.18px" d="M60.80 25.00L95.75 45.18A46 46 0 0 0 79.14 14.41Z"/>
+                            <path class="brand-iris-blade" style="transform-origin: 75.85px 88.05px" d="M75.85 36.92L75.85 88.05A46 46 0 0 0 95.98 48.54Z"/>
+                            <path class="brand-iris-blade" style="transform-origin: 21.20px 85.87px" d="M73.05 55.92L21.20 85.87A46 46 0 0 0 73.05 89.81Z"/>
+                            <path class="brand-iris-blade" style="transform-origin: 6.55px 34.91px" d="M55.20 63.00L6.55 34.91A46 46 0 0 0 18.94 83.93Z"/>
+                            <path class="brand-iris-blade" style="transform-origin: 40.15px 5.07px" d="M40.15 51.08L40.15 5.07A46 46 0 0 0 7.56 32.26Z"/>
+                            <path class="brand-iris-blade" style="transform-origin: 76.73px 12.57px" d="M42.95 32.08L76.73 12.57A46 46 0 0 0 42.95 4.54Z"/>
+                        </g>
+                        <circle class="brand-eye-iris" cx="50" cy="50" r="8" fill="var(--brand-blade-accent)"/>
+                        <circle class="brand-eye-pupil" cx="50" cy="50" r="4.75" fill="#0b1120"/>
+                        <circle cx="48" cy="48" r="0.95" fill="var(--brand-blade-primary)"/>
                     </g>
-                  </svg>
+                </svg>
                   <h3 class="work-card-title">BiasAperture</h3>
                 </div>
                 <span class="work-badge">GitHub Pages</span>
@@ -3736,36 +3749,16 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="sparkLogoGrad" x2="1" y2="1">
-                        <stop offset="0.04" stop-color="#94a3b8"/>
-                        <stop offset="0.59" stop-color="#4b6387"/>
-                      </linearGradient>
-                    </defs>
-                    <g class="spark-arc-outer" stroke="url(#sparkLogoGrad)">
-                      <path d="M3.5 18.4A66 66 0 0 1 73.8 63.6" stroke-width="7"/>
-                      <path d="M3.5 3.3A81 81 0 0 1 88.0 59.0" stroke-width="7"/>
-                    </g>
-                    <g stroke="#94a3b8">
-                      <path d="M11.0 64.0L11.0 49.0" stroke-width="12" stroke-linecap="round"/>
-                      <circle cx="11.0" cy="34.0" r="3.75" stroke-width="7.5"/>
-                    </g>
-                    <g stroke="#4b6387">
-                      <path d="M25.1 69.9L35.7 59.3" stroke-width="12" stroke-linecap="round"/>
-                      <circle cx="46.4" cy="48.6" r="3.75" stroke-width="7.5"/>
-                    </g>
-                    <g stroke="#0284c7">
-                      <path d="M31.0 84.0L46.0 84.0" stroke-width="12" stroke-linecap="round"/>
-                      <circle cx="61.0" cy="84.0" r="3.75" stroke-width="7.5"/>
-                    </g>
-                    <g class="spark-arc-inner" stroke="#0284c7">
-                      <path d="M76.2 73.7A66 66 0 0 1 76.2 94.3" stroke-width="7"/>
-                    </g>
-                    <g class="spark-arc-outer" stroke="#dc2626">
-                      <path d="M91.0 71.3A81 81 0 0 1 91.0 96.7" stroke-width="7"/>
-                    </g>
-                  </svg>
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <linearGradient id="mark-gates" x2="1" y2="1"><stop offset="0.04" stop-color="#94a3b8"/><stop offset="0.37" stop-color="#6f829f"/><stop offset="0.81" stop-color="#4b6387"/></linearGradient>
+                    <g stroke="url(#mark-gates)"><path d="M4.8 17.8A67 67 0 0 1 75.3 64.9" stroke-width="6"/><path d="M4.8 3.8A81 81 0 0 1 88.7 60.8" stroke-width="6"/></g>
+                    <g class="pose pose-1" stroke="#94a3b8"><path d="M11.2 59.5L11.2 45.5" stroke-width="10" stroke-linecap="round"/><circle cx="11.2" cy="32.5" r="3.25" stroke-width="6.5"/></g>
+                    <g class="pose pose-2" stroke="#6f829f"><path d="M23.8 62.8L30.7 50.7" stroke-width="10" stroke-linecap="round"/><circle cx="37.2" cy="39.5" r="3.25" stroke-width="6.5"/></g>
+                    <g class="pose pose-3" stroke="#4b6387"><path d="M32.9 72.0L45.0 65.0" stroke-width="10" stroke-linecap="round"/><circle cx="56.3" cy="58.5" r="3.25" stroke-width="6.5"/></g>
+                    <g class="fallen" stroke="#0284c7"><path d="M36.2 84.5L50.2 84.5" stroke-width="10" stroke-linecap="round"/><circle cx="63.2" cy="84.5" r="3.25" stroke-width="6.5"/></g>
+                    <g class="lit lit-1" stroke="#0284c7"><path d="M77.4 74.0A67 67 0 0 1 77.4 95.0" stroke-width="6"/></g>
+                    <g class="lit lit-2" stroke="#dc2626"><path d="M91.3 71.8A81 81 0 0 1 91.3 97.2" stroke-width="6"/></g>
+                </svg>
                   <h3 class="work-card-title">SPARK</h3>
                 </div>
                 <span class="work-badge">GitHub Pages</span>
@@ -4085,7 +4078,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.6).</span><br />
+              (v60.7).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 
