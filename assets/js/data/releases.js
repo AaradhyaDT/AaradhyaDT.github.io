@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.4",
+    version: "v60.5",
     date: "2026-12-15",
     sha: "d181d42523f8f59a481f6b2e52dff37fefb4c232",
     title: "add Live Showcases section for GitHub Pages and Vercel apps",

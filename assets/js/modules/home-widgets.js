@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.4)
+   HOME WIDGETS — index.html-only status widgets (v60.5)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -823,6 +823,41 @@
 
 
 
+  function initWorkTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-work-tab]'));
+    if (!tabs.length) return;
+
+    function activate(tab) {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach((btn) => {
+        const selected = btn === tab;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (targetId) {
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) {
+          activePanel.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+        }
+      }
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight'
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activate(tabs[nextIdx]);
+      });
+    });
+  }
+
   function bootHomeWidgets() {
 
     initStatusClock();
@@ -834,6 +869,8 @@
     initExplorationDropdown();
 
     initHeroStarAffiliations();
+
+    initWorkTabs();
 
     initLiveDates(); // last — depends on core.js applyLiveDates labels
 

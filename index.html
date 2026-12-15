@@ -2928,23 +2928,76 @@
 
     }
 
-    #live-showcases {
-      padding: var(--section-pad-y) var(--section-pad-x);
-      max-width: 1200px;
-      margin: 0 auto;
+    #work .work-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
     }
 
-    .showcase-grid {
+    #work .work-header-row .section-header {
+      margin-bottom: 0;
+    }
+
+    .work-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .work-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .work-tab:hover { color: var(--text); }
+
+    .work-tab.active {
+      background: var(--accent);
+      color: #0b0d12;
+      font-weight: 600;
+    }
+
+    .work-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .work-tab-count {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .work-panel[hidden] { display: none; }
+
+    .work-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
     }
 
     @media (max-width: 640px) {
-      .showcase-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
     }
 
-    .showcase-card {
+    .work-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2953,36 +3006,34 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      text-decoration: none;
       color: var(--text);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .showcase-card:hover,
-    .showcase-card:focus-visible {
+    .work-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
+      border-color: var(--accent-a40, var(--accent));
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
     }
 
-    .showcase-head {
+    .work-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .showcase-title {
+    .work-card-title {
       margin: 0;
-      font-family: var(--font-display, Georgia, serif);
+      font-family: var(--serif);
       font-size: 1.25rem;
       font-weight: 500;
       color: var(--text);
     }
 
-    .showcase-host {
-      font-family: var(--font-mono, monospace);
-      font-size: 0.72rem;
+    .work-badge {
+      font-family: var(--mono);
+      font-size: 0.7rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
@@ -2992,18 +3043,42 @@
       white-space: nowrap;
     }
 
-    .showcase-desc {
+    .work-card-desc {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.55;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .showcase-cta {
+    .work-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .work-card-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--accent);
+      text-decoration: none;
     }
+
+    .work-card-link:hover,
+    .work-card-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .work-card-link--muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .work-card-link--muted:hover { color: var(--text); }
 
   </style>
 
@@ -3452,245 +3527,138 @@
 
 
 
-    <section id="work" class="cv-auto" aria-label="Featured engineering work">
+    <section id="work" class="cv-auto" aria-label="Selected work and live showcases">
 
-      <div class="section-header reveal">
+      <div class="work-header-row reveal">
 
-        <div class="section-num">Work</div>
+        <div class="section-header">
 
-        <h2 class="section-title">Selected <em>Systems</em></h2>
+          <div class="section-num">Work</div>
+
+          <h2 class="section-title">Selected <em>Work</em></h2>
+
+        </div>
+
+        <div class="work-tabs" role="tablist" aria-label="Work views">
+
+          <button type="button" class="work-tab active" role="tab" id="tab-featured" aria-selected="true" aria-controls="panel-featured" data-work-tab="featured">Featured <span class="work-tab-count">4</span></button>
+
+          <button type="button" class="work-tab" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live" data-work-tab="live">Live Demos <span class="work-tab-count">4</span></button>
+
+        </div>
 
       </div>
 
-      <div class="featured-grid reveal">
+      <div class="work-panel" id="panel-featured" role="tabpanel" aria-labelledby="tab-featured">
 
-        <a href="projects.html#p-025" class="featured-card">
+        <div class="work-grid reveal">
 
-          <div class="featured-card-inner">
-
-            <span class="featured-index">01</span>
-
-            <h3 class="featured-name">BiasAperture</h3>
-
-            <p class="featured-desc">Demographic performance auditing for vision models. Fellowship capstone focused on fairness evaluation, reporting, and learning materials.</p>
-
-            <p class="featured-context">Co-developed with Tisha Manandhar · Fellowship capstone</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">Fairness</span>
-
-              <span class="featured-tag">Evaluation</span>
-
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">WinGovernor</h3>
+              <span class="work-badge">Shipped · v2.6.4</span>
             </div>
-
-            <span class="featured-status featured-status--active">In Progress</span>
-
-          </div>
-
-        </a>
-
-        <a href="projects.html#p-040" class="featured-card">
-
-          <div class="featured-card-inner">
-
-            <span class="featured-index">02</span>
-
-            <h3 class="featured-name">Fleet Orchestrator</h3>
-
-            <p class="featured-desc">FastAPI coordination backend for multi-provider AI workflows, with quota-aware scheduling and MCP integration.</p>
-
-            <p class="featured-context">Personal infrastructure · Task coordination and provider adapters</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">Multi-Agent</span>
-
-              <span class="featured-tag">MCP</span>
-
+            <p class="work-card-desc">Native Windows x64 memory &amp; task governance desktop utility (.NET 10 / WPF) with Linux and macOS diagnostic previews.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="WinGovernor/">Download ↗</a>
+              <a class="work-card-link work-card-link--muted" href="projects.html#p-030">Case Study →</a>
             </div>
+          </article>
 
-            <span class="featured-status featured-status--active">Active</span>
-
-          </div>
-
-        </a>
-
-        <a href="projects.html#p-018" class="featured-card">
-
-          <div class="featured-card-inner">
-
-            <span class="featured-index">03</span>
-
-            <h3 class="featured-name">SPARK</h3>
-
-            <p class="featured-desc">Developing a fall-detection wearable with ESP32-S3 and TFLite Micro. Offline ML and gateway software in a four-person team.</p>
-
-            <p class="featured-context">Project lead: ML and gateway work · Hardware validation pending</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">Edge AI</span>
-
-              <span class="featured-tag">Embedded</span>
-
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">BiasAperture</h3>
+              <span class="work-badge">Fairness · Capstone</span>
             </div>
-
-            <span class="featured-status featured-status--active">In Progress</span>
-
-          </div>
-
-        </a>
-
-        <a href="projects.html#p-041" class="featured-card">
-
-          <div class="featured-card-inner">
-
-            <span class="featured-index">04</span>
-
-            <h3 class="featured-name">Agent-Customization-Sync</h3>
-
-            <p class="featured-desc">Snapshot, restore, and audit agent rules and MCP settings across IDEs. Reusable tooling for recurring setup work.</p>
-
-            <p class="featured-context">Personal tooling · Configuration drift and instruction overhead</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">AI Tooling</span>
-
-              <span class="featured-tag">MCP</span>
-
+            <p class="work-card-desc">Demographic fairness &amp; bias auditing for vision models across 126 bins (co-developed with Tisha Manandhar).</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener">Live Portal ↗</a>
+              <a class="work-card-link work-card-link--muted" href="projects.html#p-025">Case Study →</a>
             </div>
+          </article>
 
-            <span class="featured-status featured-status--done">Shipped</span>
-
-          </div>
-
-        </a>
-
-        <a href="projects.html#p-001" class="featured-card">
-
-          <div class="featured-card-inner">
-
-            <span class="featured-index">05</span>
-
-            <h3 class="featured-name">GCSBR</h3>
-
-            <p class="featured-desc">Gesture-controlled self-balancing robot combining MediaPipe hand tracking, Bluetooth communication, and PID control.</p>
-
-            <p class="featured-context">Academic robotics · Watch the hardware demonstration</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">Robotics</span>
-
-              <span class="featured-tag">PID</span>
-
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">SPARK</h3>
+              <span class="work-badge">Edge AI · Wearable</span>
             </div>
-
-            <span class="featured-status featured-status--done">Completed</span>
-
-          </div>
-
-        </a>
-
-        <a href="WinGovernor/" class="featured-card">
-
-          <div class="featured-card-inner">
-
-            <span class="featured-index">06</span>
-
-            <h3 class="featured-name">WinGovernor</h3>
-
-            <p class="featured-desc">Native Windows x64 memory &amp; task governance desktop utility (.NET 10 / WPF) with Linux and macOS read-only diagnostic previews.</p>
-
-            <p class="featured-context">Shipped public release · Windows installer &amp; cross-platform CLI</p>
-
-            <div class="featured-tags">
-
-              <span class="featured-tag">Windows</span>
-
-              <span class="featured-tag">Systems</span>
-
+            <p class="work-card-desc">Two-layer ESP32-S3 fall-detection wearable with 18.5 KB INT8 CNN and gateway explainability (4-person team).</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener">Live Portal ↗</a>
+              <a class="work-card-link work-card-link--muted" href="projects.html#p-018">Case Study →</a>
             </div>
+          </article>
 
-            <span class="featured-status featured-status--done">Shipped · v2.6.4</span>
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">Fleet Orchestrator</h3>
+              <span class="work-badge">AI Infra · MCP</span>
+            </div>
+            <p class="work-card-desc">FastAPI multi-provider AI workflow coordinator with quota-aware scheduling and MCP integration.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="projects.html#p-040">Case Study →</a>
+            </div>
+          </article>
 
-          </div>
+        </div>
 
-        </a>
+      </div>
+
+      <div class="work-panel" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+
+        <div class="work-grid reveal">
+
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">WinGovernor</h3>
+              <span class="work-badge">GitHub Pages</span>
+            </div>
+            <p class="work-card-desc">Windows x64 installer, SHA-256 verification, and Linux/macOS diagnostic previews.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="WinGovernor/">Open Release Page →</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">BiasAperture</h3>
+              <span class="work-badge">GitHub Pages</span>
+            </div>
+            <p class="work-card-desc">Interactive vision fairness audit portal &amp; companion learning materials.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="https://aaradhyadt.github.io/BiasAperture/" target="_blank" rel="noopener">Open Live Portal ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">SPARK</h3>
+              <span class="work-badge">GitHub Pages</span>
+            </div>
+            <p class="work-card-desc">Edge AI wearable architecture &amp; SisFall benchmark showcase.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="https://aaradhyadt.github.io/SPARK/" target="_blank" rel="noopener">Open Live Portal ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-card-head">
+              <h3 class="work-card-title">RSVP Reader</h3>
+              <span class="work-badge">Vercel</span>
+            </div>
+            <p class="work-card-desc">Browser speed-reading tool using Rapid Serial Visual Presentation with PDF/EPUB support and adjustable WPM.</p>
+            <div class="work-card-actions">
+              <a class="work-card-link" href="https://rsvp-reading-six.vercel.app" target="_blank" rel="noopener">Launch Web App ↗</a>
+            </div>
+          </article>
+
+        </div>
 
       </div>
 
       <div class="featured-archive-link reveal">
 
         <a href="projects.html" class="btn-ghost">View Full Project Archive (47 Systems) →</a>
-
-      </div>
-
-    </section>
-
-    <div class="divider-wrap" aria-hidden="true">
-
-      <div class="divider-edge divider-edge--left"></div>
-
-      <div class="divider"></div>
-
-      <div class="divider-node"></div>
-
-      <div class="divider"></div>
-
-      <div class="divider-edge divider-edge--right"></div>
-
-    </div>
-
-    <section id="live-showcases" class="cv-auto" aria-label="Live Web Showcases">
-
-      <div class="section-header reveal">
-
-        <div class="section-num">Live</div>
-
-        <h2 class="section-title">Live <em>Showcases</em></h2>
-
-      </div>
-
-      <div class="showcase-grid reveal">
-
-        <a href="WinGovernor/" class="showcase-card">
-          <div class="showcase-head">
-            <h3 class="showcase-title">WinGovernor</h3>
-            <span class="showcase-host">GitHub Pages</span>
-          </div>
-          <p class="showcase-desc">Windows x64 memory &amp; task governance desktop release with Linux and macOS diagnostic previews.</p>
-          <span class="showcase-cta">Open Release Page →</span>
-        </a>
-
-        <a href="https://aaradhyadt.github.io/BiasAperture/" class="showcase-card" target="_blank" rel="noopener">
-          <div class="showcase-head">
-            <h3 class="showcase-title">BiasAperture</h3>
-            <span class="showcase-host">GitHub Pages</span>
-          </div>
-          <p class="showcase-desc">Vision-model demographic fairness &amp; bias auditing portal across 126 intersectional bins.</p>
-          <span class="showcase-cta">Open Live Portal ↗</span>
-        </a>
-
-        <a href="https://aaradhyadt.github.io/SPARK/" class="showcase-card" target="_blank" rel="noopener">
-          <div class="showcase-head">
-            <h3 class="showcase-title">SPARK</h3>
-            <span class="showcase-host">GitHub Pages</span>
-          </div>
-          <p class="showcase-desc">Two-layer ESP32-S3 Edge AI fall-detection wearable showcase and architecture overview.</p>
-          <span class="showcase-cta">Open Live Portal ↗</span>
-        </a>
-
-        <a href="https://rsvp-reading-six.vercel.app" class="showcase-card" target="_blank" rel="noopener">
-          <div class="showcase-head">
-            <h3 class="showcase-title">RSVP Reader</h3>
-            <span class="showcase-host">Vercel</span>
-          </div>
-          <p class="showcase-desc">Browser speed-reading tool using Rapid Serial Visual Presentation with PDF/EPUB support and adjustable WPM.</p>
-          <span class="showcase-cta">Launch Web App ↗</span>
-        </a>
 
       </div>
 
@@ -3880,7 +3848,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.4).</span><br />
+              (v60.5).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 
