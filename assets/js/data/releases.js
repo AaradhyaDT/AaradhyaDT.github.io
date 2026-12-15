@@ -7,13 +7,11 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: 'v60',
-    date: '2026-12-15',
-    sha: 'eb8c3516',
-    title: "Public Product & Research Positioning Refresh",
-    highlights: [
-      "Featured WinGovernor v2.6.4 on homepage; aligned balanced AI/Systems positioning across core pages; added X and Instagram links; logged journey j-040; recompiled ATS CV suite."
-    ]
+    version: "v60",
+    date: "2026-12-15",
+    sha: "f57bb7eb1439eb5474e9a4e45525dc21d9d96967",
+    title: "update verify.yml, README.md +38 more - agent entrypoints. (+180/-72)",
+    highlights: []
   },
   {
     version: "v59.5",
