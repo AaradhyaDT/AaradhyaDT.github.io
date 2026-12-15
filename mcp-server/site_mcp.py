@@ -27,7 +27,6 @@ Standard Usage:
 
 import importlib.util
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -45,7 +44,7 @@ if SITE_AUTO_PATH.exists():
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
             site_automation = mod
-    except Exception as e:
+    except (ImportError, OSError, SyntaxError, ValueError) as e:
         sys.stderr.write(f"Warning: Failed loading site_automation directly: {e}\n")
 
 if site_automation is None:
@@ -65,7 +64,7 @@ if PAYLOADS_PATH.exists():
             mod_p = importlib.util.module_from_spec(spec_p)
             spec_p.loader.exec_module(mod_p)
             manage_payloads = mod_p
-    except Exception as e:
+    except (ImportError, OSError, SyntaxError, ValueError) as e:
         sys.stderr.write(f"Warning: Failed loading manage_payloads directly: {e}\n")
 
 if manage_payloads is None:
@@ -336,7 +335,7 @@ def handle_resource_read(uri):
                     "tier": "master" if key in manage_payloads.KNOWN_MASTER_KEYS else "vip",
                     "content": manage_payloads.decrypt_payload(hex_str, code)
                 }
-            except Exception as e:
+            except (TypeError, ValueError) as e:
                 out[key] = {"error": str(e), "raw_hex": hex_str}
         return json.dumps(out, indent=2), "application/json"
 
@@ -387,7 +386,7 @@ def handle_tool_call(name, args):
                 dec = manage_payloads.decrypt_payload(hex_str, code)
                 preview = dec.replace("\n", " ").strip()[:60]
                 status = "ok"
-            except Exception as e:
+            except (TypeError, ValueError) as e:
                 preview = str(e)
                 status = "decrypt_failed"
             result.append({"key": key, "tier": tier, "length": len(hex_str), "status": status, "preview": preview})
@@ -404,7 +403,7 @@ def handle_tool_call(name, args):
         try:
             content = manage_payloads.decrypt_payload(payloads[key], code)
             return json.dumps({"key": key, "content": content}, indent=2)
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             return json.dumps({"error": f"Decryption failed: {e}"}, indent=2)
 
     elif name == "write_encrypted_payload":
@@ -433,7 +432,7 @@ def handle_tool_call(name, args):
                     verified += 1
                 else:
                     failed.append(key)
-            except Exception:
+            except (TypeError, ValueError):
                 failed.append(key)
         return json.dumps({"total": len(payloads), "verified": verified, "failed": failed}, indent=2)
 
@@ -632,12 +631,12 @@ def run_stdio_server():
             }
             sys.stdout.write(json.dumps(err_resp) + "\n")
             sys.stdout.flush()
-        except Exception as e:
+        except (ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError) as e:
             req_id = request.get("id") if (request and isinstance(request, dict)) else None
             err_resp = {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "error": {"code": -32603, "message": f"Internal error: {str(e)}"}
+                "error": {"code": -32603, "message": f"Internal error: {e!s}"}
             }
             sys.stdout.write(json.dumps(err_resp) + "\n")
             sys.stdout.flush()

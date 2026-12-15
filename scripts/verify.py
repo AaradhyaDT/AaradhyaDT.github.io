@@ -340,6 +340,7 @@ def check_search_index_sync():
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         import importlib
+
         import extract_index as ei
         importlib.reload(ei)
 
@@ -364,7 +365,7 @@ def check_search_index_sync():
         else:
             log_pass(cat, f"search index up to date ({len(achievements)} achievements, "
                           f"{len(projects)} projects)")
-    except Exception as e:
+    except (ImportError, OSError, ValueError, KeyError, TypeError, RuntimeError) as e:
         log_warning(cat, f"could not run search index check: {e}")
 
 
@@ -531,7 +532,7 @@ def check_js_syntax():
             continue
         try:
             result = subprocess.run(
-                [node, "--check", str(js_file)],
+                [node, "--check", str(js_file)], check=False,
                 capture_output=True, text=True, timeout=10
             )
             if result.returncode != 0:
@@ -541,7 +542,7 @@ def check_js_syntax():
         except subprocess.TimeoutExpired:
             log_warning(cat, f"{js_file.name} — node --check timed out")
             all_ok = False
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError, UnicodeError) as e:
             log_warning(cat, f"{js_file.name} — check failed: {e}")
             all_ok = False
 
@@ -649,7 +650,7 @@ def check_version_consistency():
         m = re.search(r'version\s*=\s*"([\d.]+)"', py_text)
         if m:
             raw_py = m.group(1)
-            norm_py = raw_py[:-4] if raw_py.endswith(".0.0") else (raw_py[:-2] if raw_py.endswith(".0") else raw_py)
+            norm_py = raw_py[:-4] if raw_py.endswith(".0.0") else (raw_py.removesuffix(".0"))
             versions["pyproject.toml"] = norm_py
         else:
             log_error(cat, "pyproject.toml version not found")
@@ -1342,7 +1343,7 @@ def check_unit_tests():
         else:
             try:
                 proc = subprocess.run(
-                    [node_bin, "--test"],
+                    [node_bin, "--test"], check=False,
                     cwd=str(ROOT),
                     capture_output=True,
                     text=True,
@@ -1360,14 +1361,14 @@ def check_unit_tests():
                     log_pass(cat, f"all JS unit tests passed cleanly{count_str}")
             except subprocess.TimeoutExpired:
                 log_error(cat, "JS unit tests timed out after 15s")
-            except Exception as e:
+            except (OSError, subprocess.SubprocessError, UnicodeError) as e:
                 log_error(cat, f"failed to execute JS unit tests: {e}")
 
     # Python regression tests
     py_bin = sys.executable
     try:
         proc_py = subprocess.run(
-            [py_bin, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_*.py"],
+            [py_bin, "-m", "unittest", "discover", "-s", "tests/unit", "-p", "test_*.py"], check=False,
             cwd=str(ROOT),
             capture_output=True,
             text=True,
@@ -1385,7 +1386,7 @@ def check_unit_tests():
             log_pass(cat, f"all Python unit tests passed cleanly{count_str}")
     except subprocess.TimeoutExpired:
         log_error(cat, "Python unit tests timed out after 25s")
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError, UnicodeError) as e:
         log_error(cat, f"failed to execute Python unit tests: {e}")
 
 
@@ -1400,7 +1401,7 @@ def check_csp_integrity():
 
     for f in get_html_files():
         soup = parse_html(f)
-        csp_meta = soup.find("meta", attrs={"http-equiv": re.compile(r"^Content-Security-Policy$", re.I)})
+        csp_meta = soup.find("meta", attrs={"http-equiv": re.compile(r"^Content-Security-Policy$", re.IGNORECASE)})
         if not csp_meta or not csp_meta.get("content"):
             log_error(cat, f"{f.name}: missing <meta http-equiv='Content-Security-Policy'> tag in <head>")
             all_ok = False
@@ -1561,7 +1562,7 @@ def main():
     print(bold(f"  Category Summary ({len(all_cats)} Categories)"))
     print(bold("-" * 60))
     for cat in all_cats:
-        cat_e, cat_w, cat_p = cat_status[cat]
+        cat_e, cat_w, _cat_p = cat_status[cat]
         if cat_e:
             status = red(f"FAIL ({len(cat_e)} error(s))")
         elif cat_w:

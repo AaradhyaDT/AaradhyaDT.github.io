@@ -1,8 +1,8 @@
 """Guard compact copy against stale IDs, lost evidence, and repeated generation."""
 import importlib.util
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 

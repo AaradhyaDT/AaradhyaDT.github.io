@@ -12,8 +12,6 @@ Zero-dependency performance analyzer comparing:
 import argparse
 import gzip
 import json
-import os
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,7 +45,7 @@ def get_file_metrics(filepath: Path) -> dict:
             "lines": lines,
             "ratio": round((1 - len(gz) / max(len(content), 1)) * 100, 1)
         }
-    except Exception as e:
+    except (OSError, UnicodeError) as e:
         return {"raw": 0, "gzip": 0, "lines": 0, "error": str(e)}
 
 
@@ -179,13 +177,13 @@ def print_cli_report(data: dict, summary: dict):
 
     # Section 1: Critical Payload Breakdown
     t = summary["totals"]
-    print(f"\n[1] Critical Path Payload (Home Page: index.html)")
+    print("\n[1] Critical Path Payload (Home Page: index.html)")
     print(f"    - Files Loaded       : {t['critical_files_count']} assets ({t['html_pages']} HTML, {t['css_modules']} CSS, {t['js_modules']} JS)")
     print(f"    - Raw Uncompressed   : {t['critical_raw_kb']} KB")
     print(f"    - Gzip Over-the-Wire : {t['critical_gzip_kb']} KB ({t['compression_savings_pct']}% payload reduction)")
 
     # Section 2: Top JavaScript Modules by Size
-    print(f"\n[2] JavaScript Runtime Modules (Ranked by Over-the-Wire Weight)")
+    print("\n[2] JavaScript Runtime Modules (Ranked by Over-the-Wire Weight)")
     print(f"    {'Module Name':<28} {'Raw (KB)':<12} {'Gzip (KB)':<12} {'Ratio':<10}")
     print(f"    {'-'*26:<28} {'-'*10:<12} {'-'*10:<12} {'-'*8:<10}")
 
@@ -197,7 +195,7 @@ def print_cli_report(data: dict, summary: dict):
         print(f"    {m['name']:<28} {raw_kb:<12} {gz_kb:<12} {ratio:<10}")
 
     # Section 3: CSS Modules Breakdown
-    print(f"\n[3] CSS Modules (Minified vs Gzip)")
+    print("\n[3] CSS Modules (Minified vs Gzip)")
     print(f"    {'Stylesheet':<28} {'Minified':<12} {'Gzip':<12} {'Lines':<8}")
     print(f"    {'-'*26:<28} {'-'*10:<12} {'-'*10:<12} {'-'*6:<8}")
     for c in sorted(data["css_min"], key=lambda x: x["raw"], reverse=True):
@@ -206,7 +204,7 @@ def print_cli_report(data: dict, summary: dict):
         print(f"    {c['name']:<28} {raw_kb:<12} {gz_kb:<12} {c['lines']:<8}")
 
     # Section 4: Waterfall Latency Simulation
-    print(f"\n[4] Simulated First Contentful Load Latencies")
+    print("\n[4] Simulated First Contentful Load Latencies")
     print(f"    {'Network Profile':<20} {'Dynamic Modular':<18} {'Single Bundle':<16} {'Delta':<10} {'PWA Warm':<10}")
     print(f"    {'-'*18:<20} {'-'*15:<18} {'-'*14:<16} {'-'*8:<10} {'-'*8:<10}")
 
@@ -218,7 +216,7 @@ def print_cli_report(data: dict, summary: dict):
         print(f"    {name:<20} {dyn:<18} {bun:<16} {delta:<10} {warm:<10}")
 
     # Section 5: Architectural Takeaways
-    print(f"\n[5] Architectural Assessment & Tradeoff Analysis")
+    print("\n[5] Architectural Assessment & Tradeoff Analysis")
     print("    * HTTP/2 Multiplexing: The dynamic module architecture incurs only ~20-60ms")
     print("      overhead on broadband/4G compared to a hypothetical bundled artifact.")
     print("    * Cache Invalidation Advantage: In modular architecture, updating 1 JS module")

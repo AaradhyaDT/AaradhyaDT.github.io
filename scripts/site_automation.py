@@ -14,7 +14,6 @@ Provides automated workflows for:
 import argparse
 import datetime
 import json
-import os
 import re
 import subprocess
 import sys
@@ -24,6 +23,8 @@ try:
     from bs4 import BeautifulSoup
 except ImportError:
     BeautifulSoup = None
+
+NEPAL_TIME = datetime.timezone(datetime.timedelta(hours=5, minutes=45))
 
 # Paths
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,7 +54,7 @@ def run_command(cmd, cwd=ROOT):
     """Executes a subprocess command and returns (returncode, stdout, stderr)."""
     try:
         res = subprocess.run(
-            cmd,
+            cmd, check=False,
             cwd=cwd,
             capture_output=True,
             text=True,
@@ -61,7 +62,7 @@ def run_command(cmd, cwd=ROOT):
             errors="replace"
         )
         return res.returncode, res.stdout, res.stderr
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
         return 1, "", str(e)
 
 
@@ -137,7 +138,7 @@ def get_site_stats():
             graph_edges = int(match.group(2))
 
     return {
-        "timestamp": datetime.datetime.now().isoformat(),
+        "timestamp": datetime.datetime.now(NEPAL_TIME).isoformat(),
         "total_html_pages": len(html_files),
         "html_pages": [f.name for f in html_files],
         "project_count": projects_count,
@@ -181,7 +182,7 @@ def evaluate_bump_recommendation():
     decision matrix to determine whether a Major (v52) or Minor/Patch (v51.x) release
     is warranted, providing human- and machine-readable explanations.
     """
-    code, stdout, _ = run_command(["git", "status", "--porcelain"])
+    _code, stdout, _ = run_command(["git", "status", "--porcelain"])
     status_lines = [
         line.rstrip("\r\n") for line in stdout.splitlines()
         if line.strip() and "assets/js/last-commit.json" not in line
@@ -302,7 +303,7 @@ def evaluate_bump_recommendation():
         "suggested_version": next_major if recommended == "major" else next_patch,
         "score": major_score,
         "triggers": triggers,
-        "domains_touched": sorted(list(domains)),
+        "domains_touched": sorted(domains),
         "explanation": explanation
     }
 
@@ -349,7 +350,7 @@ def sync_metadata(version_tag=None):
 
     # 4. Update Tracker Header & Timestamp (MD009/MD026 compliant)
     if TRACKER_MD.exists():
-        today_ymd = datetime.date.today().strftime("%Y-%m-%d")
+        today_ymd = datetime.datetime.now(NEPAL_TIME).date().isoformat()
         tr_text = TRACKER_MD.read_text(encoding="utf-8")
         new_tr = re.sub(r"# Portfolio Website Tracker\s*—\s*v[\d.]+", f"# Portfolio Website Tracker — {clean_v}", tr_text)
         new_tr = re.sub(r"(?m)^(?:##\s*)?\\?[_*]?Last updated.*$", f"Last updated: _{today_ymd}_", new_tr)
@@ -365,7 +366,7 @@ def sync_metadata(version_tag=None):
 
     # 5. Update sitemap.xml timestamps
     if SITEMAP_XML.exists():
-        today_ymd = datetime.date.today().strftime("%Y-%m-%d")
+        today_ymd = datetime.datetime.now(NEPAL_TIME).date().isoformat()
         site_text = SITEMAP_XML.read_text(encoding="utf-8")
         new_sitemap = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{today_ymd}</lastmod>", site_text)
         SITEMAP_XML.write_text(new_sitemap, encoding="utf-8")
@@ -410,7 +411,7 @@ def sync_metadata(version_tag=None):
     # 10. Update .github/workflows/verify.yml header
     if WORKFLOW_VERIFY_YML.exists():
         wf_text = WORKFLOW_VERIFY_YML.read_text(encoding="utf-8")
-        today_ymd = datetime.date.today().strftime("%Y-%m-%d")
+        today_ymd = datetime.datetime.now(NEPAL_TIME).date().isoformat()
         new_wf = re.sub(r"# Last updated:\s*[\d-]+\s*\(v[\d.]+\)", f"# Last updated: {today_ymd} ({clean_v})", wf_text)
         if new_wf != wf_text:
             WORKFLOW_VERIFY_YML.write_text(new_wf, encoding="utf-8")
@@ -467,8 +468,7 @@ def stamp_release():
     if code:
         raise RuntimeError(f"Cannot read release commit metadata: {error}")
     timestamp, subject = metadata.strip().split("\0", 1)
-    nepal_time = datetime.timezone(datetime.timedelta(hours=5, minutes=45))
-    date = datetime.datetime.fromisoformat(timestamp).astimezone(nepal_time).date().isoformat()
+    date = datetime.datetime.fromisoformat(timestamp).astimezone(NEPAL_TIME).date().isoformat()
     title = re.sub(r"^[a-z]+(?:\([^)]*\))?!?:\s*", "", subject)
     fields = {"version": version, "date": date, "sha": sha, "title": title, "highlights": []}
     block = "{\n" + ",\n".join(f"    {key}: {json.dumps(value, ensure_ascii=False)}" for key, value in fields.items()) + "\n  }"
@@ -496,7 +496,7 @@ def bump_version(bump_type="patch", explicit_version=None, title=None, highlight
     # 1. Update SITE_RELEASES in assets/js/data/releases.js
     if RELEASES_JS.exists():
         releases_text = RELEASES_JS.read_text(encoding="utf-8")
-        today = datetime.date.today().strftime("%Y-%m-%d")
+        today = datetime.datetime.now(NEPAL_TIME).date().isoformat()
 
         if bump_type == "major" or (explicit_version and not explicit_version.startswith(current_v)):
             rel_title = title or f"Major Release {new_v}"
@@ -542,7 +542,7 @@ def update_tracker(version, title, highlights=None):
     if not TRACKER_MD.exists():
         return {"success": False, "error": "Tracker file not found."}
     
-    today = datetime.date.today().strftime("%Y-%m-%d")
+    today = datetime.datetime.now(NEPAL_TIME).date().isoformat()
     clean_highlights = [h.replace("\r", " ").replace("\n", " ").strip() for h in (highlights or []) if h.strip()]
     if clean_highlights:
         highlights_md = "\n".join([f"  - {h}" for h in clean_highlights])
@@ -603,7 +603,7 @@ def update_tracker_timestamp():
     """Updates 'Last updated: _YYYY-MM-DD_' in dev-logs/PortfolioWebsite_TRACKER.md (MD009/MD026 clean)."""
     if not TRACKER_MD.exists():
         return False
-    today = datetime.date.today().strftime("%Y-%m-%d")
+    today = datetime.datetime.now(NEPAL_TIME).date().isoformat()
     text = TRACKER_MD.read_text(encoding="utf-8")
     updated = re.sub(r"(?m)^Last updated:\s*_[^_]+_", f"Last updated: _{today}_", text)
     clean_lines = [line.rstrip() for line in updated.splitlines()]
@@ -760,9 +760,9 @@ def cmd_sync(args):
     print(f"[8/8] [Git] Staging and committing: '{commit_msg}'...")
 
     if getattr(args, "dry_run", False):
-        print(f"      [Dry-Run] Would stage: git add .")
+        print("      [Dry-Run] Would stage: git add .")
         print(f"      [Dry-Run] Would commit: git commit -m \"{commit_msg}\"")
-        print(f"      [Dry-Run] Would push: git push origin main")
+        print("      [Dry-Run] Would push: git push origin main")
         print("\n[Done] Dry run complete.\n")
         return 0
 

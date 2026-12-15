@@ -38,7 +38,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
         pass
 
 try:
-    from PIL import Image, ImageChops, ImageEnhance
+    from PIL import Image, ImageChops
 except ImportError:
     print("Error: 'pillow' is required for visual regression testing.")
     print("Run: uv add pillow  (or pip install pillow)")
@@ -128,11 +128,11 @@ def capture_screenshot(browser_path, url, width, height, output_path):
         url,
     ]
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+        res = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=20)
         return res.returncode == 0 and output_path.is_file() and output_path.stat().st_size > 0
     except subprocess.TimeoutExpired:
         return False
-    except Exception as e:
+    except OSError as e:
         print(f"Error executing browser: {e}")
         return False
 
@@ -166,7 +166,6 @@ def calculate_image_diff(baseline_path, current_path, diff_output_path):
             return 0.0, True
 
         # Calculate difference ratio
-        diff_pixels = 0
         total_pixels = img_base.width * img_base.height
         gray_diff = diff.convert("L")
         # Pixels with perceptible change (>5 out of 255)
@@ -177,8 +176,6 @@ def calculate_image_diff(baseline_path, current_path, diff_output_path):
         # If noticeable difference, compose side-by-side diff
         if diff_ratio > 0.0001:
             diff_output_path.parent.mkdir(parents=True, exist_ok=True)
-            # Enhance difference for visibility
-            enhanced_diff = ImageEnhance.Brightness(gray_diff).enhance(3.0).convert("RGBA")
             # Tint differences in red
             red_overlay = Image.new("RGBA", img_base.size, (255, 0, 0, 160))
             diff_tint = Image.composite(red_overlay, img_base, gray_diff)

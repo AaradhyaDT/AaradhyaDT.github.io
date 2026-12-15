@@ -33,7 +33,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 with open(ROOT / '404.html', 'rb') as f:
                     self.wfile.write(f.read())
-            except Exception:
+            except OSError:
                 super().send_error(code, message, explain)
         else:
             super().send_error(code, message, explain)
@@ -44,8 +44,8 @@ if __name__ == '__main__':
     os.chdir(ROOT)
     with socketserver.TCPServer(("", PORT), Handler) as httpd:
         print(f"Serving at http://127.0.0.1:{PORT} (root: {ROOT})")
-        print(f"  -> 404.html served for missing pages")
-        print(f"  -> CORS enabled, no-cache headers active")
+        print("  -> 404.html served for missing pages")
+        print("  -> CORS enabled, no-cache headers active")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

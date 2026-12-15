@@ -89,7 +89,12 @@ def decrypt_payload(hex_str: str, passcode: str) -> str:
     key = derive_key(passcode)
     aesgcm = AESGCM(key)
     # AESGCM expects ciphertext + tag
-    data = aesgcm.decrypt(iv, ciphertext + tag, None)
+    from cryptography.exceptions import InvalidTag
+
+    try:
+        data = aesgcm.decrypt(iv, ciphertext + tag, None)
+    except InvalidTag as exc:
+        raise ValueError("Payload authentication failed") from exc
     return data.decode("utf-8")
 
 
@@ -149,7 +154,7 @@ def cmd_list(as_json: bool = False):
                 dec = decrypt_payload(hex_str, passcode)
                 preview = dec.replace("\n", " ").strip()[:60]
                 status = "ok"
-            except Exception as e:
+            except (TypeError, ValueError) as e:
                 preview = str(e)
                 status = "decrypt_failed"
             result.append({"key": key, "tier": tier, "length": len(hex_str), "status": status, "preview": preview})
@@ -169,14 +174,14 @@ def cmd_list(as_json: bool = False):
             if len(preview) > 42:
                 preview = preview[:39] + "..."
             status = preview
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             status = f"[DECRYPT FAILED: {e}]"
 
         print(f"  {key:<22s} {tier:<8s} {len(hex_str):<8d} {status}")
     print()
 
 
-def cmd_get(key: str, passcode: str = None, as_json: bool = False):
+def cmd_get(key: str, passcode: str | None = None, as_json: bool = False):
     payloads = read_access_payloads()
     if key not in payloads:
         print(f"Error: Payload key '{key}' not found.", file=sys.stderr)
@@ -189,12 +194,12 @@ def cmd_get(key: str, passcode: str = None, as_json: bool = False):
             print(json.dumps({"key": key, "content": dec}, indent=2))
         else:
             print(dec)
-    except Exception as e:
+    except (TypeError, ValueError) as e:
         print(f"Decryption failed: {e}", file=sys.stderr)
         sys.exit(1)
 
 
-def cmd_set(key: str, content: str, passcode: str = None):
+def cmd_set(key: str, content: str, passcode: str | None = None):
     payloads = read_access_payloads()
     is_new = key not in payloads
     code = passcode or get_default_passcode_for_key(key)
@@ -215,7 +220,7 @@ def cmd_export(out_file: Path):
                 "tier": "master" if key in KNOWN_MASTER_KEYS else "vip",
                 "content": decrypt_payload(hex_str, code)
             }
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             exported[key] = {"error": str(e), "raw_hex": hex_str}
 
     out_file.write_text(json.dumps(exported, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -269,7 +274,7 @@ def cmd_verify(as_json: bool = False):
                 if not as_json:
                     print(f"  [PASS] {key} ({len(dec)} chars)")
                 verified_count += 1
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             if not as_json:
                 print(f"  [FAIL] {key}: Decryption failed ({e})")
             failed_keys.append(key)

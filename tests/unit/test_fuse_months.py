@@ -1,10 +1,9 @@
 """Month grouping must preserve weekly IDs, links, and other project sections."""
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from bs4 import BeautifulSoup
-
 
 SPEC = importlib.util.spec_from_file_location(
     "add_project", Path(__file__).resolve().parents[2] / "scripts/add_project.py"

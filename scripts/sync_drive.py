@@ -18,7 +18,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Optional, Tuple
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 DRIVE_UPLOAD_ENDPOINT = "https://www.googleapis.com/upload/drive/v3/files"
@@ -30,9 +29,9 @@ def request_with_retry(
     max_retries: int = 5,
     initial_delay: float = 1.0,
     backoff_factor: float = 2.0
-) -> Tuple[int, bytes]:
+) -> tuple[int, bytes]:
     """Executes urllib request with exponential backoff and jitter for transient HTTP errors."""
-    last_err: Optional[Exception] = None
+    last_err: Exception | None = None
     for attempt in range(max_retries):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
@@ -61,7 +60,7 @@ def request_with_retry(
     raise RuntimeError("Unexpected request failure without error.")
 
 
-def get_oauth_credentials() -> Tuple[Optional[str], Optional[str], Optional[str]]:
+def get_oauth_credentials() -> tuple[str | None, str | None, str | None]:
     """Resolves OAuth credentials from environment variables or local credential files."""
     client_id = os.environ.get("GDRIVE_CLIENT_ID")
     client_secret = os.environ.get("GDRIVE_CLIENT_SECRET")
@@ -73,7 +72,7 @@ def get_oauth_credentials() -> Tuple[Optional[str], Optional[str], Optional[str]
             inst = raw.get("installed") or raw.get("web") or raw
             client_id = inst.get("client_id")
             client_secret = inst.get("client_secret")
-        except Exception as e:
+        except (OSError, ValueError, AttributeError) as e:
             print(f"[WARN] Failed to parse GDRIVE_CLIENT_SECRET_JSON: {e}")
 
     # Fallback to local credential files if environment variables are not set
@@ -86,7 +85,7 @@ def get_oauth_credentials() -> Tuple[Optional[str], Optional[str], Optional[str]
                     keys = oauth.get("installed") or oauth.get("web") or oauth
                     client_id = keys.get("client_id")
                     client_secret = keys.get("client_secret")
-            except Exception as e:
+            except (OSError, ValueError, AttributeError) as e:
                 print(f"[WARN] Failed to read local OAuth credentials from {oauth_path}: {e}")
 
     if not refresh_token:
@@ -96,7 +95,7 @@ def get_oauth_credentials() -> Tuple[Optional[str], Optional[str], Optional[str]
                 with open(creds_path, "r", encoding="utf-8") as f:
                     creds = json.load(f)
                     refresh_token = creds.get("refresh_token")
-            except Exception as e:
+            except (OSError, ValueError, AttributeError) as e:
                 print(f"[WARN] Failed to read local server credentials from {creds_path}: {e}")
 
     return client_id, client_secret, refresh_token
@@ -115,7 +114,7 @@ def obtain_access_token(client_id: str, client_secret: str, refresh_token: str) 
     req.add_header("Content-Type", "application/x-www-form-urlencoded")
 
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         data = json.loads(body_bytes.decode("utf-8"))
         return data["access_token"]
     except Exception as e:
@@ -123,19 +122,19 @@ def obtain_access_token(client_id: str, client_secret: str, refresh_token: str) 
         raise
 
 
-def find_drive_file_by_name(access_token: str, folder_id: str, file_name: str) -> Optional[str]:
+def find_drive_file_by_name(access_token: str, folder_id: str, file_name: str) -> str | None:
     """Checks if a file with the given name already exists in the target folder."""
     safe_name = file_name.replace("'", "\\'")
     query = f"'{folder_id}' in parents and name = '{safe_name}' and trashed = false"
     url = f"{DRIVE_FILES_ENDPOINT}?q={urllib.parse.quote(query)}&fields=files(id,name,mimeType)"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"})
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         data = json.loads(body_bytes.decode("utf-8"))
         files = data.get("files", [])
         if files:
             return files[0]["id"]
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"[WARN] Could not query Drive files: {e}")
     return None
 
@@ -153,7 +152,7 @@ def update_drive_file(access_token: str, file_id: str, content_bytes: bytes, mim
     except urllib.error.HTTPError as e:
         print(f"[ERROR] Drive PATCH failed ({e.code}): {e.msg}")
         return False
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"[ERROR] Drive PATCH failed: {e}")
         return False
 
@@ -183,7 +182,7 @@ def create_drive_file(
         f"{json.dumps(metadata)}\r\n"
         f"--{boundary}\r\n"
         f"Content-Type: {mime_type}; charset=utf-8\r\n\r\n"
-    ).encode("utf-8") + content_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    ).encode() + content_bytes + f"\r\n--{boundary}--\r\n".encode()
 
     url = f"{DRIVE_UPLOAD_ENDPOINT}?uploadType=multipart"
     req = urllib.request.Request(url, data=body, method="POST")
@@ -191,7 +190,7 @@ def create_drive_file(
     req.add_header("Content-Type", f"multipart/related; boundary={boundary}")
 
     try:
-        status, body_bytes = request_with_retry(req)
+        _status, body_bytes = request_with_retry(req)
         res_data = json.loads(body_bytes.decode("utf-8"))
         return res_data["id"]
     except urllib.error.HTTPError as e:
@@ -218,7 +217,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
     print(f"[NOTEBOOKLM] Triggering source sync for notebook {notebook_id}...")
     try:
         res = subprocess.run(
-            [str(nlm_bin), "source", "sync", notebook_id, "--confirm"],
+            [str(nlm_bin), "source", "sync", notebook_id, "--confirm"], check=False,
             capture_output=True,
             text=True,
             timeout=120
@@ -226,7 +225,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
         out = (res.stdout or res.stderr or "").strip()
         print(f"[NOTEBOOKLM] Sync output: {out}")
         return res.returncode == 0
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError) as e:
         print(f"[NOTEBOOKLM] Sync invocation failed: {e}")
         return False
 
@@ -234,7 +233,7 @@ def sync_notebooklm_sources(notebook_id: str) -> bool:
 def sync_manifest(
     manifest_path: Path,
     dry_run: bool = False,
-    target_file_filter: Optional[str] = None,
+    target_file_filter: str | None = None,
     sync_nlm: bool = False,
     force: bool = False
 ) -> int:
@@ -360,7 +359,7 @@ def sync_manifest(
                 meta["sha256"] = content_hash
                 manifest_modified = True
                 success_count += 1
-            except Exception as e:
+            except (OSError, ValueError, KeyError, TypeError) as e:
                 print(f"FAILED: {e}")
                 failure_count += 1
 

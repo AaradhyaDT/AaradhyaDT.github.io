@@ -5,9 +5,9 @@ into all 39 project cards in projects.html with sub-250KB WebP pictures,
 fallback PNGs, accessibility alt text, and lightbox links.
 """
 
-import re
-import json
 import html
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

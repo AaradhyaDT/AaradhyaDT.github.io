@@ -27,11 +27,11 @@ Usage:
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
 from bs4 import BeautifulSoup
 
 # Paths
@@ -95,7 +95,7 @@ def build_card_soup(
     tags: list[str],
     payload_id: str,
     tier: str = "vip",
-    evidence_repo: str = None
+    evidence_repo: str | None = None
 ) -> BeautifulSoup:
     """Constructs the exact HTML card node."""
     cat_str = " ".join(categories)
@@ -295,7 +295,7 @@ def add_project(
     bullets: list[str],
     tags: list[str],
     status_or_date: str = "In Progress",
-    evidence_repo: str = None,
+    evidence_repo: str | None = None,
     section: str = "personal",
     tier: str = "vip",
     position: str = "top",
@@ -310,7 +310,7 @@ def add_project(
     soup = BeautifulSoup(html_content, "html.parser")
 
     # 1. Compute contiguous ID
-    card_id, display_index, int_id = get_next_project_id(soup)
+    card_id, display_index, _int_id = get_next_project_id(soup)
     payload_id = derive_payload_slug(repo_url, title)
 
     # 2. Build Card Node
@@ -367,7 +367,7 @@ def add_project(
             subprocess.run([sys.executable, str(EXTRACT_INDEX_PY)], check=False)
             index_success = True
         if VERIFY_PY.exists():
-            res = subprocess.run([sys.executable, str(VERIFY_PY)], capture_output=True, text=True)
+            res = subprocess.run([sys.executable, str(VERIFY_PY)], check=False, capture_output=True, text=True)
             verify_output = res.stdout
 
     return {

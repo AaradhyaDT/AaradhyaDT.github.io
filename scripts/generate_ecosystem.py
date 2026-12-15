@@ -168,7 +168,7 @@ def build_constellation(page, config):
         status_el = card.select_one('.project-status')
         status_text = status_el.get_text(' ', strip=True) if status_el else ''
         status = 'archived' if 'project-card--archived' in classes else (
-            'active' if 'project-card--in-progress' in classes or re.search(r'in progress|active research', status_text, re.I) else '')
+            'active' if 'project-card--in-progress' in classes or re.search(r'in progress|active research', status_text, re.IGNORECASE) else '')
         title = card.select_one('.project-title').get_text(' ', strip=True)
         tags = ' '.join(tag.get_text(' ', strip=True) for tag in card.select('.tag'))
         week = card.get('data-fuse-week')

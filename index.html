@@ -2959,19 +2959,21 @@
       border: 0;
       border-radius: 999px;
       background: transparent;
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.72;
       font-family: var(--mono);
       font-size: 0.78rem;
       letter-spacing: 0.03em;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
     }
 
-    .work-tab:hover { color: var(--text); }
+    .work-tab:hover { opacity: 1; }
 
     .work-tab.active {
       background: var(--accent);
       color: #0b0d12;
+      opacity: 1;
       font-weight: 600;
     }
 
@@ -3003,8 +3005,9 @@
       overflow: hidden;
       padding: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
       border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       color: var(--text);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -3019,7 +3022,7 @@
       display: block;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
       background: var(--bg);
     }
 
@@ -3034,6 +3037,15 @@
 
     .work-card:hover .work-card-media img {
       transform: scale(1.02);
+    }
+
+    .work-card-media--contain {
+      background: #0f1115;
+    }
+
+    .work-card-media--contain img {
+      object-fit: contain;
+      object-position: center;
     }
 
     .work-card-body {
@@ -3052,6 +3064,16 @@
       gap: 0.75rem;
     }
 
+    @media (max-width: 900px) {
+      .work-card-head {
+        flex-wrap: wrap;
+      }
+
+      .work-card-id {
+        overflow-wrap: anywhere;
+      }
+    }
+
     .work-card-id {
       display: inline-flex;
       align-items: center;
@@ -3065,6 +3087,54 @@
       border-radius: 7px;
       flex-shrink: 0;
       object-fit: contain;
+    }
+
+    .wg-needle {
+      transform-origin: 128px 136px;
+      transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    .work-card:hover .wg-needle,
+    .work-card:focus-within .wg-needle { transform: rotate(315deg); }
+
+    .ba-iris {
+      transform-origin: 50px 50px;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .ba-iris,
+    .work-card:focus-within .ba-iris { transform: rotate(60deg); }
+
+    .spark-arc-outer,
+    .spark-arc-inner {
+      transform-origin: 11px 84px;
+      transition: transform 450ms ease, opacity 450ms ease;
+    }
+    .work-card:hover .spark-arc-outer,
+    .work-card:focus-within .spark-arc-outer { transform: scale(1.05); }
+    .work-card:hover .spark-arc-inner,
+    .work-card:focus-within .spark-arc-inner { transform: scale(1.03); opacity: 0.85; }
+
+    .rsvp-tick-top,
+    .rsvp-tick-bot {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .rsvp-tick-top,
+    .work-card:focus-within .rsvp-tick-top { transform: translateY(1.5px); }
+    .work-card:hover .rsvp-tick-bot,
+    .work-card:focus-within .rsvp-tick-bot { transform: translateY(-1.5px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wg-needle, .ba-iris, .spark-arc-outer, .spark-arc-inner, .rsvp-tick-top, .rsvp-tick-bot {
+        transition: none;
+        transform: none;
+      }
+      .work-card:hover .wg-needle, .work-card:focus-within .wg-needle,
+      .work-card:hover .ba-iris, .work-card:focus-within .ba-iris,
+      .work-card:hover .spark-arc-outer, .work-card:focus-within .spark-arc-outer,
+      .work-card:hover .spark-arc-inner, .work-card:focus-within .spark-arc-inner,
+      .work-card:hover .rsvp-tick-top, .work-card:focus-within .rsvp-tick-top,
+      .work-card:hover .rsvp-tick-bot, .work-card:focus-within .rsvp-tick-bot {
+        transform: none;
+      }
     }
 
     .work-card-title {
@@ -3607,7 +3677,12 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <img class="work-card-logo" src="assets/images/showcases/logos/wingovernor.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+                    <rect width="256" height="256" rx="56" fill="#262624"/>
+                    <path d="M181.7 82.3 A76 76 0 1 0 204 136" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round"/>
+                    <line class="wg-needle" x1="204" y1="136" x2="142" y2="136" stroke="#E8E6DC" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="128" cy="136" r="14" fill="#E8E6DC"/>
+                  </svg>
                   <h3 class="work-card-title">WinGovernor</h3>
                 </div>
                 <span class="work-badge">Shipped · v2.6.4</span>
@@ -3630,7 +3705,15 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <img class="work-card-logo" src="assets/images/showcases/logos/biasaperture.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="97" height="97" rx="22" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+                    <g class="ba-iris">
+                      <g transform="translate(11,11) scale(.78)">
+                        <path fill="#e2e8f0" d="M65.00 22.00L94.70 39.15A46 46 0 0 0 78.73 14.07ZM80.55 39.06L80.55 84.39A46 46 0 0 0 95.95 47.95ZM73.55 61.06L25.39 88.87A46 46 0 0 0 73.55 89.51ZM51.00 66.00L5.20 39.56A46 46 0 0 0 19.33 84.28ZM35.45 48.94L35.45 6.36A46 46 0 0 0 7.37 32.73ZM42.45 26.94L72.24 9.74A46 46 0 0 0 42.45 4.62Z"/>
+                        <circle fill="#38bdf8" cx="50" cy="50" r="7"/>
+                      </g>
+                    </g>
+                  </svg>
                   <h3 class="work-card-title">BiasAperture</h3>
                 </div>
                 <span class="work-badge">GitHub Pages</span>
@@ -3653,7 +3736,36 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <img class="work-card-logo" src="assets/images/showcases/logos/spark.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="sparkLogoGrad" x2="1" y2="1">
+                        <stop offset="0.04" stop-color="#94a3b8"/>
+                        <stop offset="0.59" stop-color="#4b6387"/>
+                      </linearGradient>
+                    </defs>
+                    <g class="spark-arc-outer" stroke="url(#sparkLogoGrad)">
+                      <path d="M3.5 18.4A66 66 0 0 1 73.8 63.6" stroke-width="7"/>
+                      <path d="M3.5 3.3A81 81 0 0 1 88.0 59.0" stroke-width="7"/>
+                    </g>
+                    <g stroke="#94a3b8">
+                      <path d="M11.0 64.0L11.0 49.0" stroke-width="12" stroke-linecap="round"/>
+                      <circle cx="11.0" cy="34.0" r="3.75" stroke-width="7.5"/>
+                    </g>
+                    <g stroke="#4b6387">
+                      <path d="M25.1 69.9L35.7 59.3" stroke-width="12" stroke-linecap="round"/>
+                      <circle cx="46.4" cy="48.6" r="3.75" stroke-width="7.5"/>
+                    </g>
+                    <g stroke="#0284c7">
+                      <path d="M31.0 84.0L46.0 84.0" stroke-width="12" stroke-linecap="round"/>
+                      <circle cx="61.0" cy="84.0" r="3.75" stroke-width="7.5"/>
+                    </g>
+                    <g class="spark-arc-inner" stroke="#0284c7">
+                      <path d="M76.2 73.7A66 66 0 0 1 76.2 94.3" stroke-width="7"/>
+                    </g>
+                    <g class="spark-arc-outer" stroke="#dc2626">
+                      <path d="M91.0 71.3A81 81 0 0 1 91.0 96.7" stroke-width="7"/>
+                    </g>
+                  </svg>
                   <h3 class="work-card-title">SPARK</h3>
                 </div>
                 <span class="work-badge">GitHub Pages</span>
@@ -3676,7 +3788,12 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <img class="work-card-logo" src="assets/images/showcases/logos/rsvp-reader.svg" alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="6" fill="#000"/>
+                    <text x="16" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ff4444">R</text>
+                    <line class="rsvp-tick-top" x1="16" y1="2" x2="16" y2="8" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+                    <line class="rsvp-tick-bot" x1="16" y1="24" x2="16" y2="30" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
                   <h3 class="work-card-title">RSVP Reader</h3>
                 </div>
                 <span class="work-badge">Vercel</span>
@@ -3697,7 +3814,7 @@
         <div class="work-grid reveal">
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-040" aria-label="View Fleet Orchestrator case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-040" aria-label="View Fleet Orchestrator case study">
               <picture>
                 <source srcset="assets/images/projects/fleet-orchestrator/capture.webp" type="image/webp" />
                 <img src="assets/images/projects/fleet-orchestrator/capture.png" alt="Fleet Orchestrator workflow graph preview" width="960" height="540" loading="lazy" decoding="async" />
@@ -3716,7 +3833,7 @@
           </article>
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-041" aria-label="View Agent-Customization-Sync case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-041" aria-label="View Agent-Customization-Sync case study">
               <picture>
                 <source srcset="assets/images/projects/agent-customization-sync/capture.webp" type="image/webp" />
                 <img src="assets/images/projects/agent-customization-sync/capture.png" alt="Agent-Customization-Sync snapshot output preview" width="960" height="540" loading="lazy" decoding="async" />
@@ -3735,7 +3852,7 @@
           </article>
 
           <article class="work-card">
-            <a class="work-card-media" href="projects.html#p-033" aria-label="View Windows Pilot case study">
+            <a class="work-card-media work-card-media--contain" href="projects.html#p-033" aria-label="View Windows Pilot case study">
               <picture>
                 <source srcset="assets/images/projects/windows-pilot/hero.webp" type="image/webp" />
                 <img src="assets/images/projects/windows-pilot/hero.png" alt="Windows Pilot desktop automation preview" width="960" height="540" loading="lazy" decoding="async" />

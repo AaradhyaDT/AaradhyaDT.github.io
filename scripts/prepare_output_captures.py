@@ -4,16 +4,15 @@ HTML reports are copied byte-for-byte. Markdown is rendered without rewriting.
 CLI transcripts contain actual command output from bounded, local example runs.
 Existing populated fellowship media is frozen. No publishing or model calls.
 """
-from pathlib import Path
-from datetime import datetime, timezone
 import hashlib
 import html
 import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 
@@ -32,7 +31,7 @@ def sha(path):
 
 
 def run(path, args):
-    result = subprocess.run(args,cwd=path,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60,
+    result = subprocess.run(args, check=False, cwd=path,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60,
                             env=dict(os.environ,PYTHONIOENCODING='utf-8'))
     if result.returncode:
         raise RuntimeError(result.stdout+result.stderr)
@@ -65,10 +64,10 @@ def main():
         target=folder/name
         shutil.copyfile(source,target)
         revision=run(repo,['git','rev-parse','HEAD']).strip()
-        records.append(dict(id=pid,slug=slug,caption=caption,type=kind,artifact=name,
-                            source_file=source.name,source_sha256=sha(source),source_revision=revision,
-                            source_state='modified' if run(repo,['git','status','--porcelain']).strip() else 'clean',
-                            captured_at=datetime.now(timezone.utc).isoformat()))
+        records.append({'id': pid,'slug': slug,'caption': caption,'type': kind,'artifact': name,
+                            'source_file': source.name,'source_sha256': sha(source),'source_revision': revision,
+                            'source_state': 'modified' if run(repo,['git','status','--porcelain']).strip() else 'clean',
+                            'captured_at': datetime.now(timezone.utc).isoformat()})
         return folder
 
     bias=BASE/'BiasAperture'

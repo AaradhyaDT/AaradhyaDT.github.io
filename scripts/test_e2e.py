@@ -10,7 +10,6 @@ Spins up a lightweight local server and validates:
 
 import http.server
 import mimetypes
-import os
 import re
 import socketserver
 import sys
@@ -44,7 +43,7 @@ class QuietTestHandler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 with open(ROOT / "404.html", "rb") as f_404:
                     self.wfile.write(f_404.read())
-            except Exception:
+            except OSError:
                 super().send_error(code, message, explain)
         else:
             super().send_error(code, message, explain)
@@ -87,7 +86,7 @@ def run_e2e_suite():
                     assert_test(f"HTTP 200: {page}", resp.status == 200)
                     ctype = resp.headers.get("Content-Type", "")
                     assert_test(f"Content-Type HTML: {page}", "text/html" in ctype)
-            except Exception as e:
+            except OSError as e:
                 assert_test(f"HTTP Fetch: {page}", False, str(e))
 
         # 2. Test 404 Routing
@@ -121,7 +120,7 @@ def run_e2e_suite():
                             if resp.status != 200:
                                 asset_errors += 1
                             checked_assets += 1
-                    except Exception:
+                    except OSError:
                         asset_errors += 1
                 assert_test(f"SW Precache Assets HTTP Resolution ({checked_assets} assets)", asset_errors == 0)
 

@@ -6,9 +6,8 @@ edges, cross-file dependency links, and explorer tree hierarchy from graphify-ou
 """
 
 import json
-import os
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAPH_JSON = ROOT / "graphify-out" / "graph.json"
@@ -148,12 +147,11 @@ def build_graph_data():
             # Record file-level link
             s_file = nodes[s_idx]["file"]
             t_file = nodes[t_idx]["file"]
-            if s_file and t_file and s_file != t_file:
-                if s_file in file_id_map and t_file in file_id_map:
-                    sf_i = file_id_map[s_file]
-                    tf_i = file_id_map[t_file]
-                    pair = (min(sf_i, tf_i), max(sf_i, tf_i))
-                    file_links[pair] += 1
+            if s_file and t_file and s_file != t_file and s_file in file_id_map and t_file in file_id_map:
+                sf_i = file_id_map[s_file]
+                tf_i = file_id_map[t_file]
+                pair = (min(sf_i, tf_i), max(sf_i, tf_i))
+                file_links[pair] += 1
 
     file_edges = [[k[0], k[1], v] for k, v in file_links.items()]
 

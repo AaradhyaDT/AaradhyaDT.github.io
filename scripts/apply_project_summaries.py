@@ -29,10 +29,10 @@ def render_summaries(page, summaries):
                   f'<span class="phone-copy">{escape(mobile)}</span>'
                   f'<span class="tablet-copy">{escape(tablet)}</span></p>')
         return re.sub(r'<p class="mobile-project-summary">.*?</p>',
-                      lambda _: markup, card, count=1, flags=re.S)
+                      lambda _: markup, card, count=1, flags=re.DOTALL)
 
     result = re.sub(r'<details\b[^>]*class="project-card\b.*?</details>',
-                    render, page, flags=re.S)
+                    render, page, flags=re.DOTALL)
     if seen != summaries.keys():
         raise ValueError('Compact summary IDs must match the project inventory')
     return result
