@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.8",
     date: "2026-12-15",
-    sha: "f07dc6ba37807021ef1bc7f570408bf62ca27b55",
-    title: "replay project logo animations on work cards (#78) (#79)",
+    sha: "2aede489d4db9dd2cfb911a1e85c3ea9a4395f30",
+    title: "set KEC Music Club role to Member and link Instagram",
     highlights: []
   },
   {
