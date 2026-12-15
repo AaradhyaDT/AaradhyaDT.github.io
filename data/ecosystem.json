@@ -23,7 +23,7 @@
       "id": "applications",
       "label": "Applications & utilities",
       "description": "Build tools for everyday workflows, learning, and interaction.",
-      "projects": ["p-021", "p-020", "p-030", "p-002", "p-048", "p-015"]
+      "projects": ["p-021", "p-020", "p-030", "p-049", "p-002", "p-048", "p-015"]
     },
     {
       "id": "fellowship",

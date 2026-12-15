@@ -3081,65 +3081,6 @@
       min-width: 0;
     }
 
-    .work-card-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      flex-shrink: 0;
-      object-fit: contain;
-    }
-
-    /* BiasAperture site/index.html and SPARK docs/site/index.html */
-    .work-card-logo {
-      --brand-lens-ground: #0f172a;
-      --brand-lens-border: rgba(148, 163, 184, 0.28);
-      --brand-blade-primary: #e2e8f0;
-      --brand-blade-accent: #38bdf8;
-    }
-    html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
-    .brand-iris-stage { transform: translate(12px, 12px) scale(0.76); }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .wg-needle {
-        transform-origin: 128px 136px;
-        transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
-      }
-      .work-card:is(:hover, :focus-within, .logo-intro) .wg-needle { transform: rotate(315deg); }
-
-      .brand-iris-blade, .brand-eye-iris, .brand-eye-pupil {
-        transform-box: view-box;
-        transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1);
-      }
-      .brand-eye-iris, .brand-eye-pupil { transform-origin: 50px 50px; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .brand-iris-blade { transform: rotate(14deg); }
-      .work-card:is(:hover, :focus-within, .logo-intro) .brand-eye-iris { transform: scale(2); }
-      .work-card:is(:hover, :focus-within, .logo-intro) .brand-eye-pupil { transform: scale(3); }
-
-      .rsvp-tick-top, .rsvp-tick-bot {
-        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .work-card:is(:hover, :focus-within, .logo-intro) .rsvp-tick-top { transform: translateY(1.5px); }
-      .work-card:is(:hover, :focus-within, .logo-intro) .rsvp-tick-bot { transform: translateY(-1.5px); }
-
-      .work-card:is(:hover, :focus-within, .logo-intro) .fallen { transform-origin: 11.25px 84.5px; animation: mark-fall 1.1s 0.15s both; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .pose { animation: mark-appear 0.15s both; }
-      /* Delays match when the falling body sweeps past 30 and 60 degrees. */
-      .work-card:is(:hover, :focus-within, .logo-intro) .pose-1 { animation-delay: 0.3s; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .pose-2 { animation-delay: 0.67s; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .pose-3 { animation-delay: 0.88s; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .lit { animation: mark-light 0.3s ease-out both; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .lit-1 { animation-delay: 1.3s; }
-      .work-card:is(:hover, :focus-within, .logo-intro) .lit-2 { animation-delay: 1.6s; }
-    }
-    @keyframes mark-fall {
-        0% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
-        82% { transform: rotate(0deg); animation-timing-function: ease-out; }
-        90% { transform: rotate(-5deg); animation-timing-function: ease-in; }
-        100% { transform: rotate(0deg); }
-    }
-    @keyframes mark-appear { from { opacity: 0; } }
-    @keyframes mark-light { from { opacity: 0.15; } }
-
     .work-card-title {
       margin: 0;
       font-family: var(--serif);
@@ -3680,7 +3621,7 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+                  <svg data-logo-intro class="work-card-logo" width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
                     <rect width="256" height="256" rx="56" fill="#262624"/>
                     <path d="M181.7 82.3 A76 76 0 1 0 204 136" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round"/>
                     <line class="wg-needle" x1="204" y1="136" x2="142" y2="136" stroke="#E8E6DC" stroke-width="10" stroke-linecap="round"/>
@@ -3749,7 +3690,7 @@
             <div class="work-card-body">
               <div class="work-card-head">
                 <div class="work-card-id">
-                  <svg class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <svg data-logo-intro class="work-card-logo" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <linearGradient id="mark-gates" x2="1" y2="1"><stop offset="0.04" stop-color="#94a3b8"/><stop offset="0.37" stop-color="#6f829f"/><stop offset="0.81" stop-color="#4b6387"/></linearGradient>
                     <g stroke="url(#mark-gates)"><path d="M4.8 17.8A67 67 0 0 1 75.3 64.9" stroke-width="6"/><path d="M4.8 3.8A81 81 0 0 1 88.7 60.8" stroke-width="6"/></g>
                     <g class="pose pose-1" stroke="#94a3b8"><path d="M11.2 59.5L11.2 45.5" stroke-width="10" stroke-linecap="round"/><circle cx="11.2" cy="32.5" r="3.25" stroke-width="6.5"/></g>
@@ -3784,8 +3725,8 @@
                   <svg class="work-card-logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
                     <rect width="32" height="32" rx="6" fill="#000"/>
                     <text x="16" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ff4444">R</text>
-                    <line class="rsvp-tick-top" x1="16" y1="2" x2="16" y2="8" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
-                    <line class="rsvp-tick-bot" x1="16" y1="24" x2="16" y2="30" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="16" y1="2" x2="16" y2="8" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="16" y1="24" x2="16" y2="30" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
                   </svg>
                   <h3 class="work-card-title">RSVP Reader</h3>
                 </div>
@@ -4078,7 +4019,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.9).</span><br />
+              (v60.10).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 
