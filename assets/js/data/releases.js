@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.2",
+    version: "v60.3",
     date: "2026-12-15",
     sha: "8244849a96c29924b69e18183cf6caee790d246a",
     title: "modernize llms.txt and add WinGovernor subpage verification",
