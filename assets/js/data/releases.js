@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.11",
     date: "2026-12-15",
-    sha: "d1cb893a389c9be068b4c42f6dad1cd60fe487d5",
-    title: "share logo motion and keep RSVP static (#80) (#83)",
+    sha: "b0c915a2a84df5dea5b9b334fc5f80d5dc6bf34e",
+    title: "accept any URL casing and link stars and bug reports (#84) (#85)",
     highlights: []
   },
   {

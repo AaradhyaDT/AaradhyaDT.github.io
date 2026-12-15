@@ -1,6 +1,6 @@
 {
-  "sha": "d1cb893a389c9be068b4c42f6dad1cd60fe487d5",
-  "shortSha": "d1cb893",
-  "date": "2026-12-15T10:42:16+05:45",
-  "message": "feat(portfolio): share logo motion and keep RSVP static (#80) (#83)"
+  "sha": "b0c915a2a84df5dea5b9b334fc5f80d5dc6bf34e",
+  "shortSha": "b0c915a",
+  "date": "2026-12-15T14:26:41+05:45",
+  "message": "feat(wingovernor): accept any URL casing and link stars and bug reports (#84) (#85)"
 }
