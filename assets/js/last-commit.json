@@ -1,6 +1,6 @@
 {
-  "sha": "937c9c9ac5e35693b3a31c08ef7c5d87f571f07b",
-  "shortSha": "937c9c9",
-  "date": "2026-12-15T09:54:44+05:45",
-  "message": "docs(tracker): log v60.0-v60.6 portfolio overhaul (#75)"
+  "sha": "83944d3dd5bf5ca80105fed41d9d46914f1c8caf",
+  "shortSha": "83944d3",
+  "date": "2026-12-15T10:04:40+05:45",
+  "message": "feat(work): animated SVG logos, subtle card borders & mobile layout polish (#77)"
 }
