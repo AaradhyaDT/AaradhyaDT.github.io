@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.6",
     date: "2026-12-15",
-    sha: "f3231ec628b6865dacce4cc83791691dfee40902",
-    title: "overhaul Work section into unified tabbed layout with lean cards",
+    sha: "fdfe693a6353593bf5288624652c27c90afa3ab2",
+    title: "add KEC Music Club 6th lotus petal and visual Work previews",
     highlights: []
   },
   {
