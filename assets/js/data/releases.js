@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.7",
     date: "2026-12-15",
-    sha: "fdfe693a6353593bf5288624652c27c90afa3ab2",
-    title: "add KEC Music Club 6th lotus petal and visual Work previews",
+    sha: "f07dc6ba37807021ef1bc7f570408bf62ca27b55",
+    title: "replay project logo animations on work cards (#78) (#79)",
     highlights: []
   },
   {
