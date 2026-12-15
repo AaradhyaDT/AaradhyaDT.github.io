@@ -896,12 +896,23 @@ html[data-theme="light"] #quick-nav::before {
     gap: 0.4rem;
   }
 
-  .nav-cta {
+  .nav-right .nav-cta {
     display: none !important;
   }
 
   .nav-drawer {
     display: flex;
+    justify-content: safe center;
+    overflow-y: auto;
+    gap: clamp(0.4rem, 2vh, 1.5rem);
+  }
+
+  .nav-drawer > * {
+    flex-shrink: 0;
+  }
+
+  body:has(.nav-drawer.open) :is(.back-top, .scroll-pct) {
+    visibility: hidden;
   }
 
   footer {

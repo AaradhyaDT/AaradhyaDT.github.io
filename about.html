@@ -744,11 +744,6 @@
         grid-template-columns: 1fr;
       }
 
-      .v-stack-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
       .edu-card {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -928,6 +923,14 @@
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
       align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .v-stack-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        overflow-wrap: anywhere;
+      }
     }
 
     .v-stack-column {

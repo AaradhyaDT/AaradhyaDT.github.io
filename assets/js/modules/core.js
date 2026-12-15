@@ -611,6 +611,7 @@ function initHamburger() {
   const footerEl = document.querySelector('footer');
 
   function setOpen(isOpen) {
+    drawer.inert = !isOpen;
     drawer.classList.toggle('open', isOpen);
     backdrop.classList.toggle('open', isOpen);
     hamburger.classList.toggle('open', isOpen);
@@ -620,6 +621,11 @@ function initHamburger() {
     if (mainEl) mainEl.inert = isOpen;
     if (footerEl) footerEl.inert = isOpen;
   }
+
+  drawer.inert = true;
+  window.matchMedia('(max-width: 900px)').addEventListener('change', event => {
+    if (!event.matches && drawer.classList.contains('open')) setOpen(false);
+  });
 
   hamburger.addEventListener('click', () => {
     setOpen(!drawer.classList.contains('open'));
