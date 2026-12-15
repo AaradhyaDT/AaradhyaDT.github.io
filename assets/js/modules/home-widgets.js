@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.8)
+   HOME WIDGETS — index.html-only status widgets (v60.9)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -588,9 +588,9 @@
 
       id: 'makerspace',
 
-      name: 'Makerspace Lead',
+      name: 'Makerspace Ambassador',
 
-      org: 'KEC Makerspace (Robotics)',
+      org: 'KEC Makerspace',
 
       logo: 'assets/images/logos/makerspace-circle.webp',
 

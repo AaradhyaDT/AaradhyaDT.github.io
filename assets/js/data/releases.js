@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.8",
+    version: "v60.9",
     date: "2026-12-15",
     sha: "2aede489d4db9dd2cfb911a1e85c3ea9a4395f30",
     title: "set KEC Music Club role to Member and link Instagram",
