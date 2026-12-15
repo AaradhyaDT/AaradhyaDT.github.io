@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.7",
+    version: "v60.8",
     date: "2026-12-15",
     sha: "f07dc6ba37807021ef1bc7f570408bf62ca27b55",
     title: "replay project logo animations on work cards (#78) (#79)",

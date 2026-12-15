@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.7)
+   HOME WIDGETS — index.html-only status widgets (v60.8)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -616,7 +616,7 @@
 
       id: 'kec-music',
 
-      name: 'KEC Music Club',
+      name: 'Member',
 
       org: 'KEC Music Club',
 
