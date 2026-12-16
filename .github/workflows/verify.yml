@@ -1,6 +1,6 @@
 name: Verify
 
-# Last updated: 2026-12-15 (v60.11)
+# Last updated: 2026-12-16 (v60.12)
 
 # Runs scripts/verify.py (26 check categories: ids, tags, links, assets,
 # JS syntax, version consistency, release SHAs, modules, sitemap, manifest,

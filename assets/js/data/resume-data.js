@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-11-19, sha256:307239b0c4be1ac6).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:8e551ced4a58711b).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -76,10 +76,10 @@ const RESUME_DATA = {
             },
             {
               "header": "Headless LocalSend Substrate & Utility MCP Suite",
-              "sub": "Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
+              "sub": "TypeScript · Node.js · Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
               "bullets": [
                 "Built Headless LocalSend Substrate (#p-048) for silent background LAN P2P and direct hardware-speed ADB file transfers without GUI interruption or cloud storage.",
-                "Developed companion MCP servers (LocalSend MCP #p-035, Google Classroom MCP #p-036, Typora MCP #p-037) connecting assistants to nearby devices, coursework deadlines, and Markdown export workflows."
+                "Developed companion MCP servers in TypeScript (LocalSend MCP #p-035, Typora MCP #p-037) and JavaScript (Google Classroom MCP #p-036) connecting assistants to nearby devices, coursework deadlines, and Markdown export workflows."
               ]
             },
             {
@@ -161,7 +161,7 @@ const RESUME_DATA = {
             },
             {
               "header": "AI Systems, MLOps & Backend",
-              "sub": "FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
+              "sub": "TypeScript / JavaScript (Node.js), FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
             },
             {
               "header": "Embedded Systems, Edge AI & Native/Mobile",
@@ -294,7 +294,7 @@ const RESUME_DATA = {
             },
             {
               "header": "AI Systems, MLOps & Backend",
-              "sub": "FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
+              "sub": "TypeScript / JavaScript (Node.js), FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
             },
             {
               "header": "Engineering Practice & Tooling",
@@ -369,7 +369,7 @@ const RESUME_DATA = {
             },
             {
               "header": "Headless LocalSend Substrate & Utility MCP Suite",
-              "sub": "Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
+              "sub": "TypeScript · Node.js · Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
               "bullets": [
                 "Built Headless LocalSend Substrate (#p-048) for silent background LAN P2P and direct hardware-speed ADB file transfers without GUI interruption or cloud storage."
               ]
@@ -506,10 +506,10 @@ const RESUME_DATA = {
             },
             {
               "header": "Headless LocalSend Substrate & Utility MCP Suite",
-              "sub": "Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
+              "sub": "TypeScript · Node.js · Python · Model Context Protocol (MCP) · LAN P2P · ADB · FastAPI",
               "bullets": [
                 "Built Headless LocalSend Substrate (#p-048) for silent background LAN P2P and direct hardware-speed ADB file transfers without GUI interruption or cloud storage.",
-                "Developed companion MCP servers (LocalSend MCP #p-035, Google Classroom MCP #p-036, Typora MCP #p-037) connecting assistants to nearby devices, coursework deadlines, and Markdown export workflows."
+                "Developed companion MCP servers in TypeScript (LocalSend MCP #p-035, Typora MCP #p-037) and JavaScript (Google Classroom MCP #p-036) connecting assistants to nearby devices, coursework deadlines, and Markdown export workflows."
               ]
             },
             {
@@ -555,7 +555,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "AI Systems, MLOps & Backend",
-              "sub": "FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
+              "sub": "TypeScript / JavaScript (Node.js), FastAPI, Docker, Model Context Protocol (MCP), SQL (PostgreSQL, SQLite), asyncio, REST APIs, MLflow, Airflow, Evidently"
             },
             {
               "header": "Engineering Practice & Tooling",

@@ -1,4 +1,4 @@
-/* MODULE: ecosystem.js — aaradhyadt.github.io (v60.11)
+/* MODULE: ecosystem.js — aaradhyadt.github.io (v60.12)
    Progressively enhance the static, linked project tree. */
 (function initEcosystem() {
   'use strict';
