@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:9afa600a194ce33b).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:89a2feb1a9cd8966).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -29,7 +29,7 @@ const RESUME_DATA = {
               "sub": "Python · AIF360 · Fairlearn · Statistical Testing · Jinja2 · OpenCV",
               "bullets": [
                 "Co-developed an automated prediction-auditing and reporting pipeline as a two-person fellowship capstone with Tisha Manandhar.",
-                "Audited classification performance across 126 demographic bins on the FairFace benchmark (97,698 images), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
+                "Audited classification performance across 126 demographic bins on the FairFace validation set (10,954 images), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
                 "Engineered self-contained HTML and PDF report generation with confidence intervals and diagnostic disparity plots; matched model comparisons and statistical validation remain active work."
               ]
             },
@@ -225,7 +225,7 @@ const RESUME_DATA = {
               "sub": "Python · AIF360 · Fairlearn · Statistical Testing · Jinja2 · OpenCV",
               "bullets": [
                 "Co-developed an automated prediction-auditing and reporting pipeline as a two-person fellowship capstone with Tisha Manandhar.",
-                "Audited classification performance across 126 demographic bins on the FairFace benchmark (97,698 images), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
+                "Audited classification performance across 126 demographic bins on the FairFace validation set (10,954 images), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
                 "Engineered self-contained HTML and PDF report generation with confidence intervals and diagnostic disparity plots; matched model comparisons and statistical validation remain active work."
               ]
             },

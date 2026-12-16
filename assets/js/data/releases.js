@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.14",
+    version: "v60.15",
     date: "2026-12-16",
     sha: "7b137603562cf531ef1ae11573e1b39ff0952770",
     title: "refine evaluation sources and limitations spacing (#90) (#91)",
