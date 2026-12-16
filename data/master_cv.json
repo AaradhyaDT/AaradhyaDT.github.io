@@ -196,7 +196,7 @@
           "priority": 1
         },
         {
-          "text": "Audited classification performance across **126 demographic bins** on the FairFace benchmark (**97,698 images**), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
+          "text": "Audited classification performance across **126 demographic bins** on the FairFace validation set (**10,954 images**), computing Disparate Impact Ratio, Demographic Parity Difference, and Equalized Odds with cohort-support diagnostics.",
           "tags": [
             "master",
             "research",
@@ -325,7 +325,7 @@
       "title": "Fleet Orchestrator — AI Workflow Coordination & Tooling",
       "subtitle": "AI Systems & Developer Infrastructure",
       "context": "AI Systems & Developer Infrastructure",
-      "dates": "2025 – Present",
+      "dates": "2026 – Present",
       "tech_stack": [
         "Python",
         "FastAPI",
@@ -414,7 +414,7 @@
       "title": "Super-NLM — Multi-Account NotebookLM Hub & MCP Server",
       "subtitle": "AI Knowledge Infrastructure & MCP Tooling",
       "context": "AI Developer Tooling",
-      "dates": "2025 – Present",
+      "dates": "2026 – Present",
       "tech_stack": [
         "Python",
         "Model Context Protocol (MCP)",
