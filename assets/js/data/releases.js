@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.13",
+    version: "v60.14",
     date: "2026-12-16",
     sha: "81e18e401a455d176ed9b60fe5c75b880e2bb684",
     title: "correct expected graduation to May 2027 (#88) (#89)",

@@ -512,40 +512,71 @@
     }
 
     .project-evidence {
-      padding: 0.85rem 0.95rem;
+      margin: 0.25rem 0 1.35rem;
+      padding: 0.72rem 1.15rem;
       border: 1px solid var(--line);
       border-left: 2px solid var(--accent);
       border-radius: 7px;
       background: var(--bg3, rgba(255, 255, 255, 0.025));
       font-family: var(--mono);
-      font-size: 0.66rem;
-      line-height: 1.55;
+      font-size: 0.72rem;
+      line-height: 1.6;
+    }
+
+    .project-evidence[open] {
+      padding: 1.05rem 1.25rem 1.15rem;
     }
 
     .project-evidence-heading {
-      margin: 0 0 0.55rem;
+      margin: 0;
+      cursor: pointer;
       color: var(--heading);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
+    .project-evidence[open] > .project-evidence-heading {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--line);
+    }
+
     .project-evidence-list {
       display: grid;
-      grid-template-columns: minmax(7rem, auto) 1fr;
-      gap: 0.3rem 0.8rem;
+      grid-template-columns: minmax(11rem, 15.5rem) 1fr;
+      gap: 0.6rem 1.5rem;
+      align-items: baseline;
       margin: 0;
     }
 
     .project-evidence-list dt {
       color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
     }
 
     .project-evidence-list dd {
       min-width: 0;
       margin: 0;
       color: var(--text);
+      font-family: var(--sans, inherit);
+      font-size: 0.84rem;
+      line-height: 1.55;
       overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 720px) {
+      .project-evidence-list {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .project-evidence-list dt:not(:first-child) {
+        margin-top: 0.5rem;
+      }
     }
 
     .project-evidence-list a {
