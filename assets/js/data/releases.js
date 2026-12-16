@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.12",
-    date: "2026-12-15",
-    sha: "b0c915a2a84df5dea5b9b334fc5f80d5dc6bf34e",
-    title: "accept any URL casing and link stars and bug reports (#84) (#85)",
+    date: "2026-12-16",
+    sha: "820e7f47c8b9967e5a2a26c0b8b5847020ca24aa",
+    title: "show TypeScript and JavaScript work (#86) (#87)",
     highlights: []
   },
   {
