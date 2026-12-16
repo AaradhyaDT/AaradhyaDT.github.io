@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:8e551ced4a58711b).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:9afa600a194ce33b).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -14,7 +14,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected January 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -210,7 +210,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected January 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -332,7 +332,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected January 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -465,7 +465,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected January 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]

@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.12",
+    version: "v60.13",
     date: "2026-12-16",
     sha: "820e7f47c8b9967e5a2a26c0b8b5847020ca24aa",
     title: "show TypeScript and JavaScript work (#86) (#87)",

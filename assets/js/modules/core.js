@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.12)
+   MODULE: core.js — aaradhyadt.github.io (v60.13)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -861,8 +861,8 @@ function computeLiveDates() {
   var semFull = isIV2 ? 'Year IV / Part II — 8th Semester'
     : 'Year IV / Part I — 7th Semester';
   var semNote = isIV2
-    ? '8th Semester · Expected graduation January 2027'
-    : '7th Semester · Expected graduation January 2027';
+    ? '8th Semester · Expected graduation May 2027'
+    : '7th Semester · Expected graduation May 2027';
   var heroTag = 'BEI ' + semLabel + ' · KEC, IOE · Tribhuvan University';
 
   var IV1_SUBJECTS = [
