@@ -1,6 +1,6 @@
 {
-  "sha": "7b137603562cf531ef1ae11573e1b39ff0952770",
-  "shortSha": "7b13760",
-  "date": "2026-12-16T15:20:25+05:45",
-  "message": "style(projects): refine evaluation sources and limitations spacing (#90) (#91)"
+  "sha": "8a5ea9cac216d20a8e6070e218f3bf972857fa32",
+  "shortSha": "8a5ea9c",
+  "date": "2026-12-16T20:35:20+05:45",
+  "message": "fix(cv): correct BiasAperture image count and project dates (#92) (#93)"
 }

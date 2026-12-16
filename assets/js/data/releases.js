@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.15",
     date: "2026-12-16",
-    sha: "7b137603562cf531ef1ae11573e1b39ff0952770",
-    title: "refine evaluation sources and limitations spacing (#90) (#91)",
+    sha: "8a5ea9cac216d20a8e6070e218f3bf972857fa32",
+    title: "correct BiasAperture image count and project dates (#92) (#93)",
     highlights: []
   },
   {
