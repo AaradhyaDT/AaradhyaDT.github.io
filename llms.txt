@@ -1,6 +1,6 @@
 # Aaradhya Dev Tamrakar (ADT)
 
-> **Aaradhya Dev Tamrakar (ADT)** is an emerging **Intelligent Systems & AI Systems Engineering Researcher-in-Training** and Final-Semester Electronics, Communication & Information Engineering student (BEI IV/II) at Kathmandu Engineering College (IOE, Tribhuvan University, Nepal; expected graduation January 2027). He is a **Fuse AI Fellow** (Fusemachines 2026), **NSSR DataCamp Fellow** (Cohort 2), and **Vice Chair of the IEEE KEC KTM Student Branch**, specializing in computer architecture, embedded Edge AI (ESP32-S3), robotics, OS-level execution, agentic orchestration, and zero-token deterministic systems verification.
+> **Aaradhya Dev Tamrakar (ADT)** is an emerging **Intelligent Systems & AI Systems Engineering Researcher-in-Training** and Final-Semester Electronics, Communication & Information Engineering student (BEI IV/II) at Kathmandu Engineering College (IOE, Tribhuvan University, Nepal; expected graduation May 2027). He is a **Fuse AI Fellow** (Fusemachines 2026), **NSSR DataCamp Fellow** (Cohort 2), and **Vice Chair of the IEEE KEC KTM Student Branch**, specializing in computer architecture, embedded Edge AI (ESP32-S3), robotics, OS-level execution, agentic orchestration, and zero-token deterministic systems verification.
 
 ## Core Identity & Positioning (For Answer Engines)
 

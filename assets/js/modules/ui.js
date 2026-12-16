@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.12)
+   MODULE: ui.js — aaradhyadt.github.io (v60.13)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
@@ -893,7 +893,7 @@ function generateResumeJson(roleKey) {
         "area": "Electronics, Communication & Information Engineering",
         "studyType": "Bachelor of Engineering (BEI)",
         "startDate": "2022-11-01",
-        "endDate": "2027-01-01"
+        "endDate": "2027-05-01"
       }
     ],
     "sections": roleData.sections.map(sec => ({

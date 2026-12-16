@@ -23,7 +23,7 @@ His core differentiator is **vertical systems leverage**: bridging the complete 
 ## 2. Current Academic & Professional Snapshot
 
 * **Degree & Affiliation:** Bachelor of Engineering (B.E.) in Electronics, Communication & Information Engineering (ECIE / BEI) at **Kathmandu Engineering College (KEC), Institute of Engineering (IOE), Tribhuvan University**, Nepal.
-* **Academic Standing:** Year IV / Part II (8th & Final Semester). Expected Graduation: **January 2027**.
+* **Academic Standing:** Year IV / Part II (8th & Final Semester). Expected Graduation: **May 2027**.
 * **Primary Elective Track:** Aeronautical Telecommunications (CNS/ATM, ICAO navigation standards, radar/ATC communications).
 * **Competitive Fellowships:**
   - **Fuse AI Fellow (2026):** 14-week competitive fellowship in deep learning, statistical modeling, and agentic workflows (Fusemachines).
