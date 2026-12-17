@@ -105,8 +105,15 @@ test("acknowledged items are removed individually and ambiguous failures are ret
   assert.equal(harness.readQueue()[0]._queueStatus, "uncertain");
   assert.equal(harness.readQueue()[1]._queueStatus, "pending");
 
-  await harness.window.syncQueuedContactMessages();
-  assert.equal(harness.calls.length, 2, "uncertain items must not be sent again automatically");
+  const uncertainId = harness.readQueue()[0]._queueId;
+  const secondResult = await harness.window.syncQueuedContactMessages();
+  assert.equal(secondResult.delivered, 1, "later pending records should continue to drain");
+  assert.equal(
+    harness.calls.filter((id) => id === uncertainId).length,
+    1,
+    "the uncertain item must not be sent again automatically"
+  );
+  assert.equal(harness.calls.length, 3);
 });
 
 test("an interrupted sending record is recovered as uncertain, not resent", async () => {
@@ -156,4 +163,116 @@ test("malformed persisted queues are left untouched and never sent", async () =>
   assert.ok(result.error);
   assert.equal(harness.getRaw(), before);
   assert.deepEqual(harness.calls, []);
+});
+
+
+test("definitively rejected messages are retained but not automatically retried", async () => {
+  const harness = createHarness({
+    queue: [{ name: "Rejected", email: "r@example.com", message: "rejected" }],
+    deliver: async () => {
+      throw new Error("provider returned a definitive rejection");
+    },
+  });
+
+  const firstResult = await harness.window.syncQueuedContactMessages();
+  assert.equal(firstResult.failed, 1);
+  assert.equal(harness.readQueue()[0]._queueStatus, "failed");
+
+  await harness.window.syncQueuedContactMessages();
+  assert.equal(harness.calls.length, 1);
+});
+
+test("queue does not send when it cannot persist the sending state", async () => {
+  const initial = [{ name: "Not sent", email: "n@example.com", message: "pending" }];
+  const harness = createHarness({
+    queue: initial,
+    storageOptions: { failWrites: true },
+  });
+
+  const result = await harness.window.syncQueuedContactMessages();
+  assert.ok(result.error);
+  assert.deepEqual(harness.calls, []);
+  assert.deepEqual(harness.readQueue(), initial);
+});
+
+function createDeliveryHarness({ loadClient, fetchResponse, fetchError } = {}) {
+  const fetchCalls = [];
+  const context = vm.createContext({
+    window: {},
+    console: { warn() {} },
+    EMAILJS_SERVICE_ID: "service_test",
+    EMAILJS_TEMPLATE_ID: "template_test",
+    FORMSPREE_ID: "formspree_test",
+    CONTACT_DELIVERY_TIMEOUT_MS: 100,
+    withContactDeliveryTimeout: async (promise) => await promise,
+    loadEmailJS: loadClient || (async () => { throw new Error("script load failed"); }),
+    fetch: async (...args) => {
+      fetchCalls.push(args);
+      if (fetchError) throw fetchError;
+      return fetchResponse || { ok: true, status: 200 };
+    },
+    AbortController,
+    Date,
+    Promise,
+    JSON,
+    setTimeout,
+    clearTimeout,
+  });
+  const functionMatch = html.match(/async function sendContactMessage\(formData\) \{[\s\S]*?\n    \}\n\n    \/\/ The outbox/);
+  assert.ok(functionMatch, "contact delivery function must remain available for isolated tests");
+  vm.runInContext(functionMatch[0].replace(/\n\n    \/\/ The outbox[\s\S]*$/, ""), context);
+  return { send: context.sendContactMessage, fetchCalls };
+}
+
+const sampleMessage = {
+  name: "Test Sender",
+  email: "sender@example.com",
+  subject: "Test",
+  message: "Testing delivery semantics",
+};
+
+test("ambiguous EmailJS outcomes do not trigger a second-provider send", async () => {
+  const harness = createDeliveryHarness({
+    loadClient: async () => ({
+      send: async () => {
+        const error = new Error("network acknowledgement lost");
+        error.status = 0;
+        throw error;
+      },
+    }),
+  });
+
+  await assert.rejects(
+    harness.send(sampleMessage),
+    (error) => error.deliveryUncertain === true
+  );
+  assert.equal(harness.fetchCalls.length, 0);
+});
+
+test("a definitive EmailJS client rejection permits the Formspree fallback", async () => {
+  const harness = createDeliveryHarness({
+    loadClient: async () => ({
+      send: async () => {
+        const error = new Error("invalid EmailJS request");
+        error.status = 400;
+        throw error;
+      },
+    }),
+  });
+
+  const provider = await harness.send(sampleMessage);
+  assert.equal(provider, "Formspree");
+  assert.equal(harness.fetchCalls.length, 1);
+});
+
+test("Formspree server errors are classified as uncertain", async () => {
+  const harness = createDeliveryHarness({
+    fetchResponse: { ok: false, status: 503 },
+  });
+
+  await assert.rejects(
+    harness.send(sampleMessage),
+    (error) => error.deliveryUncertain === true
+  );
+  assert.equal(harness.fetchCalls.length, 1);
 });
