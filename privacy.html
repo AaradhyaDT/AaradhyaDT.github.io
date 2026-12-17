@@ -320,8 +320,11 @@
         <p>
           The contact form on the <a href="contact.html">Connect</a> page sends your name, email address,
           subject, and message so a reply can reach you. The browser first attempts delivery through EmailJS.
-          If EmailJS cannot confirm delivery, it tries Formspree. If neither provider confirms delivery, the
-          page offers a direct email link so you can send the message yourself.
+          If EmailJS cannot be loaded before a request is sent, or explicitly rejects the message with a
+          client-error response, the page tries Formspree. A network failure, timeout, or server-error response
+          can leave delivery uncertain; in that case the page does not contact a second provider automatically,
+          because the first provider may already have accepted the message. The page explains the uncertainty
+          and offers a direct email link with a duplicate-delivery warning.
         </p>
         <table class="legal-table">
           <thead>
@@ -339,7 +342,7 @@
             </tr>
             <tr>
               <td>Formspree</td>
-              <td>Fallback form-submission relay when EmailJS cannot confirm delivery</td>
+              <td>Fallback relay after EmailJS fails to load or definitively rejects the request</td>
               <td><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></td>
             </tr>
             <tr>
