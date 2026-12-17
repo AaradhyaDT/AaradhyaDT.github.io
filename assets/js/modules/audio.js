@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: audio.js — aaradhyadt.github.io (v60.19)
+   MODULE: audio.js — aaradhyadt.github.io (v60.20)
    Web Audio synthesized micro-sounds with user toggle.
    ============================================================ */
 
@@ -119,9 +119,9 @@ function toggleAudioCues() {
   if (next) {
     getAudioContext();
     playAudioCue('toggle');
-    showToast('🔊 Audio micro-sounds enabled (Shift+A)');
+    showToast('Audio micro-sounds enabled (Shift+A)');
   } else {
-    showToast('🔇 Audio micro-sounds muted (Shift+A)');
+    showToast('Audio micro-sounds muted (Shift+A)');
   }
 }
 

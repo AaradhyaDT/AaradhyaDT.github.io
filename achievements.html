@@ -154,7 +154,7 @@
     .achievement-item:hover {
       border-color: var(--accent);
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px var(--accent-a35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-org {
@@ -163,7 +163,6 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--accent);
-      opacity: 0.75;
       margin-bottom: 1rem;
     }
 
@@ -262,7 +261,7 @@
     .cert-thumb:focus-visible {
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 14px var(--accent-a35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 14px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .cert-thumb img {
@@ -414,7 +413,6 @@
       flex-shrink: 0;
       border-radius: 2px;
       background: var(--swatch-color);
-      box-shadow: 0 0 6px var(--swatch-color);
     }
 
     .achievement-item[data-category="workshop"] {
@@ -423,8 +421,8 @@
     }
 
     .achievement-item[data-category="certification"] {
-      border-left-color: var(--glow-violet);
-      border-right-color: var(--glow-violet);
+      border-left-color: var(--glow-stone);
+      border-right-color: var(--glow-stone);
     }
 
     .achievement-item[data-category="competition"] {
@@ -438,19 +436,19 @@
     }
 
     .achievement-item[data-category="workshop"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-blue-a35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-blue-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-category="certification"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-violet-a35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-stone-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-category="competition"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-coral-a35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-coral-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-category="leadership"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-teal-a35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-teal-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     /* ECA (Extracurricular) track — separate legend/color set from the
@@ -484,19 +482,19 @@
     }
 
     .achievement-item[data-track="eca"][data-eca-category="volunteering"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(224, 149, 74, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(224, 149, 74, 0.35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-track="eca"][data-eca-category="leadership"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(209, 96, 143, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(209, 96, 143, 0.35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-track="eca"][data-eca-category="award"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-gold-a30, rgba(212, 168, 90, 0.3));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px var(--glow-gold-a30, rgba(212, 168, 90, 0.3)); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achievement-item[data-track="eca"][data-eca-category="performance"]:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(79, 179, 196, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(79, 179, 196, 0.35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .legend-swatch--volunteering {
@@ -548,13 +546,12 @@
     .achv-track-btn.is-active {
       background: var(--accent-a12);
       color: var(--accent);
-      box-shadow: inset 0 0 0 2px var(--accent-a45), 0 0 14px var(--accent-a35);
+      box-shadow: inset 0 0 0 2px var(--accent-a45), 0 0 14px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .achv-track-total {
       display: inline-flex;
       margin-left: 0.5em;
-      opacity: 0.75;
     }
 
     .achv-track-total::before {

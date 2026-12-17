@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: terminal.js — aaradhyadt.github.io (v60.19)
+   MODULE: terminal.js — aaradhyadt.github.io (v60.20)
    Interactive retro-futuristic dev terminal widget.
    ============================================================ */
 
@@ -59,8 +59,7 @@
   <span class="term-gold">whatsnew</span>     - View latest major release highlights<br>
   <span class="term-gold">healthcheck</span> - Run client-side site diagnostics<br>
   <span class="term-gold">theme</span>        - Toggle site color scheme (Dark / Light)<br>
-  <span class="term-gold">accent [name]</span> - Easter egg color themes (gold, emerald, violet, cyan, ruby, prism)<br>
-  <span class="term-gold">brand / logo</span>  - Inspect ADT monogram suite and dynamic logo bindings<br>
+  <span class="term-gold">brand / logo</span>  - Inspect the ADT monogram suite<br>
   <span class="term-gold">notify</span>        - Enable browser &amp; push notifications for site updates<br>
   <span class="term-gold">sound / audio</span> - Toggle UI micro-sound cues<br>
   <span class="term-gold">tour</span>         - Launch interactive guided site tour<br>
@@ -174,7 +173,7 @@
       stats: () => {
         const achvCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.achievement || []).length : 39;
         const projCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.project || []).length : 30;
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.19';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.20';
         return `
 <span class="term-green">[ADT PORTFOLIO TELEMETRY ${currentVer}]</span><br>
   • <span class="term-gold">Published Projects:</span> ${projCount} verified repositories &amp; systems<br>
@@ -205,7 +204,7 @@
       },
       run: (arg) => {
         const sub = (arg || '').toLowerCase().trim();
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.19';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.20';
         if (sub === 'spark') {
           return `
 <span class="term-green">[SPARK TELEMETRY SIMULATOR ${currentVer}]</span><br>
@@ -356,8 +355,7 @@
         }
         // 4. Theme/Accent state
         const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-        const accent = localStorage.getItem('adt-accent') || 'gold';
-        checks.push('<span class="term-green">\u2713</span> Theme: ' + theme + ' / Accent: ' + accent);
+        checks.push('<span class="term-green">\u2713</span> Theme: ' + theme);
         // 5. LocalStorage health
         try {
           const keys = Object.keys(localStorage).filter(k => k.startsWith('adt'));
@@ -385,7 +383,7 @@
         } else {
           checks.push('<span class="term-red">\u2717</span> Search index: SEARCH_STATIC_INDEX not found');
         }
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.19';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.20';
         return `<span class="term-green">[SITE HEALTHCHECK ${currentVer}]</span><br>` + checks.map(c => '  ' + c).join('<br>');
       },
       sound: () => {
@@ -418,38 +416,21 @@
         if (typeof toggleTheme === 'function') toggleTheme();
         return '<span class="term-green">Color theme toggled!</span>';
       },
-      accent: (arg) => {
-        const val = (arg || '').toLowerCase().trim();
-        const themes = ['gold', 'emerald', 'violet', 'cyan', 'ruby', 'prism'];
-        if (!val) {
-          const current = localStorage.getItem('adt-accent') || 'gold';
-          return `<span class="term-green">▶ Available Accent Themes (Easter Egg):</span><br>` +
-            themes.map(t => `  • <span class="term-gold">${t}</span>${t === current ? ' <span class="term-cyan">(active)</span>' : ''}`).join('<br>') +
-            `<br><br>Type <span class="term-cyan">'accent [theme]'</span> (e.g. <span class="term-gold">accent emerald</span>, <span class="term-gold">accent violet</span>) to activate!`;
-        }
-        if (themes.includes(val)) {
-          if (typeof applyAccent === 'function') applyAccent(val);
-          return `<span class="term-green">Accent color theme updated to: <strong>${escapeHtml(val)}</strong></span>`;
-        }
-        return `<span class="term-gold">Unknown accent: '${escapeHtml(val)}'. Available options: ${themes.join(', ')}</span>`;
-      },
-      color: (arg) => COMMANDS.accent(arg),
       brand: () => {
         const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-        const accent = localStorage.getItem('adt-accent') || 'gold';
         return `
 <span class="term-gold">╔═══════════════════════════════════════════════════════════════╗</span><br>
 <span class="term-gold">║               ADT BRAND CRESTS &amp; MONOGRAM SUITE              ║</span><br>
 <span class="term-gold">╚═══════════════════════════════════════════════════════════════╝</span><br><br>
 <span class="term-cyan">▶ Master Creed:</span> "ENGINEERING INTELLIGENT SYSTEMS"<br>
-<span class="term-green">▶ Active Theme:</span> ${escapeHtml(theme)} / <span class="term-gold">Accent:</span> ${escapeHtml(accent)}<br><br>
-<span class="term-gold">● 1. Burnished Gold Leaf:</span> 24K gold foil on obsidian (Primary: <code>accent gold</code>)<br>
-<span class="term-green">● 2. Cyber Emerald:</span> Crystalline jade &amp; gold filigree (Hardware/Robotics: <code>accent emerald</code>)<br>
-<span class="term-violet">● 3. Electric Violet:</span> Amethyst crystal &amp; copper bevel (AI/ML &amp; Vault: <code>accent violet</code>)<br>
-<span class="term-cyan">● 4. Electric Cyan:</span> High-voltage cyan &amp; neon flux (Systems Engineering: <code>accent cyan</code>)<br>
-<span class="term-red">● 5. Crimson Ruby:</span> Faceted ruby crystal &amp; rose gold (Autonomous Robotics: <code>accent ruby</code>)<br>
-<span class="term-cyan">● 6. Brushed Titanium:</span> High-relief steel systems crest (Foundational: <code>accent prism</code>)<br>
-<span class="term-gold">● 7. Calligraphic Ink:</span> Sumi ink on handmade parchment (Light Mode: <code>theme</code>)<br><br>
+<span class="term-green">▶ Active Theme:</span> ${escapeHtml(theme)}<br><br>
+<span class="term-gold">● 1. Burnished Gold Leaf:</span> 24K gold foil on obsidian (Primary)<br>
+<span class="term-gold">● 2. Cyber Emerald:</span> Crystalline jade &amp; gold filigree (Hardware/Robotics)<br>
+<span class="term-gold">● 3. Electric Violet:</span> Amethyst crystal &amp; copper bevel (AI/ML &amp; Vault)<br>
+<span class="term-gold">● 4. Electric Cyan:</span> High-voltage cyan &amp; neon flux (Systems Engineering)<br>
+<span class="term-gold">● 5. Crimson Ruby:</span> Faceted ruby crystal &amp; rose gold (Autonomous Robotics)<br>
+<span class="term-gold">● 6. Brushed Titanium:</span> High-relief steel systems crest (Foundational)<br>
+<span class="term-gold">● 7. Calligraphic Ink:</span> Sumi ink on handmade parchment (Light Mode)<br><br>
 <div class="term-brand-gallery" aria-label="ADT logo variants">
   <img src="assets/images/branding/adt-gold.webp" width="96" height="60" loading="lazy" alt="Gold Crest" />
   <img src="assets/images/branding/adt-emerald.webp" width="96" height="60" loading="lazy" alt="Emerald Crest" />
@@ -459,7 +440,7 @@
   <img src="assets/images/branding/adt-titanium.webp" width="96" height="60" loading="lazy" alt="Titanium Crest" />
   <img src="assets/images/branding/adt-parchment.webp" width="96" height="60" loading="lazy" alt="Parchment Crest" />
 </div>
-<span class="term-muted">Type 'accent [theme]' to switch accents and bind logos live across the entire interface!</span>
+<span class="term-muted">The site uses the gold crest in dark mode and the ink crest in light mode.</span>
 `;
       },
       logo: () => COMMANDS.brand(),
@@ -577,9 +558,7 @@
             goto: ['home', 'projects', 'experience', 'achievements', 'about', 'journey', 'contact', 'terms', 'privacy'],
             filter: ['all', 'aiml', 'embedded', 'hardware', 'apps'],
             run: ['spark', 'gcsbr', 'prakopnet', 'pulselive'],
-            cat: ['cv', 'bio', 'spark', 'skills'],
-            accent: ['gold', 'emerald', 'violet', 'cyan', 'ruby', 'prism'],
-            color: ['gold', 'emerald', 'violet', 'cyan', 'ruby', 'prism']
+            cat: ['cv', 'bio', 'spark', 'skills']
           };
           if (SUB_OPTIONS[baseCmd]) {
             const matches = SUB_OPTIONS[baseCmd].filter(s => s.startsWith(subPrefix));

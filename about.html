@@ -486,7 +486,7 @@
       background: var(--bg3);
       border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 0 0 0 1px var(--accent), 0 10px 30px -4px rgba(0, 0, 0, .35), 0 0 20px var(--accent-a35);
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 30px -4px rgba(0, 0, 0, .35), 0 0 20px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
       z-index: 2;
     }
 
@@ -539,7 +539,7 @@
 
     .skill-group:hover .skill-dot.filled {
       transform: scale(1.22);
-      box-shadow: 0 0 8px var(--accent-a80);
+      box-shadow: 0 0 8px var(--accent-a80); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     html[data-theme="light"] .skill-group {
@@ -567,12 +567,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2.5rem;
-      box-shadow: 0 0 0 1px var(--glow-gold-a35), 0 0 18px var(--glow-gold-a35);
+      box-shadow: 0 0 0 1px var(--glow-gold-a35);
       transition: box-shadow .25s;
     }
 
     .edu-card:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, .3), 0 0 0 1px var(--glow-gold-a35), 0 0 24px var(--glow-gold-a90);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3), 0 0 0 1px var(--glow-gold-a35), 0 0 24px var(--glow-gold-a90); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .edu-degree {
@@ -1006,19 +1006,18 @@
       height: 5px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 6px var(--accent-a45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .v-tier-item:hover {
       border-color: var(--accent-a45);
       transform: translateX(4px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), 0 0 12px var(--accent-a12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), 0 0 12px var(--accent-a12); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .v-tier-item:hover::before {
       transform: scale(1.4);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 10px var(--accent); /* design-ok: state glow (hover, focus, active, live or progress) */
     }
 
     .v-tier-tag {

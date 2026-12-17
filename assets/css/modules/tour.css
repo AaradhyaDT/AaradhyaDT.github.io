@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 25px var(--glow-gold-a30);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(20px) scale(0.95);
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -116,7 +116,7 @@
 
 .glass-card-glow:hover {
   border-color: var(--accent-a45);
-  box-shadow: var(--card-shadow), 0 0 25px var(--accent-a12);
+  box-shadow: var(--card-shadow), 0 0 25px var(--accent-a12); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 /* Section Mesh Blobs */
@@ -197,18 +197,15 @@
   width: 0%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
-  box-shadow: 0 0 8px var(--accent-a40);
   transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-fill--teal {
   background: linear-gradient(90deg, var(--accent2), var(--glow-teal));
-  box-shadow: 0 0 8px var(--glow-teal-a35);
 }
 
-.skill-fill--violet {
-  background: linear-gradient(90deg, var(--glow-violet), var(--accent));
-  box-shadow: 0 0 8px var(--glow-violet-a35);
+.skill-fill--blue {
+  background: linear-gradient(90deg, var(--glow-blue), var(--accent));
 }
 
 /* Mobile Bottom Sheet Drawer Upgrade */
@@ -280,7 +277,7 @@
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-a35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -348,7 +345,7 @@
   position: fixed;
   border: 2px solid var(--accent);
   border-radius: 10px;
-  box-shadow: 0 0 20px var(--accent-a35), inset 0 0 10px var(--accent-a12);
+  box-shadow: 0 0 20px var(--accent-a35), inset 0 0 10px var(--accent-a12); /* design-ok: state glow (hover, focus, active, live or progress) */
   pointer-events: none;
   z-index: 10011;
   display: none;
@@ -447,7 +444,6 @@ body.tour-active .cv-card {
   font-size: 0.74rem;
   color: var(--text);
   letter-spacing: 0.02em;
-  box-shadow: inset 0 0 10px var(--accent-a07);
 }
 
 .tour-hint-icon {

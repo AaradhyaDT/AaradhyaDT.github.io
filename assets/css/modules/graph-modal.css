@@ -40,8 +40,7 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9),
-              0 0 0 1px rgba(255, 255, 255, 0.08),
-              0 0 35px rgba(0, 240, 255, 0.07);
+              0 0 0 1px rgba(255, 255, 255, 0.08);
   background: #090d13;
   color: #e6edf3;
   position: relative;
@@ -104,17 +103,14 @@
 
 .graph-dot-red {
   background: #ff5f56;
-  box-shadow: 0 0 6px rgba(255, 95, 86, 0.45);
 }
 
 .graph-dot-yellow {
   background: #ffbd2e;
-  box-shadow: 0 0 6px rgba(255, 189, 46, 0.45);
 }
 
 .graph-dot-green {
   background: #27c93f;
-  box-shadow: 0 0 6px rgba(39, 201, 63, 0.45);
 }
 
 .graph-explorer-title {
@@ -174,7 +170,7 @@
   background: rgba(0, 240, 255, 0.10) !important;
   color: #58a6ff !important;
   border: 1px solid rgba(0, 240, 255, 0.55) !important;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.15) !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.15) !important; /* design-ok: state glow (hover, focus, active, live or progress) */
   font-weight: 600;
 }
 
@@ -315,12 +311,10 @@
 
 .graph-legend-dot-file {
   background: #58a6ff;
-  box-shadow: 0 0 6px rgba(88, 166, 255, 0.6);
 }
 
 .graph-legend-dot-symbol {
   background: #f472b6;
-  box-shadow: 0 0 6px rgba(244, 114, 182, 0.6);
 }
 
 /* Search Bar (Find a file...) */
@@ -429,7 +423,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #bc8cff;
+  background: var(--glow-teal);
 }
 
 .graph-icon-btn {
@@ -518,7 +512,6 @@
   height: 10px;
   border-radius: 50%;
   background: #58a6ff;
-  box-shadow: 0 0 6px rgba(88, 166, 255, 0.6);
   cursor: pointer;
 }
 
@@ -563,7 +556,6 @@
   border-radius: 50%;
   background: #38bdf8;
   border: 2px solid #ffffff;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
   cursor: pointer;
 }
 
@@ -579,7 +571,7 @@
   padding: 0.65rem 0.85rem;
   max-width: 280px;
   width: max-content;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 16px rgba(88, 166, 255, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(14px);
   opacity: 0;
   transform: scale(0.95);

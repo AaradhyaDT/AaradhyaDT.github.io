@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.19",
+    version: "v60.20",
     date: "2026-12-17",
     sha: "77151f683f49a6db8de7a9c6619469a7afa850ab",
     title: "link general CV on contact and about pages (#105) (#106)",
@@ -209,7 +209,7 @@ const SITE_RELEASES = [
     sha: '0255803',
     title: 'Color Upgrades & Multi-Theme Accent Customization Suite',
     highlights: [
-      'Interactive 6-theme Accent Color Palette Switcher (Gold 👑, Emerald ⚡, Violet 🔮, Cyan 🌊, Ruby 🔴, Prism 🌈)',
+      'Interactive 6-theme Accent Color Palette Switcher (Gold, Emerald, Violet, Cyan, Ruby, Prism)',
       'Dynamic CSS accent token inheritance across dark and light themes with local storage persistence',
       'Upgraded ambient radial color glows, card glassmorphic hover borders, and terminal widget accents',
       'Tactile haptic feedback integration for swatch toggles & popover navigation',

@@ -45,14 +45,28 @@
 
 /* ── Token System ─────────────────────────────────────────── */
 :root {
+  /* House tokens (design-taste tokens.json); older names below alias them */
   --bg: #0f0e0c;
-  --bg2: #161513;
-  --bg3: #221c16;
-  --line: rgba(255, 255, 255, 0.09);
+  --panel: #161513;
+  --raised: #221c16;
+  --heading: #f8f5ee;
   --text: #eeeae2;
   --muted: #b3ada4;
   --accent: #d4a85a;
-  --accent2: #6dbfaa;
+  --accent-fill: #d4a85a;
+  --on-accent: #0f0e0c;
+  --accent-edge: #d4a85a;
+  --accent-2: #6dbfaa;
+  --ok: #4ade80;
+  --warn: #fb923c;
+  --error: #f87171;
+  --info: #5b9bd5;
+  --control-border: #857c6f;
+  --divider: #2e2a25;
+  --bg2: var(--panel);
+  --bg3: var(--raised);
+  --accent2: var(--accent-2);
+  --line: rgba(255, 255, 255, 0.09);
   --accent-a07: rgba(212, 168, 90, 0.07);
   --accent-a12: rgba(212, 168, 90, 0.12);
   --text-a10: rgba(238, 234, 226, 0.10);
@@ -61,7 +75,6 @@
   --accent-a40: rgba(212, 168, 90, 0.4);
   --accent-a45: rgba(212, 168, 90, 0.45);
   --accent-a80: rgba(212, 168, 90, 0.8);
-  --heading: #f8f5ee;
   --display-serif: "Playfair Display", Georgia, serif;
   --serif: "Playfair Display", Georgia, serif;
   --mono: "DM Mono", monospace;
@@ -90,7 +103,7 @@
   --prose-nested-gap: 0.5rem;
   --prose-rule-offset: 1.5rem;
   --prose-rule-line: linear-gradient(90deg, rgba(238, 234, 226, 0) 0%, rgba(238, 234, 226, 0.22) 12%, rgba(238, 234, 226, 0.22) 88%, rgba(238, 234, 226, 0) 100%);
-  /* Theme-invariant decorative glow */
+  /* Category and state colours; glows only mark live, focused or selected */
   --glow-gold: #d4a85a;
   --glow-gold-a18: rgba(212, 168, 90, 0.18);
   --glow-gold-a30: rgba(212, 168, 90, 0.3);
@@ -109,138 +122,65 @@
   --glow-blue: #5b9bd5;
   --glow-blue-a35: rgba(91, 155, 213, 0.35);
   --glow-blue-a50: rgba(91, 155, 213, 0.5);
-  --glow-violet: #a78bfa;
-  --glow-violet-a35: rgba(167, 139, 250, 0.35);
-  --glow-violet-a50: rgba(167, 139, 250, 0.5);
+  --glow-stone: #d6d3cc;
+  --glow-stone-a35: rgba(214, 211, 204, 0.35);
   --glow-coral: #e2685f;
   --glow-coral-a35: rgba(226, 104, 95, 0.35);
   --glow-coral-a50: rgba(226, 104, 95, 0.5);
 }
 
 html[data-theme="light"] {
-  --bg: #faf8f4;
-  --bg2: #ffffff;
-  --bg3: #f3edd9;
-  --line: rgba(0, 0, 0, 0.08);
-  --text: #1f1b16;
-  --muted: #4a4035;
-  --accent: #b45309;
-  --accent2: #0d9488;
-  --accent-a07: rgba(180, 83, 9, 0.08);
-  --accent-a12: rgba(180, 83, 9, 0.14);
-  --text-a10: rgba(31, 27, 22, 0.10);
-  --text-a40: rgba(31, 27, 22, 0.45);
-  --accent-a35: rgba(180, 83, 9, 0.38);
-  --accent-a40: rgba(180, 83, 9, 0.44);
-  --accent-a45: rgba(180, 83, 9, 0.5);
-  --accent-a80: rgba(180, 83, 9, 0.85);
-  --heading: #090705;
-  --nav-scrolled-bg: rgba(250, 248, 244, 0.96);
+  /* Neutral grey, never cream; gold still leads (design-taste house light theme) */
+  --bg: #f4f4f3;
+  --panel: #ffffff;
+  --raised: #e6e6e4;
+  --heading: #0f0e0c;
+  --text: #1c1b19;
+  --muted: #4c4a46;
+  --accent: #7a5410;
+  --accent-fill: #d4a85a;
+  --on-accent: #0f0e0c;
+  --accent-edge: #7a5410;
+  --accent-2: #0b6b63;
+  --ok: #166534;
+  --warn: #9a3412;
+  --error: #b91c1c;
+  --info: #1d4ed8;
+  --control-border: #75736e;
+  --divider: #d3d2ce;
+  --line: rgba(0, 0, 0, 0.09);
+  --accent-a07: rgba(122, 84, 16, 0.08);
+  --accent-a12: rgba(122, 84, 16, 0.14);
+  --text-a10: rgba(28, 27, 25, 0.10);
+  --text-a40: rgba(28, 27, 25, 0.45);
+  --accent-a35: rgba(122, 84, 16, 0.38);
+  --accent-a40: rgba(122, 84, 16, 0.44);
+  --accent-a45: rgba(122, 84, 16, 0.5);
+  --accent-a80: rgba(122, 84, 16, 0.85);
+  --nav-scrolled-bg: rgba(244, 244, 243, 0.96);
   --glass-bg: rgba(0, 0, 0, 0.02);
   --glass-border: rgba(0, 0, 0, 0.08);
   --glass-blur: 8px;
   --card-shadow: none;
   --surface: #ffffff;
-  --glow-gold: #d97706;
-  --glow-teal: #0d9488;
-  --glow-green: #16a34a;
-  --glow-green-a35: rgba(22, 163, 74, 0.25);
+  --glow-gold: #9a6b1c;
+  --glow-gold-a35: rgba(154, 107, 28, 0.25);
+  --glow-teal: #0b6b63;
+  --glow-teal-a35: rgba(11, 107, 99, 0.25);
+  --glow-green: #15803d;
+  --glow-green-a35: rgba(21, 128, 61, 0.25);
   --glow-red: #dc2626;
   --glow-red-a35: rgba(220, 38, 38, 0.25);
-  --glow-blue: #2563eb;
-  --glow-blue-a35: rgba(37, 99, 235, 0.25);
-  --glow-violet: #7c3aed;
-  --glow-violet-a35: rgba(124, 58, 237, 0.25);
-  --glow-coral: #ea580c;
-  --glow-coral-a35: rgba(234, 88, 12, 0.25);
+  --glow-blue: #1d4ed8;
+  --glow-blue-a35: rgba(29, 78, 216, 0.25);
+  --glow-stone: #57534e;
+  --glow-stone-a35: rgba(87, 83, 78, 0.25);
+  --glow-coral: #c2410c;
+  --glow-coral-a35: rgba(194, 65, 12, 0.25);
   --focus-ring-default: 0 0 0 2px var(--bg), 0 0 0 5px var(--accent-a40);
   --focus-ring-error: 0 0 0 2px var(--bg), 0 0 0 5px var(--glow-red-a35);
-  --focus-ring-nav: 0 0 0 2px var(--bg), 0 0 0 5px rgba(13, 148, 136, 0.35);
-  --prose-rule-line: linear-gradient(90deg, rgba(31, 27, 22, 0) 0%, rgba(31, 27, 22, 0.18) 12%, rgba(31, 27, 22, 0.18) 88%, rgba(31, 27, 22, 0) 100%);
-}
-
-/* ── Dynamic Accent Color Themes ───────────────────────────── */
-
-/* Cyber Emerald ⚡ */
-html[data-accent="emerald"] {
-  --accent: #10b981;
-  --accent2: #3b82f6;
-  --accent-a07: rgba(16, 185, 129, 0.07);
-  --accent-a12: rgba(16, 185, 129, 0.12);
-  --accent-a35: rgba(16, 185, 129, 0.35);
-  --accent-a40: rgba(16, 185, 129, 0.4);
-  --accent-a45: rgba(16, 185, 129, 0.45);
-  --accent-a80: rgba(16, 185, 129, 0.8);
-}
-
-/* Electric Violet 🔮 */
-html[data-accent="violet"] {
-  --accent: #a855f7;
-  --accent2: #ec4899;
-  --accent-a07: rgba(168, 85, 247, 0.07);
-  --accent-a12: rgba(168, 85, 247, 0.12);
-  --accent-a35: rgba(168, 85, 247, 0.35);
-  --accent-a40: rgba(168, 85, 247, 0.4);
-  --accent-a45: rgba(168, 85, 247, 0.45);
-  --accent-a80: rgba(168, 85, 247, 0.8);
-}
-
-/* Ocean Cyan 🌊 */
-html[data-accent="cyan"] {
-  --accent: #06b6d4;
-  --accent2: #6366f1;
-  --accent-a07: rgba(6, 182, 212, 0.07);
-  --accent-a12: rgba(6, 182, 212, 0.12);
-  --accent-a35: rgba(6, 182, 212, 0.35);
-  --accent-a40: rgba(6, 182, 212, 0.4);
-  --accent-a45: rgba(6, 182, 212, 0.45);
-  --accent-a80: rgba(6, 182, 212, 0.8);
-}
-
-/* Ruby Flame 🔴 */
-html[data-accent="ruby"] {
-  --accent: #f43f5e;
-  --accent2: #fb923c;
-  --accent-a07: rgba(244, 63, 94, 0.07);
-  --accent-a12: rgba(244, 63, 94, 0.12);
-  --accent-a35: rgba(244, 63, 94, 0.35);
-  --accent-a40: rgba(244, 63, 94, 0.4);
-  --accent-a45: rgba(244, 63, 94, 0.45);
-  --accent-a80: rgba(244, 63, 94, 0.8);
-}
-
-/* Midnight Prism 🌌 */
-html[data-accent="prism"] {
-  --accent: #cbd5e1;
-  --accent2: #94a3b8;
-  --accent-a07: rgba(203, 213, 225, 0.07);
-  --accent-a12: rgba(203, 213, 225, 0.12);
-  --accent-a35: rgba(203, 213, 225, 0.35);
-  --accent-a40: rgba(203, 213, 225, 0.4);
-  --accent-a45: rgba(203, 213, 225, 0.45);
-  --accent-a80: rgba(203, 213, 225, 0.8);
-}
-
-/* Light theme overrides for accent presets */
-html[data-theme="light"][data-accent="emerald"] {
-  --accent: #059669;
-  --accent2: #2563eb;
-}
-html[data-theme="light"][data-accent="violet"] {
-  --accent: #9333ea;
-  --accent2: #db2777;
-}
-html[data-theme="light"][data-accent="cyan"] {
-  --accent: #0891b2;
-  --accent2: #4f46e5;
-}
-html[data-theme="light"][data-accent="ruby"] {
-  --accent: #e11d48;
-  --accent2: #ea580c;
-}
-html[data-theme="light"][data-accent="prism"] {
-  --accent: #475569;
-  --accent2: #64748b;
+  --focus-ring-nav: 0 0 0 2px var(--bg), 0 0 0 5px rgba(11, 107, 99, 0.35);
+  --prose-rule-line: linear-gradient(90deg, rgba(28, 27, 25, 0) 0%, rgba(28, 27, 25, 0.18) 12%, rgba(28, 27, 25, 0.18) 88%, rgba(28, 27, 25, 0) 100%);
 }
 
 

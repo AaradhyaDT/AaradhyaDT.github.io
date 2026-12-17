@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: cmdk.js — aaradhyadt.github.io (v60.19)
+   MODULE: cmdk.js — aaradhyadt.github.io (v60.20)
    Command palette (Cmd+K) search and quick navigation.
    ============================================================ */
 
@@ -52,12 +52,6 @@ const CMDK_ENTRIES = [
   { title: 'Guided Site Tour (Shift+T)', type: 'action', meta: 'Shortcut: Shift+T', href: 'javascript:startTour()', text: 'guided site tour walkthrough interactive tour help tutorial' },
   { title: 'Toggle Audio Micro-Sounds (Shift+A)', type: 'action', meta: 'Shortcut: Shift+A', href: 'javascript:toggleAudioCues()', text: 'toggle audio sound effects micro-sounds cues sfx mute unmute' },
   { title: "What's New (Release History)", type: 'action', meta: 'Action', href: 'javascript:openWhatsNewModal()', text: 'whats new changelog release history updates version notes' },
-  { title: 'Accent Color: Amber Gold (Default 👑)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('gold')", text: 'accent color amber gold default theme' },
-  { title: 'Accent Color: Cyber Emerald (⚡)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('emerald')", text: 'accent color cyber emerald green theme' },
-  { title: 'Accent Color: Electric Violet (🔮)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('violet')", text: 'accent color electric violet purple theme' },
-  { title: 'Accent Color: Ocean Cyan (🌊)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('cyan')", text: 'accent color ocean cyan blue theme' },
-  { title: 'Accent Color: Ruby Flame (🔴)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('ruby')", text: 'accent color ruby flame red theme' },
-  { title: 'Accent Color: Midnight Prism (🌌)', type: 'action', meta: 'Theme', href: "javascript:applyAccent('prism')", text: 'accent color midnight prism rainbow theme' },
 ];
 
 const CMDK_PAGES = CMDK_ENTRIES;

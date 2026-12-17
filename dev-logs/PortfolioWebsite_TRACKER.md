@@ -1,8 +1,16 @@
-﻿# Portfolio Website Tracker — v60.19
+﻿# Portfolio Website Tracker — v60.20
 
 Last updated: _2026-12-17_
 
 
+
+- **Design-taste alignment (#104)**: Brought the site in line with the design-taste house look.
+  - **Gold only**: Removed the six-preset accent picker (nav popover, `Alt+0`, cmdk entries, terminal `accent`/`color`). The code is archived verbatim in `dev-logs/archive/accent-picker/` with restore steps. A stale `adt-accent` key is cleared on load. The terminal `brand` gallery still shows every crest.
+  - **Light theme**: Replaced the cream ground and burnt-orange accent with the house neutral grey (`#f4f4f3`) and dark gold (`#7a5410`, 6.9:1 on the ground). Added the house semantic tokens (`--panel`, `--raised`, `--accent-fill`, `--on-accent`, `--accent-edge`, `--control-border`, `--divider`, status colours) with the old names kept as aliases.
+  - **No violet**: Violet category colours became `--glow-stone` (journey architecture, certifications, fellowships), blue (research status, skill bar) and teal (graph user dot). The graph palette in `scripts/generate_graph_data.py` was remapped to match.
+  - **Glows show state only**: Removed resting glows from legend swatches, badges, window dots, sliders, modal cards and skill bars, and removed the idle Connect-button flicker. The 60 remaining hover, focus, active, live and progress glows carry `design-ok` notes.
+  - **No emoji icons**: Removed emoji from toasts, access labels and the Master badge. The folder, tour-map and reading-time icons are now stroke SVGs in the nav icon style.
+  - **Verification**: `design-taste check.py` reports 0 warnings; its 2 errors are issue refs (`#102`, `#103`) in `releases.js` read as hex. `verify.py` OK (same 3 warnings as `main`), node unit tests, pytest 24/24, and ruff pass.
 
 - **v60 (Major Release) — Public Product & Research Positioning Refresh.** Shipped public product & research positioning refresh.
   - Featured WinGovernor v2.6.4 on homepage; aligned balanced AI/Systems positioning across core pages; added X and Instagram links; logged journey j-040; recompiled ATS CV suite.
@@ -914,7 +922,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.19`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.20`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 

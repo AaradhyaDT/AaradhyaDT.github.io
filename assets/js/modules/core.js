@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.19)
+   MODULE: core.js — aaradhyadt.github.io (v60.20)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -53,37 +53,6 @@ function renderSiteNav() {
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
         </button>
-        <div class="color-picker-wrap" id="colorPickerWrap">
-          <button class="color-picker-toggle" id="colorPickerToggle" aria-label="Theme accents and crests" title="Theme Accents (Gold, Emerald, Violet...)" aria-haspopup="true" aria-expanded="false">
-            <div class="picker-dot"></div>
-          </button>
-          <div class="color-picker-popover" id="colorPickerPopover" role="menu" aria-label="Color accent presets">
-            <button class="color-swatch-btn active" data-accent-swatch="gold" role="menuitem" aria-label="Amber Gold">
-              <div class="color-swatch-circle gold"></div>
-              <span>Gold</span>
-            </button>
-            <button class="color-swatch-btn" data-accent-swatch="emerald" role="menuitem" aria-label="Cyber Emerald">
-              <div class="color-swatch-circle emerald"></div>
-              <span>Emerald</span>
-            </button>
-            <button class="color-swatch-btn" data-accent-swatch="violet" role="menuitem" aria-label="Electric Violet">
-              <div class="color-swatch-circle violet"></div>
-              <span>Violet</span>
-            </button>
-            <button class="color-swatch-btn" data-accent-swatch="cyan" role="menuitem" aria-label="Ocean Cyan">
-              <div class="color-swatch-circle cyan"></div>
-              <span>Cyan</span>
-            </button>
-            <button class="color-swatch-btn" data-accent-swatch="ruby" role="menuitem" aria-label="Ruby Flame">
-              <div class="color-swatch-circle ruby"></div>
-              <span>Ruby</span>
-            </button>
-            <button class="color-swatch-btn" data-accent-swatch="prism" role="menuitem" aria-label="Midnight Prism">
-              <div class="color-swatch-circle prism"></div>
-              <span>Prism</span>
-            </button>
-          </div>
-        </div>
         <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span></span><span></span><span></span>
         </button>
@@ -314,9 +283,8 @@ function setActiveNav() {
 
 
 /* ── Dynamic Branding & Crest Binding ─────────────────────── */
-function getBrandAssets(theme, accent) {
+function getBrandAssets(theme) {
   const currentTheme = theme || document.documentElement.getAttribute('data-theme') || 'dark';
-  const currentAccent = accent || localStorage.getItem('adt-accent') || 'gold';
 
   if (currentTheme === 'light') {
     return {
@@ -328,61 +296,17 @@ function getBrandAssets(theme, accent) {
     };
   }
 
-  switch (currentAccent) {
-    case 'emerald':
-      return {
-        crest: 'assets/images/branding/adt-emerald.webp',
-        crestJpg: 'assets/images/branding/adt-emerald.jpg',
-        icon: 'assets/images/branding/adt-emerald-icon-192.webp',
-        favicon: 'assets/images/branding/adt-emerald-favicon.png',
-        alt: 'ADT Monogram — Cyber Emerald & Gold'
-      };
-    case 'violet':
-      return {
-        crest: 'assets/images/branding/adt-violet.webp',
-        crestJpg: 'assets/images/branding/adt-violet.jpg',
-        icon: 'assets/images/branding/adt-violet-icon-192.webp',
-        favicon: 'assets/images/branding/adt-violet-favicon.png',
-        alt: 'ADT Monogram — Electric Violet & Copper'
-      };
-    case 'cyan':
-      return {
-        crest: 'assets/images/branding/adt-cyan.webp',
-        crestJpg: 'assets/images/branding/adt-cyan.jpg',
-        icon: 'assets/images/branding/adt-cyan-icon-192.webp',
-        favicon: 'assets/images/branding/adt-cyan-favicon.png',
-        alt: 'ADT Monogram — Electric Cyan & Neon Energy'
-      };
-    case 'ruby':
-      return {
-        crest: 'assets/images/branding/adt-ruby.webp',
-        crestJpg: 'assets/images/branding/adt-ruby.jpg',
-        icon: 'assets/images/branding/adt-ruby-icon-192.webp',
-        favicon: 'assets/images/branding/adt-ruby-favicon.png',
-        alt: 'ADT Monogram — Crimson Ruby & Polished Bronze'
-      };
-    case 'prism':
-      return {
-        crest: 'assets/images/branding/adt-titanium.webp',
-        crestJpg: 'assets/images/branding/adt-titanium.jpg',
-        icon: 'assets/images/branding/adt-titanium-icon-192.webp',
-        favicon: 'assets/images/branding/adt-titanium-favicon.png',
-        alt: 'ADT Monogram — Brushed Titanium'
-      };
-    case 'gold':
-    default:
-      return {
-        crest: 'assets/images/branding/adt-gold.webp',
-        crestJpg: 'assets/images/branding/adt-gold.jpg',
-        icon: 'assets/images/branding/adt-gold-icon-192.webp',
-        favicon: 'assets/images/branding/adt-gold-favicon.png',
-        alt: 'ADT Monogram — Burnished Gold Leaf'
-      };
-  }
+  return {
+    crest: 'assets/images/branding/adt-gold.webp',
+    crestJpg: 'assets/images/branding/adt-gold.jpg',
+    icon: 'assets/images/branding/adt-gold-icon-192.webp',
+    favicon: 'assets/images/branding/adt-gold-favicon.png',
+    alt: 'ADT Monogram — Burnished Gold Leaf'
+  };
 }
 
-function syncBrandLogos(theme, accent) {
-  const assets = getBrandAssets(theme, accent);
+function syncBrandLogos(theme) {
+  const assets = getBrandAssets(theme);
 
   // 1. Update all dynamic crest elements
   document.querySelectorAll('[data-dynamic-logo]').forEach(el => {
@@ -419,7 +343,7 @@ function syncBrandLogos(theme, accent) {
 /* ── Theme toggle ─────────────────────────────────────────── */
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  syncBrandLogos(theme, localStorage.getItem('adt-accent') || 'gold');
+  syncBrandLogos(theme);
 }
 
 function toggleTheme(event) {
@@ -463,6 +387,7 @@ function toggleTheme(event) {
 
 function initTheme() {
   const saved = localStorage.getItem('adt-theme') || 'dark';
+  localStorage.removeItem('adt-accent'); // accent picker retired in issue 104; drop stale choice
   applyTheme(saved);
 }
 
@@ -482,18 +407,7 @@ function initThemeToggle() {
     if (typeof isAnyModalOpen === 'function' && isAnyModalOpen()) return;
 
     const isZeroCode = e.code === 'Digit0' || e.code === 'Numpad0' || e.keyCode === 48 || e.keyCode === 96;
-    const isAltZero = e.altKey && (isZeroCode || e.key === '0');
     const isPlainZero = !e.altKey && !e.shiftKey && (isZeroCode || e.key === '0');
-
-    if (isAltZero) {
-      const now = Date.now();
-      if (now - (window.__lastAccentToggle || 0) < 250) return;
-      window.__lastAccentToggle = now;
-
-      e.preventDefault();
-      cycleAccent();
-      return;
-    }
 
     if (isPlainZero) {
       const now = Date.now();
@@ -508,79 +422,6 @@ function initThemeToggle() {
   });
 }
 
-/* ── Accent Color Theme Management ───────────────────────── */
-function applyAccent(accent) {
-  const validAccents = ['gold', 'emerald', 'violet', 'cyan', 'ruby', 'prism'];
-  const target = validAccents.includes(accent) ? accent : 'gold';
-  if (target === 'gold') {
-    document.documentElement.removeAttribute('data-accent');
-  } else {
-    document.documentElement.setAttribute('data-accent', target);
-  }
-  localStorage.setItem('adt-accent', target);
-
-  document.querySelectorAll('[data-accent-swatch]').forEach(btn => {
-    if (btn.dataset.accentSwatch === target) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
-  });
-
-  syncBrandLogos(document.documentElement.getAttribute('data-theme') || 'dark', target);
-}
-
-function cycleAccent() {
-  const validAccents = ['gold', 'emerald', 'violet', 'cyan', 'ruby', 'prism'];
-  const current = localStorage.getItem('adt-accent') || 'gold';
-  const idx = validAccents.indexOf(current);
-  const next = validAccents[(idx + 1) % validAccents.length];
-  applyAccent(next);
-  if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback(14);
-  if (typeof playAudioCue === 'function') playAudioCue('click');
-  return next;
-}
-
-function initAccent() {
-  const savedAccent = localStorage.getItem('adt-accent') || 'gold';
-  applyAccent(savedAccent);
-}
-
-function initAccentPicker() {
-  const toggleBtn = document.getElementById('colorPickerToggle');
-  const popover = document.getElementById('colorPickerPopover');
-
-  const togglePopover = (show) => {
-    if (!popover || !toggleBtn) return;
-    const isExpanded = show !== undefined ? show : !popover.classList.contains('active');
-    popover.classList.toggle('active', isExpanded);
-    toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
-  };
-
-  if (toggleBtn && popover) {
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerHapticFeedback(10);
-      togglePopover();
-    });
-  }
-
-  document.querySelectorAll('[data-accent-swatch]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerHapticFeedback(14);
-      const chosen = btn.dataset.accentSwatch;
-      applyAccent(chosen);
-      togglePopover(false);
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#colorPickerWrap')) {
-      togglePopover(false);
-    }
-  });
-}
 
 
 
@@ -978,7 +819,7 @@ async function requestNotificationPermission() {
   try {
     const permission = await Notification.requestPermission();
     if (permission === 'granted') {
-      if (typeof showToast === 'function') showToast('🔔 Notifications enabled for new releases & updates!');
+      if (typeof showToast === 'function') showToast('Notifications enabled for new releases & updates!');
       if (typeof playAudioCue === 'function') playAudioCue('chime');
     } else if (permission === 'denied') {
       if (typeof showToast === 'function') showToast('Notification permission denied.');
@@ -1015,5 +856,3 @@ window.requestNotificationPermission = requestNotificationPermission;
 window.subscribePushNotifications = subscribePushNotifications;
 window.toggleTheme = toggleTheme;
 window.applyTheme = applyTheme;
-window.applyAccent = applyAccent;
-window.cycleAccent = cycleAccent;

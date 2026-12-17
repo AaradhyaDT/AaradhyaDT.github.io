@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.19)
+   MODULE: ui.js — aaradhyadt.github.io (v60.20)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
@@ -197,7 +197,7 @@ function initReadingMetrics() {
   badge.className = 'reading-time-badge';
   badge.setAttribute('aria-label', `Estimated reading time: ${readMins} minute${readMins > 1 ? 's' : ''}`);
   badge.innerHTML = `
-    <span class="reading-time-badge-icon">⏱️</span>
+    <span class="reading-time-badge-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
     <span>${readMins} min read</span>
     <span style="opacity:0.4;">·</span>
     <span style="opacity:0.75;">${wordCount.toLocaleString()} words</span>
@@ -395,7 +395,7 @@ function initLightbox() {
 // 1 → index.html  2 → projects.html  3 → experience.html
 // 4 → achievements.html  5 → about.html  6 → journey.html
 // 7 → contact.html
-// 0 or Alt+0 → toggle theme
+// 0 → toggle theme
 // ` → toggle hero date B.S. / A.D. (index.html only; no-op elsewhere)
 // Shift+2 → toggle Graph / Tree ecosystem view (projects.html only; no-op elsewhere)
 // Shift+4 → toggle Academic / Extracurricular track (achievements.html only; no-op elsewhere)
@@ -458,18 +458,7 @@ function initKeyNav() {
     }
 
     const isZeroCode = e.code === 'Digit0' || e.code === 'Numpad0' || e.keyCode === 48 || e.keyCode === 96;
-    const isAltZero = e.altKey && (isZeroCode || e.key === '0');
     const isPlainZero = !e.altKey && !e.shiftKey && (isZeroCode || e.key === '0');
-
-    if (isAltZero) {
-      const now = Date.now();
-      if (now - (window.__lastAccentToggle || 0) < 250) return;
-      window.__lastAccentToggle = now;
-
-      e.preventDefault();
-      if (typeof cycleAccent === 'function') cycleAccent();
-      return;
-    }
 
     if (isPlainZero) {
       const now = Date.now();

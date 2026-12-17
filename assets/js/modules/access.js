@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: access.js — aaradhyadt.github.io (v60.19)
+   MODULE: access.js — aaradhyadt.github.io (v60.20)
    Access control, VIP gates, and Google OAuth integration.
    ============================================================ */
 
@@ -447,7 +447,7 @@ async function registerMasterPasskey() {
     if (credential && credential.rawId) {
       const credIdHex = bufferToHex(credential.rawId);
       localStorage.setItem('adt_master_passkey_id', credIdHex);
-      showToast('🔑 Hardware Passkey registered for Master Admin!');
+      showToast('Hardware Passkey registered for Master Admin!');
       if (typeof playAudioCue === 'function') playAudioCue('open');
     }
   } catch (err) {
@@ -501,7 +501,7 @@ async function authenticateWithPasskey() {
         }
       );
       closeAccessModal();
-      showToast('👑 Master Admin unlocked via Hardware Authenticator (Passkey)!');
+      showToast('Master Admin unlocked via Hardware Authenticator (Passkey)!');
       if (typeof playAudioCue === 'function') playAudioCue('open');
     }
   } catch (err) {
@@ -543,7 +543,7 @@ function renderAccessNavButton() {
       defaultSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z"/>
       </svg>`;
-      drawerLabel = isSimulated ? '👑 Master (Sim)' : '👑 Master Level Active';
+      drawerLabel = isSimulated ? 'Master (Sim)' : 'Master Level Active';
     } else if (effTier === ACCESS_CONTROL.TIER_VIP) {
       btn.classList.add('tier-vip');
       tierTitle = `Higher Tier (VIP) Active ${session?.user?.email ? '(' + session.user.email + ')' : ''}`;
@@ -614,7 +614,7 @@ async function updateGatedContentVisibility() {
         link.style.display = '';
         link.href = '#';
         link.removeAttribute('target');
-        link.textContent = `🔒 ${link.dataset.linkLabel || 'GitHub Repo'} (${linkTierLabel} Access Required)`;
+        link.textContent = `${link.dataset.linkLabel || 'GitHub Repo'} (${linkTierLabel} Access Required)`;
         link.onclick = (e) => {
           e.preventDefault();
           openAccessModal(linkTier);
@@ -661,14 +661,14 @@ async function updateGatedContentVisibility() {
         const previewBadges = requiredTier === ACCESS_CONTROL.TIER_MASTER
           ? `
             <div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin:0.8rem 0 1.25rem;">
-              <span style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.2);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:#eab308;">👑 Root Auth Console</span>
-              <span style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.2);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:#eab308;">⚡ Live Diagnostic Stream</span>
+              <span style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.2);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:#eab308;">Root Auth Console</span>
+              <span style="background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.2);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:#eab308;">Live Diagnostic Stream</span>
             </div>`
           : `
             <div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin:0.8rem 0 1.25rem;">
-              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">🔒 13+ GitHub Repos</span>
-              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">🔒 Hardware Schematics</span>
-              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">🔒 Full Benchmark Logs</span>
+              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">13+ GitHub Repos</span>
+              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">Hardware Schematics</span>
+              <span style="background:rgba(255,255,255,0.03);border:1px solid var(--line);padding:0.25rem 0.6rem;border-radius:4px;font-family:var(--mono);font-size:0.7rem;color:var(--muted);">Full Benchmark Logs</span>
             </div>`;
 
         const overlay = document.createElement('div');
@@ -777,7 +777,7 @@ function renderAccessModal() {
       </div>
       <div id="masterGoogleClientWrap" style="text-align: center; margin-top: 0.4rem; display: none;">
         <button type="button" onclick="promptForGoogleClientId()" style="background: none; border: none; color: var(--muted); font-size: 0.68rem; font-family: var(--mono); cursor: pointer; text-decoration: underline;">
-          ⚙️ Setup Google OAuth Client ID
+          Setup Google OAuth Client ID
         </button>
       </div>
     </div>
@@ -945,7 +945,7 @@ function renderMasterControlPanel() {
       </button>
       <div class="master-card-popup" id="masterCardPopup">
         <div class="master-pop-header">
-          <span class="master-pop-title">👑 Master Admin Panel</span>
+          <span class="master-pop-title">Master Admin Panel</span>
           <button type="button" class="access-modal-close" id="masterPopClose" style="padding:0.2rem;">✕</button>
         </div>
         <div>
@@ -972,10 +972,10 @@ function renderMasterControlPanel() {
 
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.5rem;display:flex;flex-direction:column;gap:0.35rem;">
           <button type="button" id="masterEnrollPasskeyBtn" onclick="registerMasterPasskey()" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.4);color:#93c5fd;padding:0.25rem 0.5rem;font-size:0.62rem;font-family:var(--mono);border-radius:4px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:0.35rem;">
-            <span>🔑 Enroll Hardware Passkey (FIDO2)</span>
+            <span>Enroll Hardware Passkey (FIDO2)</span>
           </button>
           <button type="button" onclick="promptForGoogleClientId()" style="background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.4);color:#fef08a;padding:0.25rem 0.5rem;font-size:0.62rem;font-family:var(--mono);border-radius:4px;cursor:pointer;width:100%;">
-            ⚙️ Configure Google OAuth Client ID
+            Configure Google OAuth Client ID
           </button>
         </div>
 

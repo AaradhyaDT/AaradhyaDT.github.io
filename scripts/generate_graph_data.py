@@ -19,8 +19,8 @@ FILE_COLORS = {
     "scripts/site_automation.py": "#ff8042",
     "scripts/test_e2e.py": "#ff8042",
     "scripts/test_visual_regression.py": "#ff8042",
-    "scripts/manage_payloads.py": "#c084fc",
-    "scripts/benchmark_bundle.py": "#a855f7",
+    "scripts/manage_payloads.py": "#ff8042",
+    "scripts/benchmark_bundle.py": "#ff8042",
     "scripts/verify.py": "#f472b6",
     "scripts/extract_index.py": "#ff8042",
     "scripts/dev-serve.py": "#ff8042",
@@ -37,10 +37,10 @@ FILE_COLORS = {
     "assets/js/modules/ui.js": "#e3b341",
     "assets/js/modules/home-widgets.js": "#10b981",
     
-    # Security, Access & Terminal (Purple & Magenta)
-    "assets/js/modules/access.js": "#bc8cff",
+    # Security, Access & Terminal (Magenta)
+    "assets/js/modules/access.js": "#a5b4c3",
     "assets/js/modules/terminal.js": "#f778ba",
-    "assets/js/modules/graph-modal.js": "#d28eff",
+    "assets/js/modules/graph-modal.js": "#f778ba",
     "assets/js/modules/cmdk.js": "#ffa657",
     "assets/js/modules/shortcuts.js": "#39c5cf",
     "assets/js/modules/haptics.js": "#ffa657",
@@ -50,12 +50,12 @@ FILE_COLORS = {
     # Background & Animations (Electric Sky)
     "assets/js/bg-animations.js": "#38bdf8",
     
-    # Tests (Lavender / Royal Purple)
-    "tests/unit/test_crypto.test.mjs": "#bc8cff",
-    "tests/unit/test_shortcuts.test.mjs": "#bc8cff",
-    "tests/unit/test_cmdk_search.test.mjs": "#bc8cff",
-    "tests/unit/test_core_helpers.test.mjs": "#bc8cff",
-    "tests/unit/test_terminal.test.mjs": "#bc8cff",
+    # Tests (Steel)
+    "tests/unit/test_crypto.test.mjs": "#a5b4c3",
+    "tests/unit/test_shortcuts.test.mjs": "#a5b4c3",
+    "tests/unit/test_cmdk_search.test.mjs": "#a5b4c3",
+    "tests/unit/test_core_helpers.test.mjs": "#a5b4c3",
+    "tests/unit/test_terminal.test.mjs": "#a5b4c3",
     
     # MCP Server (Coral Red)
     "mcp-server/site_mcp.py": "#ff7b72",
@@ -65,7 +65,7 @@ FILE_COLORS = {
 DEFAULT_COLOR_BY_EXT = {
     ".py": "#ff8042",
     ".js": "#56d364",
-    ".mjs": "#bc8cff",
+    ".mjs": "#a5b4c3",
     ".css": "#38bdf8",
     ".html": "#e3b341",
     ".json": "#f778ba",

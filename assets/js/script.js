@@ -1,10 +1,10 @@
 /* ============================================================
-   SHARED SCRIPT — aaradhyadt.github.io (v60.19)
+   SHARED SCRIPT — aaradhyadt.github.io (v60.20)
    Loaded on every page via <script src="assets/js/script.js">.
    Orchestrates core modules from assets/js/modules/
    ============================================================ */
 
-/* ── Dynamic Module Loader (v60.19) — Tiered Parallel ─────────── */
+/* ── Dynamic Module Loader (v60.20) — Tiered Parallel ─────────── */
 window.__modulesLoadedPromise = (async function () {
   // Modules grouped by dependency tier — each group loads concurrently via
   // Promise.all, but tiers execute sequentially (tier N+1 waits for tier N).
@@ -144,13 +144,11 @@ window.__modulesLoadedPromise = (async function () {
 /* ── Boot ─────────────────────────────────────────────────── */
 function bootSite() {
   if (typeof initTheme === 'function') initTheme();        // must run first — sets data-theme before paint
-  if (typeof initAccent === 'function') initAccent();       // sets data-accent before paint
   if (typeof computeLiveDates === 'function') computeLiveDates(); // compute before any page script reads LIVE
   if (typeof renderSiteNav === 'function') renderSiteNav();
   if (typeof setActiveNav === 'function') setActiveNav();
   if (typeof renderQuickNav === 'function') renderQuickNav();
   if (typeof initThemeToggle === 'function') initThemeToggle();
-  if (typeof initAccentPicker === 'function') initAccentPicker();
   if (typeof initKeyNav === 'function') initKeyNav();
   if (typeof initStatusDate === 'function') initStatusDate();
   if (typeof initHamburger === 'function') initHamburger();
