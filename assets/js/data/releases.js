@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.19",
     date: "2026-12-17",
-    sha: "c97ede71e646d93123a181b5f11be686ec42b112",
-    title: "add general CV variant, IEEEXtreme rank and NEPCON role (#102) (#103)",
+    sha: "77151f683f49a6db8de7a9c6619469a7afa850ab",
+    title: "link general CV on contact and about pages (#105) (#106)",
     highlights: []
   },
   {
