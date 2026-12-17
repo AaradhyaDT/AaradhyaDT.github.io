@@ -147,6 +147,13 @@
 <link href="assets/css/modules/graph-modal.css" media="print" onload="this.media='all'" rel="stylesheet"/>
 <link href="assets/css/modules/print.css" media="print" rel="stylesheet"/>
 <!-- Page-specific: projects grid -->
+<style>
+  .phone-project-title-break { display: none; }
+  @media (max-width: 480px) {
+    .phone-project-title-break { display: initial; }
+    #page-header .page-title { min-block-size: 2lh; }
+  }
+</style>
 <link href="assets/css/modules/ecosystem.css" rel="stylesheet"/>
 <script defer="" src="assets/js/data/ecosystem-data.js"></script>
 <script defer="" src="assets/js/modules/ecosystem.js"></script>
@@ -1250,7 +1257,7 @@
 <div id="siteNav"></div>
 <main id="main-content">
 <header id="page-header">
-<h1 class="page-title">Engineering Projects</h1>
+<h1 class="page-title">Engineering <br class="phone-project-title-break" />Projects</h1>
 <p class="mobile-intro">ML, AI workflows, and embedded systems. Open a project for the full story, evidence, and links.</p>
 <a class="mobile-intro mobile-archive-link" href="#section-projects">Browse project details ↓</a>
 <p class="page-sub">Applied ML, AI workflow infrastructure, and embedded systems. Start with the selected case studies below; the full archive includes supporting tools and fellowship coursework.</p>
