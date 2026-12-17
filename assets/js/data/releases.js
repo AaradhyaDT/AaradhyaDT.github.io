@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.26",
+    version: "v60.27",
     date: "2026-12-17",
     sha: "bd950ddc0f1e880d2aee2bbff3cac501ee6d89e8",
     title: "update metrics, theme system, and linked issues (#113) (#114)",
