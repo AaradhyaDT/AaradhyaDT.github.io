@@ -1,6 +1,6 @@
 {
-  "sha": "9fb4067bf675df6b8402954b17c0277ad3abdd87",
-  "shortSha": "9fb4067",
-  "date": "2026-12-17T14:37:46+05:45",
-  "message": "style(design): align remaining site-wide light mode colors with design-taste palette (#111) (#112)"
+  "sha": "bd950ddc0f1e880d2aee2bbff3cac501ee6d89e8",
+  "shortSha": "bd950dd",
+  "date": "2026-12-17T14:40:50+05:45",
+  "message": "docs(readme): update metrics, theme system, and linked issues (#113) (#114)"
 }

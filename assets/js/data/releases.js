@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.26",
     date: "2026-12-17",
-    sha: "9fb4067bf675df6b8402954b17c0277ad3abdd87",
-    title: "align remaining site-wide light mode colors with design-taste palette (#111) (#112)",
+    sha: "bd950ddc0f1e880d2aee2bbff3cac501ee6d89e8",
+    title: "update metrics, theme system, and linked issues (#113) (#114)",
     highlights: []
   },
   {
