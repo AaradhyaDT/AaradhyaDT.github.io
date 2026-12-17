@@ -43,7 +43,7 @@
       var metaLight = document.createElement("meta");
       metaLight.name = "theme-color";
       metaLight.media = "(prefers-color-scheme: light)";
-      metaLight.content = "#f5f2ec";
+      metaLight.content = "#f4f4f3";
       document.head.appendChild(metaLight);
     })();
   </script>
@@ -748,8 +748,8 @@
       --glow-blue-a35: rgba(29, 78, 216, 0.22);
       --glow-stone: #57534e;
       --glow-stone-a35: rgba(87, 83, 78, 0.22);
-      --glow-teal: #0f766e;
-      --glow-teal-a35: rgba(15, 118, 110, 0.22);
+      --glow-teal: #0b6b63;
+      --glow-teal-a35: rgba(11, 107, 99, 0.22);
       --glow-gold: #9a6b1c;
       --glow-gold-a35: rgba(154, 107, 28, 0.22);
     }
@@ -788,11 +788,11 @@
     }
 
     html[data-theme="light"] .journey-desc {
-      color: #26221f;
+      color: var(--text);
     }
 
     html[data-theme="light"] .journey-intro {
-      color: #4a423a;
+      color: var(--muted);
     }
 
     html[data-theme="light"] .journey-track::before {
@@ -809,7 +809,7 @@
         rgba(122, 84, 16, 0.35) 210px,
         #7a5410 230px,
         rgba(255, 255, 255, 0.98) 236px,
-        #0f766e 240px,
+        #0b6b63 240px,
         transparent 250px,
         transparent 320px
       );

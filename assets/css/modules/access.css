@@ -695,7 +695,7 @@ html[data-theme="light"] .tier-badge-master {
 }
 
 html[data-theme="light"] .gated-overlay {
-  background: rgba(245, 242, 236, 0.75);
+  background: rgba(244, 244, 243, 0.78);
 }
 
 .gated-lock-icon {

@@ -60,8 +60,8 @@ class SignalWaveBackground {
     ctx.clearRect(0, 0, W, H);
     this.t += 1;
     const isDark = document.documentElement.getAttribute("data-theme") !== "light";
-    const rgb1 = isDark ? "212,168,90" : "180,100,0";
-    const rgb2 = isDark ? "109,191,170" : "0,130,100";
+    const rgb1 = isDark ? "212,168,90" : "122,84,16";
+    const rgb2 = isDark ? "109,191,170" : "11,107,99";
     const alpha1 = isDark ? .22 : .28;
     const alpha2 = isDark ? .18 : .22;
     for (const w of this.waveDefs) {
@@ -203,8 +203,8 @@ class PCBTraces {
     ctx.clearRect(0, 0, W, H);
     this.t += 1;
     const isDark = document.documentElement.getAttribute("data-theme") !== "light";
-    const col1 = isDark ? "rgba(212,168,90," : "rgba(180,100,0,";
-    const col2 = isDark ? "rgba(109,191,170," : "rgba(0,130,100,";
+    const col1 = isDark ? "rgba(212,168,90," : "rgba(122,84,16,";
+    const col2 = isDark ? "rgba(109,191,170," : "rgba(11,107,99,";
     const lineAlpha = isDark ? .13 : .16;
     const dotAlpha = isDark ? .85 : .9;
     const glowAlpha = isDark ? .22 : .28;
