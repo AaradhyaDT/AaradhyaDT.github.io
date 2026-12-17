@@ -1,6 +1,6 @@
 {
-  "sha": "e6e2928bb901897d525747622b2ae60f9c838426",
-  "shortSha": "e6e2928",
-  "date": "2026-12-17T08:34:44+05:45",
-  "message": "fix(cv): update student role, fellowship and degree dates (#94) (#95)"
+  "sha": "576d2b5905ea3248ee401c9155e5074e1658d86e",
+  "shortSha": "576d2b5",
+  "date": "2026-12-17T09:55:30+05:45",
+  "message": "fix(og): update OG master card and maskable icon with new portrait (#96) (#97)"
 }

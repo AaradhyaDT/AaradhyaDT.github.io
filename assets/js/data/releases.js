@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.17",
     date: "2026-12-17",
-    sha: "e6e2928bb901897d525747622b2ae60f9c838426",
-    title: "update student role, fellowship and degree dates (#94) (#95)",
+    sha: "576d2b5905ea3248ee401c9155e5074e1658d86e",
+    title: "update OG master card and maskable icon with new portrait (#96) (#97)",
     highlights: []
   },
   {
