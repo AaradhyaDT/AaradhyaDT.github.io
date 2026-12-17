@@ -983,6 +983,12 @@ if (-not $PushOnly) {
     }
 }
 
+if (-not $PushOnly) {
+    if (-not $script:PythonRunner) { throw 'Python is required for social image versioning.' }
+    Invoke-PythonScript -ScriptPath 'scripts/fingerprint_og.py'
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}
+
 # Step 4: Search Index Extraction
 if (-not $PushOnly -and $script:PythonRunner -and (Test-Path "scripts/generate_ecosystem.py")) {
     Write-Badge "Tree" "Regenerating project ecosystem from the current inventory..." "Cyan" "White"

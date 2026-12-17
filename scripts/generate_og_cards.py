@@ -341,6 +341,12 @@ def main():
 
     if args.raster:
         rasterize_identity_assets()
+        if __package__:
+            from .fingerprint_og import publish
+        else:
+            from fingerprint_og import publish
+
+        publish()
 
 
 if __name__ == "__main__":
