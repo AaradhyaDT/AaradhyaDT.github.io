@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.30",
     date: "2026-12-17",
-    sha: "57aea9628c0e8773af52eb80b11787cd65f56e2d",
-    title: "recruiter-focused home page and faster animations (#119)",
+    sha: "9b36669bc87f4e01924ec00868c69f5a4265990a",
+    title: "surface Lab and streamline navigation and loading (#120) (#121)",
     highlights: []
   },
   {
