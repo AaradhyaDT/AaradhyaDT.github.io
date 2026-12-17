@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.22",
+    version: "v60.23",
     date: "2026-12-17",
     sha: "77151f683f49a6db8de7a9c6619469a7afa850ab",
     title: "link general CV on contact and about pages (#105) (#106)",

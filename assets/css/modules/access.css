@@ -255,10 +255,10 @@ html[data-theme="light"] .master-diag-dot {
   min-height: 36px;
   padding: 0;
   margin: 0;
-  border-radius: 50%;
+  border-radius: 2px;
   font-family: var(--mono);
-  color: var(--heading);
-  background: var(--bg2);
+  color: var(--muted);
+  background: transparent;
   border: 1px solid var(--line);
   cursor: pointer;
   box-sizing: border-box;
@@ -925,6 +925,7 @@ html[data-theme="light"] .gated-overlay {
 }
 
 .nav-access-btn.has-avatar {
+  border-radius: 50%;
   padding: 0;
   overflow: hidden;
 }

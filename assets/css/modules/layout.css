@@ -592,15 +592,6 @@ footer {
   padding: calc(var(--nav-h) + 3rem) 3rem 2rem;
 }
 
-.page-eyebrow {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
-}
-
 .page-title {
   font-family: var(--serif);
   font-size: clamp(2.2rem, 4vw, 3.4rem);
