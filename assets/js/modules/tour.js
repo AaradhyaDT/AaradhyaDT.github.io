@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: tour.js — aaradhyadt.github.io (v60.29)
+   MODULE: tour.js — aaradhyadt.github.io (v60.30)
    Cross-page spotlight tour with keyboard navigation.
    ============================================================ */
 
@@ -216,6 +216,14 @@ function renderTourStep(idx) {
   let target = document.querySelector(entry.sel);
   if (!target) target = document.body;
 
+  if (!document.getElementById('tourOverlayStyles')) {
+    const styles = document.createElement('link');
+    styles.id = 'tourOverlayStyles';
+    styles.rel = 'stylesheet';
+    styles.href = '/assets/css/modules/tour-overlay.css';
+    styles.onerror = () => styles.remove();
+    document.head.appendChild(styles);
+  }
   document.body.classList.add('tour-active');
   const overlay = ensureTourOverlay();
 
@@ -441,7 +449,6 @@ function closeTourOverlay() {
 }
 
 function initTour() {
-  ensureTourOverlay();
 
   document.addEventListener('click', e => {
     const tourTrigger = e.target.closest('#navTourBtn, #drawerTourBtn, [data-action="start-tour"]');

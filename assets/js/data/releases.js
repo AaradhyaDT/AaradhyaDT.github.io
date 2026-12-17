@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.29",
+    version: "v60.30",
     date: "2026-12-17",
     sha: "57aea9628c0e8773af52eb80b11787cd65f56e2d",
     title: "recruiter-focused home page and faster animations (#119)",

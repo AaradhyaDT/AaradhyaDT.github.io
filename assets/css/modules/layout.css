@@ -114,7 +114,7 @@ noscript > nav.scrolled::before {
   justify-content: flex-start;
   transform-origin: left center;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  contain: layout style; /* brand-text width collapse cannot reflow the nav grid */
+  contain: layout style;
   white-space: nowrap;
 }
 
@@ -127,7 +127,6 @@ noscript > nav.scrolled .nav-logo {
   display: inline-flex;
   align-items: baseline;
   gap: 0.28em;
-  transition: gap 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-word {
@@ -160,7 +159,6 @@ noscript > nav.scrolled .nav-logo {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transition:
-    max-width 0.8s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -176,44 +174,38 @@ noscript > nav.scrolled .nav-logo {
   display: inline-block;
 }
 
-#nav.scrolled .nav-rest,
-noscript > nav.scrolled .nav-rest {
-  max-width: 0;
-  opacity: 0;
-  transform: scaleX(0.75) translateX(-4px);
-  pointer-events: none;
-}
+@media (min-width: 901px) {
+  .nav-word, .nav-dot {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-#nav.scrolled .nav-brand-text,
-noscript > nav.scrolled .nav-brand-text {
-  gap: 0.04em;
+  #nav.scrolled .nav-brand-text > span {
+    transform: translateX(var(--adt-shift, 0px));
+  }
+
+  #nav.scrolled .nav-rest {
+    opacity: 0;
+    transform: scaleX(0) translateX(-4px);
+    pointer-events: none;
+  }
 }
 
 @media (hover: hover) and (min-width: 901px) {
+  #nav.scrolled .nav-logo:hover .nav-brand-text > span,
   #nav.scrolled .nav-logo:hover .nav-rest {
-    max-width: var(--nav-rest-width, 5em);
-    opacity: 0.95;
-    transform: scaleX(1) translateX(0);
-    pointer-events: auto;
+    transform: none;
   }
-  #nav.scrolled .nav-logo:hover .nav-brand-text {
-    gap: 0.28em;
+
+  #nav.scrolled .nav-logo:hover .nav-rest {
+    opacity: 0.95;
+    pointer-events: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #nav,
-  #nav::before,
-  .nav-logo,
-  .nav-rest,
-  .nav-brand-text {
+  #nav, #nav::before, .nav-logo, .nav-rest, .nav-word, .nav-dot {
     transition: none !important;
     animation: none !important;
-  }
-  #nav.scrolled .nav-rest {
-    max-width: 0 !important;
-    opacity: 0 !important;
-    transform: none !important;
   }
 }
 
@@ -654,11 +646,19 @@ html[data-theme="light"] #quick-nav::before {
   gap: 1.1rem;
 }
 
+@media (min-width: 901px) {
+  .quick-nav-grid:has(> :nth-child(7)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .quick-nav-grid:has(> :nth-child(7)) > * { grid-column: span 2; }
+  .quick-nav-grid:has(> :nth-child(7)) > :nth-child(5) { grid-column: 2 / span 2; }
+}
+
 .quick-nav-card {
   background: var(--bg2);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 2.5rem 2rem;
+  padding: 2.5rem clamp(1rem, 5vw - 2rem, 2rem);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -782,10 +782,10 @@ html[data-theme="light"] #quick-nav::before {
   }
 }
 
-@media (max-width: 1050px) and (min-width: 901px) {
+@media (max-width: 1180px) and (min-width: 901px) {
   #nav,
   noscript > nav {
-    --nav-logo-slot: 230px;
+    --nav-logo-slot: 255px;
     column-gap: 1rem;
     padding-left: max(1.5rem, env(safe-area-inset-left, 1.5rem));
     padding-right: max(1.5rem, env(safe-area-inset-right, 1.5rem));
@@ -797,7 +797,7 @@ html[data-theme="light"] #quick-nav::before {
   }
 
   .nav-links a {
-    padding: 0.5rem 0.6rem;
+    padding: 0.5rem clamp(0.2rem, 2vw - 15px, 0.6rem);
     font-size: 0.72rem;
   }
 }

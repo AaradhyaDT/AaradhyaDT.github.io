@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: cmdk.js — aaradhyadt.github.io (v60.29)
+   MODULE: cmdk.js — aaradhyadt.github.io (v60.30)
    Command palette (Cmd+K) search and quick navigation.
    ============================================================ */
 
@@ -67,10 +67,10 @@ function buildSearchIndex() {
     text: (p.text || (p.title + ' ' + (p.meta || ''))).toLowerCase(),
   }));
 
-  // Start from the static snapshot (always present, every page).
+  // Page and action results are available while the static index loads.
   const byHref = new Map();
-  SEARCH_STATIC_INDEX.achievement.forEach(item => byHref.set(item.href, item));
-  SEARCH_STATIC_INDEX.project.forEach(item => byHref.set(item.href, item));
+  window.SEARCH_STATIC_INDEX?.achievement.forEach(item => byHref.set(item.href, item));
+  window.SEARCH_STATIC_INDEX?.project.forEach(item => byHref.set(item.href, item));
 
   // Live DOM scan overrides matching hrefs with current-page data (handles
   // same-session edits without needing a re-export of the static index).
@@ -213,6 +213,26 @@ function revealSearchTarget() {
   }));
 }
 
+let searchRequest;
+
+function loadSearchSnapshot() {
+  if (window.SEARCH_STATIC_INDEX) return Promise.resolve(window.SEARCH_STATIC_INDEX);
+  if (!searchRequest) {
+    searchRequest = new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = '/assets/js/data/search-index.js';
+      script.onload = () => resolve(window.SEARCH_STATIC_INDEX);
+      script.onerror = () => {
+        script.remove();
+        searchRequest = null;
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return searchRequest;
+}
+
 function initGlobalSearch() {
   renderCmdk();
   const cmdk = document.getElementById('cmdk');
@@ -223,7 +243,22 @@ function initGlobalSearch() {
   const navBtn = document.getElementById('navSearchBtn');
   if (!cmdk || !input || !resultsEl) return;
 
-  const index = buildSearchIndex();
+  let index = [];
+  let hasSnapshot = false;
+
+  function prepareSearch() {
+    if (hasSnapshot) return;
+    index = buildSearchIndex();
+    hasSnapshot = Boolean(window.SEARCH_STATIC_INDEX);
+    if (hasSnapshot) return;
+    loadSearchSnapshot().then(snapshot => {
+      if (!snapshot || hasSnapshot) return;
+      index = buildSearchIndex();
+      hasSnapshot = true;
+      if (cmdk.classList.contains('open')) refresh();
+    });
+  }
+
   let activeType = '';
   let activeIndex = -1;
   let lastFocus = null;
@@ -308,6 +343,7 @@ function initGlobalSearch() {
   }
 
   function openCmdk() {
+    prepareSearch();
     lastFocus = document.activeElement;
     input.value = '';
     setActiveTab(tabsEl.querySelector('.cmdk-tab[data-type=""]'));
@@ -321,7 +357,8 @@ function initGlobalSearch() {
   function closeCmdk() {
     cmdk.classList.remove('open');
     document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+    if (cmdk.contains(document.activeElement)) navBtn?.focus({ preventScroll: true });
     if (typeof playAudioCue === 'function') playAudioCue('close');
   }
 

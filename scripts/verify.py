@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 verify.py — comprehensive structural integrity checker for
-aaradhyadt.github.io (v60.29)
+aaradhyadt.github.io (v60.30)
 
 26 check categories covering HTML structure, cross-page links, asset
 references, JS syntax, JS unit tests, CSP integrity, JS runtime safety,
@@ -387,8 +387,8 @@ def check_pwa_and_a11y_metadata():
         if 'id="main-content"' not in text and "id='main-content'" not in text:
             log_error(cat, f"{f.name} missing <main id=\"main-content\"> target")
             all_ok = False
-        if 'fonts.googleapis.com' not in text:
-            log_warning(cat, f"{f.name} missing Google Fonts preconnect/link")
+        if 'fonts.googleapis.com' not in text and 'assets/css/modules/fonts.css' not in text:
+            log_warning(cat, f"{f.name} missing font stylesheet")
             all_ok = False
         if 'property="og:image"' not in text and "property='og:image'" not in text:
             log_error(cat, f"{f.name} missing og:image social preview tag")
@@ -1433,7 +1433,7 @@ def main():
     args = parser.parse_args()
 
     print(bold("=" * 60))
-    print(bold("  Portfolio Site Verification Suite (v60.29)"))
+    print(bold("  Portfolio Site Verification Suite (v60.30)"))
     print(bold("=" * 60))
     print()
 

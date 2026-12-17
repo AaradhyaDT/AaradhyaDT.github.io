@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Service Worker — Aaradhya Dev Tamrakar Portfolio (v60.29)
+   Service Worker — Aaradhya Dev Tamrakar Portfolio (v60.30)
    Provides offline capability & asset caching for fast return visits.
    ========================================================================== */
 
-const CACHE_NAME = 'aaradhya-portfolio-v60.29';
+const CACHE_NAME = 'aaradhya-portfolio-v60.30';
 
 const STATIC_ASSETS = [
   './',
@@ -26,10 +26,20 @@ const STATIC_ASSETS = [
   './assets/css/modules/base.css',
   './assets/css/modules/layout.css',
   './assets/css/modules/components.css',
+  './assets/css/modules/home.css',
+  './assets/css/modules/cv-viewer.css',
+  './assets/css/modules/inner-pages.css',
+  './assets/css/modules/fonts.css',
+  './assets/fonts/dm-mono-400.woff2',
+  './assets/fonts/dm-mono-500.woff2',
+  './assets/fonts/inter-normal.woff2',
+  './assets/fonts/playfair-display-italic.woff2',
+  './assets/fonts/playfair-display-normal.woff2',
   './assets/css/modules/cmdk.css',
   './assets/css/modules/access.css',
   './assets/css/modules/terminal.css',
   './assets/css/modules/tour.css',
+  './assets/css/modules/tour-overlay.css',
   './assets/css/modules/graph-modal.css',
   './assets/css/modules/ecosystem.css',
   './assets/css/modules/constellation.css',

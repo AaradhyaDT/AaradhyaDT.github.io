@@ -1,10 +1,10 @@
 /* ============================================================
-   SHARED SCRIPT — aaradhyadt.github.io (v60.29)
+   SHARED SCRIPT — aaradhyadt.github.io (v60.30)
    Loaded on every page via <script src="assets/js/script.js">.
    Orchestrates core modules from assets/js/modules/
    ============================================================ */
 
-/* ── Dynamic Module Loader (v60.29) — Tiered Parallel ─────────── */
+/* ── Dynamic Module Loader (v60.30) — Tiered Parallel ─────────── */
 window.__modulesLoadedPromise = (async function () {
   // Modules grouped by dependency tier — each group loads concurrently via
   // Promise.all, but tiers execute sequentially (tier N+1 waits for tier N).
@@ -14,7 +14,7 @@ window.__modulesLoadedPromise = (async function () {
     // Tier 0 — Data & constants (no inter-dependencies)
     [
       'assets/js/data/releases.js',
-      'assets/js/data/search-index.js',
+      ...(document.getElementById('hero') ? [] : ['assets/js/data/search-index.js']),
       'assets/js/data/resume-data.js',
       // graph-data.js (172 KB) is fetched by openGraphModal() on first open
       'assets/js/modules/constants.js',
