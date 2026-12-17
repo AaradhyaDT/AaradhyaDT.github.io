@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:c3ff093ea673083f).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:bc448b07ff760d67).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -181,7 +181,8 @@ const RESUME_DATA = {
               "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
-                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
+                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations.",
+                "Served as Student Branch Representative for the academic partner branch at IEEE NEPCON 2026, Kathmandu (Dec 2026)."
               ]
             },
             {
@@ -310,7 +311,8 @@ const RESUME_DATA = {
               "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
-                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
+                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations.",
+                "Served as Student Branch Representative for the academic partner branch at IEEE NEPCON 2026, Kathmandu (Dec 2026)."
               ]
             },
             {
@@ -436,7 +438,8 @@ const RESUME_DATA = {
               "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
-                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
+                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations.",
+                "Served as Student Branch Representative for the academic partner branch at IEEE NEPCON 2026, Kathmandu (Dec 2026)."
               ]
             },
             {
@@ -571,7 +574,8 @@ const RESUME_DATA = {
               "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
-                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
+                "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations.",
+                "Served as Student Branch Representative for the academic partner branch at IEEE NEPCON 2026, Kathmandu (Dec 2026)."
               ]
             },
             {
