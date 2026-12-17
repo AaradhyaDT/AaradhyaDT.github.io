@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.31)
+   HOME WIDGETS — index.html-only status widgets (v60.32)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -895,15 +895,67 @@
 
     initLastCommitBadge();
 
-    initHeroCrestScrollFade();
+    initLiveDates(); // depends on core.js applyLiveDates labels
 
-    initExplorationDropdown();
+    function bootInteractiveWidgets() {
 
-    initHeroStarAffiliations();
+      initHeroCrestScrollFade();
 
-    initWorkTabs();
+      initExplorationDropdown();
 
-    initLiveDates(); // last — depends on core.js applyLiveDates labels
+      initWorkTabs();
+
+    }
+
+    if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
+
+      setTimeout(bootInteractiveWidgets, 0);
+
+      var stage = document.getElementById('heroStarStage');
+
+      if (stage && !stage.dataset.starBound) {
+
+        var portrait = document.getElementById('heroPortraitStage');
+
+        var toggle = document.getElementById('heroAffiliationToggle');
+
+        var starReady = false;
+
+        var ensureStar = function (openAfter) {
+
+          if (starReady) return;
+
+          starReady = true;
+
+          initHeroStarAffiliations();
+
+          if (openAfter && toggle) toggle.click();
+
+        };
+
+        if (portrait) portrait.addEventListener('click', function () { ensureStar(true); }, { once: true });
+
+        if (toggle) toggle.addEventListener('click', function () { ensureStar(true); }, { once: true });
+
+        if (typeof window.requestIdleCallback === 'function') {
+
+          window.requestIdleCallback(function () { ensureStar(false); }, { timeout: 2500 });
+
+        } else {
+
+          setTimeout(function () { ensureStar(false); }, 600);
+
+        }
+
+      }
+
+    } else {
+
+      bootInteractiveWidgets();
+
+      initHeroStarAffiliations();
+
+    }
 
   }
 
