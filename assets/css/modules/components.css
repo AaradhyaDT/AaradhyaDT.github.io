@@ -2,8 +2,8 @@
 
 /* ── Buttons ──────────────────────────────────────────────── */
 .btn-primary {
-  background: transparent;
-  color: var(--accent);
+  background: var(--accent-fill);
+  color: var(--on-accent);
   font-family: var(--mono);
   font-size: 0.68rem;
   font-weight: 500;
@@ -12,7 +12,7 @@
   padding: 0.75rem 1.6rem;
   border-radius: 2px;
   text-decoration: none;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-edge);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

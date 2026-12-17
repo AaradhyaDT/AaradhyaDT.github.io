@@ -609,11 +609,6 @@ footer {
   line-height: 1.1;
 }
 
-.page-title em {
-  font-style: italic;
-  color: var(--accent);
-}
-
 .page-sub {
   margin-top: 1rem;
   font-size: 0.95rem;
@@ -961,17 +956,6 @@ html[data-theme="light"] #quick-nav::before {
     gap: 0.3rem;
   }
 
-  #nav .theme-toggle,
-  #nav .nav-search-btn,
-  #nav .nav-access-btn,
-  #nav .nav-hamburger {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
-    padding: 0;
-  }
-
   #quick-nav {
     padding: var(--section-separator-gap, 2.75rem) var(--section-pad-x, 0.85rem);
   }
@@ -1027,16 +1011,6 @@ html[data-theme="light"] #quick-nav::before {
 
   .nav-right {
     gap: 0.2rem;
-  }
-
-  #nav .theme-toggle,
-  #nav .nav-search-btn,
-  #nav .nav-access-btn,
-  #nav .nav-hamburger {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    min-height: 30px;
   }
 
   #quick-nav {
