@@ -1,6 +1,6 @@
 {
-  "sha": "c9b9bc3daae27c2aefb50e9ad945b7780a4952e6",
-  "shortSha": "c9b9bc3",
-  "date": "2026-12-17T14:45:32+05:45",
-  "message": "chore(security): add Dependabot version updates and CodeQL workflow (#115) (#116)"
+  "sha": "57aea9628c0e8773af52eb80b11787cd65f56e2d",
+  "shortSha": "57aea96",
+  "date": "2026-12-17T22:04:57+05:45",
+  "message": "feat(home): recruiter-focused home page and faster animations (#119)"
 }
