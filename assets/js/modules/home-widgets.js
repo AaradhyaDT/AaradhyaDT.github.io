@@ -738,7 +738,7 @@
 
           '<circle class="affiliation-target" cx="155" cy="35" r="27" fill="transparent" />' +
 
-          '<image class="svg-badge-image" href="' + aff.logo + '" x="137" y="17" width="36" height="36" clip-path="url(#' + clipId + ')" />' +
+          '<image class="svg-badge-image" data-affiliation-src="' + aff.logo + '" x="137" y="17" width="36" height="36" clip-path="url(#' + clipId + ')" />' +
 
           '<circle class="svg-badge-bezel" cx="155" cy="35" r="18.5" fill="none" stroke="#f3cf82" stroke-width="1.2" />' +
 
@@ -756,6 +756,19 @@
 
 
 
+    function hydrateBadges() {
+      stage.querySelectorAll('image[data-affiliation-src]:not([href])').forEach(image => {
+        image.setAttribute('href', image.dataset.affiliationSrc);
+      });
+    }
+    const phone = window.matchMedia('(max-width: 600px)');
+    if (!phone.matches || stage.classList.contains('is-expanded')) hydrateBadges();
+    if (!stage.dataset.starBound) {
+      phone.addEventListener('change', () => { if (!phone.matches) hydrateBadges(); });
+      stage.addEventListener('focusin', hydrateBadges);
+      stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hydrateBadges(); });
+    }
+
     var detail = document.getElementById('heroAffiliationDetail');
     stage.dataset.affiliationSummary = N + ' organizations behind my work.';
     var links = stage.querySelectorAll('.svg-badge-anchor');
@@ -771,6 +784,7 @@
       var toggle = document.getElementById('heroAffiliationToggle');
 
       function setExpanded(expanded) {
+        if (expanded) hydrateBadges();
         stage.classList.toggle('is-expanded', expanded);
         stage.classList.toggle('is-collapsed', !expanded);
         if (portrait) portrait.setAttribute('aria-expanded', String(expanded));

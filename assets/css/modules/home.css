@@ -1317,3 +1317,16 @@ html[data-theme="light"] .stats-legend-item:hover {
   #stats .stat-cell:nth-child(odd) { border-right: 1px solid var(--line); }
   #stats .stat-cell:nth-last-child(-n+2) { border-bottom: 0; }
 }
+
+.hero-portrait-stage picture { display: contents; }
+@font-face {
+  font-family: "Inter Mobile";
+  src: url("../../fonts/inter-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+}
+@media (max-width: 600px) {
+  #hero { --sans: "Inter Mobile", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  #hero .hero-desc { font-family: var(--sans); }
+}

@@ -1273,6 +1273,16 @@
 </div>
 </div>
 </header>
+<details class="responsive-disclosure ecosystem-disclosure"><summary>Explore project connections</summary>
+<script>
+  (() => {
+    const disclosure = document.currentScript.parentElement;
+    const compact = matchMedia('(max-width: 1024px)');
+    const update = () => { disclosure.open = !compact.matches; };
+    update();
+    compact.addEventListener('change', update);
+  })();
+</script>
 <div id="ecosystem-browser">
 <div id="ecosystem-view-switch" class="bg-hub-nav ecosystem-view-switch" role="group" aria-label="Ecosystem views" hidden>
   <button type="button" class="bg-hub-tab active" data-ecosystem-view="graph" aria-pressed="true" aria-controls="constellation" aria-keyshortcuts="Shift+2" title="Graph view (Shift+2)">Graph view</button>
@@ -1418,6 +1428,7 @@
 </section>
 <!-- ECOSYSTEM TREE END -->
 </div>
+</details>
 <nav aria-label="Selected engineering case studies" class="case-study-shortcuts">
 <a href="#p-025"><strong>Model evaluation</strong><span>BiasAperture · Fellowship capstone</span></a>
 <a href="#p-040"><strong>AI workflow infrastructure</strong><span>Fleet Orchestrator · Personal tooling</span></a>

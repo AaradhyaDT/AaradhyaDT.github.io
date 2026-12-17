@@ -1016,3 +1016,13 @@ html[data-theme="light"] #quick-nav::before {
   }
 }
 
+
+/* Render the mobile disclosures in their final positions on the first paint. */
+@media (min-width: 1025px) {
+  .ecosystem-disclosure, .ecosystem-disclosure::details-content { display: contents; content-visibility: visible; }
+  .ecosystem-disclosure > summary { display: none; }
+}
+@media (min-width: 601px) {
+  .lab-disclosure, .lab-disclosure::details-content { display: contents; content-visibility: visible; }
+  .lab-disclosure > summary { display: none; }
+}
