@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.25",
     date: "2026-12-17",
-    sha: "277df9b3ecb0e9023be38d299d5c5c82c187d3f7",
-    title: "add General CV to homepage and make it primary on About (#108) (#110)",
+    sha: "9fb4067bf675df6b8402954b17c0277ad3abdd87",
+    title: "align remaining site-wide light mode colors with design-taste palette (#111) (#112)",
     highlights: []
   },
   {
