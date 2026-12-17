@@ -1,6 +1,6 @@
 {
-  "sha": "2cf237d90220967cdfbcd820276da5931295e3a2",
-  "shortSha": "2cf237d",
-  "date": "2026-12-17T11:20:06+05:45",
-  "message": "feat(og): fingerprint the master social image on sync (#100) (#101)"
+  "sha": "c97ede71e646d93123a181b5f11be686ec42b112",
+  "shortSha": "c97ede7",
+  "date": "2026-12-17T13:33:50+05:45",
+  "message": "feat(cv): add general CV variant, IEEEXtreme rank and NEPCON role (#102) (#103)"
 }

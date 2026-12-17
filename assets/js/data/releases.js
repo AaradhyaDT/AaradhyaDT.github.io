@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.18",
     date: "2026-12-17",
-    sha: "576d2b5905ea3248ee401c9155e5074e1658d86e",
-    title: "update OG master card and maskable icon with new portrait (#96) (#97)",
+    sha: "c97ede71e646d93123a181b5f11be686ec42b112",
+    title: "add general CV variant, IEEEXtreme rank and NEPCON role (#102) (#103)",
     highlights: []
   },
   {
