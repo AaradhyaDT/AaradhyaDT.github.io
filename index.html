@@ -100,7 +100,7 @@
 
       l.name = 'theme-color';
 
-      l.content = '#f5f2ec';
+      l.content = '#f4f4f3';
 
       l.media = '(prefers-color-scheme: light)';
 
@@ -1220,36 +1220,36 @@
     /* Light Theme Harmonization */
 
     html[data-theme="light"] .status-card {
-      --lotus-shadow-rest: drop-shadow(0 2px 3px rgba(99, 72, 30, 0.12));
-      --lotus-shadow-active: drop-shadow(0 3px 5px rgba(99, 72, 30, 0.18));
-      --lotus-core-ring-color: rgba(139, 93, 25, 0.55);
-      --lotus-portrait-rest: 0 3px 12px rgba(32, 30, 25, 0.12);
-      --lotus-portrait-active: 0 4px 16px rgba(32, 30, 25, 0.16);
+      --lotus-shadow-rest: drop-shadow(0 2px 3px rgba(15, 14, 12, 0.12));
+      --lotus-shadow-active: drop-shadow(0 3px 5px rgba(15, 14, 12, 0.18));
+      --lotus-core-ring-color: rgba(122, 84, 16, 0.55);
+      --lotus-portrait-rest: 0 3px 12px rgba(15, 14, 12, 0.12);
+      --lotus-portrait-active: 0 4px 16px rgba(15, 14, 12, 0.16);
     }
     html[data-theme="light"] .lotus-blade-cradle {
-      fill: #faf5e9;
-      stroke: #9b6a1d;
+      fill: var(--panel);
+      stroke: var(--accent);
     }
     html[data-theme="light"] .lotus-blade-filigree {
-      fill: rgba(255, 246, 220, 0.2);
-      stroke: #8b5d19;
+      fill: var(--accent-a07);
+      stroke: var(--accent);
     }
-    html[data-theme="light"] .lotus-facet-light { stroke: #9b6a1d; }
-    html[data-theme="light"] .lotus-crystal-light { stroke: #32678a; }
+    html[data-theme="light"] .lotus-facet-light { stroke: var(--accent); }
+    html[data-theme="light"] .lotus-crystal-light { stroke: var(--accent-2); }
     html[data-theme="light"] .lotus-crystal-filigree {
-      fill: rgba(227, 244, 255, 0.2);
-      stroke: #32678a;
+      fill: rgba(11, 107, 99, 0.14);
+      stroke: var(--accent-2);
     }
     html[data-theme="light"] .hero-star-stage .hero-portrait-stage {
       background: var(--bg2);
-      border-color: #9b6a1d;
+      border-color: var(--accent);
     }
 
     html[data-theme="light"] .star-badge {
 
-      background: #ffffff;
+      background: var(--panel);
 
-      border-color: #c4923e;
+      border-color: var(--accent-edge);
 
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 
@@ -1259,9 +1259,9 @@
 
     html[data-theme="light"] .star-badge-tooltip {
 
-      background: #ffffff;
+      background: var(--panel);
 
-      color: #141518;
+      color: var(--text);
 
       border-color: var(--accent);
 
@@ -1996,7 +1996,7 @@
 
     html[data-theme="light"] .status-item-label {
 
-      color: #383027;
+      color: var(--text);
 
       font-weight: 700;
 
@@ -2072,7 +2072,7 @@
 
     html[data-theme="light"] #stats::before {
 
-      background: rgba(245, 242, 236, .78);
+      background: rgba(244, 244, 243, .78);
 
     }
 
@@ -2310,7 +2310,7 @@
 
     html[data-theme="light"] .stats-legend-item:hover {
 
-      color: #1f1b16;
+      color: var(--heading);
 
     }
 
@@ -4019,7 +4019,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.24).</span><br />
+              (v60.25).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 

@@ -639,7 +639,7 @@ footer {
 }
 
 html[data-theme="light"] #quick-nav::before {
-  background: rgba(245, 242, 236, .7);
+  background: rgba(244, 244, 243, .78);
 }
 
 #quick-nav>* {
