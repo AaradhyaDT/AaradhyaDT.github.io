@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.27",
     date: "2026-12-17",
-    sha: "bd950ddc0f1e880d2aee2bbff3cac501ee6d89e8",
-    title: "update metrics, theme system, and linked issues (#113) (#114)",
+    sha: "c9b9bc3daae27c2aefb50e9ad945b7780a4952e6",
+    title: "add Dependabot version updates and CodeQL workflow (#115) (#116)",
     highlights: []
   },
   {

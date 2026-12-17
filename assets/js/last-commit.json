@@ -1,6 +1,6 @@
 {
-  "sha": "bd950ddc0f1e880d2aee2bbff3cac501ee6d89e8",
-  "shortSha": "bd950dd",
-  "date": "2026-12-17T14:40:50+05:45",
-  "message": "docs(readme): update metrics, theme system, and linked issues (#113) (#114)"
+  "sha": "c9b9bc3daae27c2aefb50e9ad945b7780a4952e6",
+  "shortSha": "c9b9bc3",
+  "date": "2026-12-17T14:45:32+05:45",
+  "message": "chore(security): add Dependabot version updates and CodeQL workflow (#115) (#116)"
 }
