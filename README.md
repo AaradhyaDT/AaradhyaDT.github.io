@@ -3,7 +3,7 @@
 [![Deploy Pages](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/deploy-pages.yml)
 [![Verification Suite](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/verify.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/verify.yml)
 [![Lighthouse Audit](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/lighthouse-audit.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/lighthouse-audit.yml)
-[![Version](https://img.shields.io/badge/version-v60.25-blue.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io)
+[![Version](https://img.shields.io/badge/version-v60.26-blue.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Zero-Framework](https://img.shields.io/badge/framework-vanilla%20HTML%2FCSS%2FJS-orange.svg)](https://aaradhyadt.github.io)
 
@@ -46,7 +46,7 @@ agent entrypoints.
 │   ├── terms.html              # Terms of service and usage terms
 │   ├── 404.html                # Custom styled Not-Found page (excluded from sitemap, marked noindex)
 │   ├── site.webmanifest        # Progressive Web App manifest metadata (standalone app, dark theme tokens)
-│   ├── sw.js                   # PWA Service Worker (v60.25 cache-first static assets & network-first HTML)
+│   ├── sw.js                   # PWA Service Worker (v60.26 cache-first static assets & network-first HTML)
 │   └── google3e772e11a3eb8313.html # Google Search Console site ownership verification file
 │
 ├── Assets (`assets/`)
@@ -54,8 +54,9 @@ agent entrypoints.
 │   ├── css/
 │   │   └── modules/           # Modular CSS architecture (tokens, base, layout, components, cmdk, access, terminal, tour, print)
 │   ├── docs/
-│   │   ├── AARADHYA_DEV_TAMRAKAR_CV.pdf # Official downloadable Curriculum Vitae
-│   │   └── ADT_LOGO.png        # Brand emblem and identity asset
+│   │   ├── AARADHYA_DEV_TAMRAKAR_CV.pdf         # Official technical Curriculum Vitae
+│   │   ├── AARADHYA_DEV_TAMRAKAR_CV_GENERAL.pdf # General Curriculum Vitae (primary on About/Home)
+│   │   └── ADT_LOGO.png                         # Brand emblem and identity asset
 │   ├── events/                # Event photos, posters & vector graphics for workshops, hackathons & campus activities
 │   ├── images/
 │   │   ├── photo.webp / .png   # Profile headshots
@@ -74,7 +75,7 @@ agent entrypoints.
 │   └── mcp_config.json         # MCP server registration config for AI IDEs & desktop clients
 ├── Automation Scripts (`scripts/`)
 │   ├── site_automation.py      # Hyper-automation engine: site telemetry, version syncing & tracker logging
-│   ├── verify.py               # 25-category diagnostic suite: cross-page links, asset references, JS syntax, versions, JSON-LD, claim provenance, size budgets
+│   ├── verify.py               # 26-category diagnostic suite: cross-page links, asset references, JS syntax, versions, JSON-LD, claim provenance, size budgets
 │   ├── extract_index.py        # Python script to extract searchable items into the static command palette index
 │   └── dev-serve.py            # Local HTTP dev testing server with project root resolution, CORS headers & MIME type handling
 │
@@ -151,7 +152,7 @@ Press **`/`** (or click the **Search** button in the navigation bar) on any page
 
 ### Key Features
 
-- **Instant Cross-Page Search**: Searches across all 10 site pages, all 39 achievements, all 30 projects, and direct quick-navigation commands.
+- **Instant Cross-Page Search**: Searches across all 10 site pages, all 39 achievements, all 48 projects, and direct quick-navigation commands.
 - **Dual Index Strategy**:
   1. `SEARCH_STATIC_INDEX`: Pre-compiled static snapshot bundled into `assets/js/script.js` and `assets/js/modules/cmdk.js` so search works immediately on non-list pages (`index.html`, `contact.html`, `about.html`, etc.).
   2. **Live DOM Scanning**: Real-time DOM fallback scanner on `achievements.html` and `projects.html` to instantly reflect any client-side content edits in search results.
@@ -221,7 +222,7 @@ Press **`?`** (or **`Shift+/`**) anywhere on the site to trigger the **Keyboard 
 
 ### Verification & Diagnostic Suite
 
-To run the complete 25-category diagnostic verification engine locally:
+To run the complete 26-category diagnostic verification engine locally:
 
 ```bash
 python scripts/verify.py            # Standard verification check
@@ -323,6 +324,22 @@ This repository uses **Graphify** for local AST-level knowledge graph extraction
   ```bash
   graphify update .
   ```
+
+---
+
+## Theme & Design System
+
+The site follows the `design-taste` house look with gold leading in both themes and zero decorative resting glows:
+- **Dark Theme (Default)**: Warm near-black (`#0f0e0c` background, `#161513` panels), gold (`#d4a85a`), and teal (`#6dbfaa`) for live/secondary details.
+- **Light Theme (`data-theme="light"`)**: Neutral grey (`#f4f4f3` background, `#ffffff` panels, `#e6e6e4` raised), gold (`#7a5410`), and teal (`#0b6b63`).
+
+---
+
+## Recent Milestones & Linked Issues
+
+- [Issue #111](https://github.com/AaradhyaDT/AaradhyaDT.github.io/issues/111) — Align remaining site-wide light mode colors (HTML inline styles, `theme-color` meta, CSS modules, and `bg-animations.js` canvas) with the neutral-grey + gold palette.
+- [Issue #108](https://github.com/AaradhyaDT/AaradhyaDT.github.io/issues/108) / [Issue #105](https://github.com/AaradhyaDT/AaradhyaDT.github.io/issues/105) / [Issue #102](https://github.com/AaradhyaDT/AaradhyaDT.github.io/issues/102) — Add General CV variant and link as primary on Home, About, and Contact.
+- [Issue #104](https://github.com/AaradhyaDT/AaradhyaDT.github.io/issues/104) — Align site tokens, typography, and controls with `design-taste` house look (accent picker archived in `dev-logs/ACCENT_PICKER_ARCHIVE.md`).
 
 ---
 

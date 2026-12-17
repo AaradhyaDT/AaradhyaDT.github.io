@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.25",
+    version: "v60.26",
     date: "2026-12-17",
     sha: "9fb4067bf675df6b8402954b17c0277ad3abdd87",
     title: "align remaining site-wide light mode colors with design-taste palette (#111) (#112)",

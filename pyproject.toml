@@ -1,6 +1,6 @@
 [project]
 name = "aaradhyadt-portfolio"
-version = "60.25.0"
+version = "60.26.0"
 description = "Aaradhya Dev Tamrakar Portfolio Suite & Automation Tooling"
 readme = "README.md"
 requires-python = ">=3.10"
