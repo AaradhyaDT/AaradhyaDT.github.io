@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:89a2feb1a9cd8966).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:c3ff093ea673083f).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",
@@ -14,7 +14,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | April 2023 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -134,7 +134,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Fuse AI Fellow | Fusemachines AI Fellowship 2026",
-              "sub": "2026 – Present (Active)",
+              "sub": "May 2026 – October 2026",
               "bullets": [
                 "Co-developed BiasAperture, an automated demographic fairness auditing pipeline measuring predictive disparities on computer vision benchmarks as the two-person fellowship capstone.",
                 "Built agentic AI and retrieval coursework including a 5-stage Text-to-SQL pipeline (Planner -> Generator -> Validator -> Executor -> Summarizer), a FastAPI RAG AI Assistant (Qdrant, bounded tool calls), a Verified Agentic Assistant checking retrieved context and citations, and Trustworthy AI Guardrails (Pydantic schema, prompt-injection, PII, and groundedness checks against a golden evaluation set).",
@@ -143,7 +143,7 @@ const RESUME_DATA = {
               ]
             },
             {
-              "header": "NSSR DataCamp Fellow (Cohort 2) | Nepalese Society of Student Researchers",
+              "header": "NSSR DataCamp Fellow (Cohorts 2 and 3) | Nepalese Society of Student Researchers",
               "sub": "April 2026 – Present",
               "bullets": [
                 "Completed applied GenAI projects automating data cleaning, schema normalization, text analysis, and structured exploratory workflows; earned DataCamp CPE credit certificates.",
@@ -177,8 +177,8 @@ const RESUME_DATA = {
           "title": "Leadership and Engineering Service",
           "items": [
             {
-              "header": "IEEE KEC KTM Student Branch | Vice Chair (2026 – Present); Vice Secretary (2025 – 2026)",
-              "sub": "2025 – Present",
+              "header": "IEEE KEC KTM Student Branch | Vice Chair (May 2026 – Present); Vice Secretary (May 2025 – May 2026)",
+              "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
                 "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
@@ -210,7 +210,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | April 2023 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -267,7 +267,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Fuse AI Fellow | Fusemachines AI Fellowship 2026",
-              "sub": "2026 – Present (Active)",
+              "sub": "May 2026 – October 2026",
               "bullets": [
                 "Co-developed BiasAperture, an automated demographic fairness auditing pipeline measuring predictive disparities on computer vision benchmarks as the two-person fellowship capstone.",
                 "Built agentic AI and retrieval coursework including a 5-stage Text-to-SQL pipeline (Planner -> Generator -> Validator -> Executor -> Summarizer), a FastAPI RAG AI Assistant (Qdrant, bounded tool calls), a Verified Agentic Assistant checking retrieved context and citations, and Trustworthy AI Guardrails (Pydantic schema, prompt-injection, PII, and groundedness checks against a golden evaluation set).",
@@ -276,7 +276,7 @@ const RESUME_DATA = {
               ]
             },
             {
-              "header": "NSSR DataCamp Fellow (Cohort 2) | Nepalese Society of Student Researchers",
+              "header": "NSSR DataCamp Fellow (Cohorts 2 and 3) | Nepalese Society of Student Researchers",
               "sub": "April 2026 – Present",
               "bullets": [
                 "Completed applied GenAI projects automating data cleaning, schema normalization, text analysis, and structured exploratory workflows; earned DataCamp CPE credit certificates.",
@@ -306,8 +306,8 @@ const RESUME_DATA = {
           "title": "Leadership and Engineering Service",
           "items": [
             {
-              "header": "IEEE KEC KTM Student Branch | Vice Chair (2026 – Present); Vice Secretary (2025 – 2026)",
-              "sub": "2025 – Present",
+              "header": "IEEE KEC KTM Student Branch | Vice Chair (May 2026 – Present); Vice Secretary (May 2025 – May 2026)",
+              "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
                 "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
@@ -332,7 +332,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | April 2023 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -410,7 +410,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Fuse AI Fellow | Fusemachines AI Fellowship 2026",
-              "sub": "2026 – Present (Active)",
+              "sub": "May 2026 – October 2026",
               "bullets": []
             }
           ]
@@ -432,8 +432,8 @@ const RESUME_DATA = {
           "title": "Leadership and Engineering Service",
           "items": [
             {
-              "header": "IEEE KEC KTM Student Branch | Vice Chair (2026 – Present); Vice Secretary (2025 – 2026)",
-              "sub": "2025 – Present",
+              "header": "IEEE KEC KTM Student Branch | Vice Chair (May 2026 – Present); Vice Secretary (May 2025 – May 2026)",
+              "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
                 "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."
@@ -465,7 +465,7 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
-              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | December 2022 – Expected May 2027",
+              "sub": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University | April 2023 – Expected May 2027",
               "bullets": [
                 "Final Year (Year IV, Part II — 8th / Final Semester); Cumulative Average: ~75% across completed semesters. Coursework: Artificial Intelligence, Machine Learning, Digital Signal Analysis & Processing, Signals and Systems, Embedded Systems, Microprocessors, Control Systems, Telecommunications & Wireless Communication, Computer Networks, Engineering Mathematics, Probability and Statistics, Object-Oriented Programming (C++)."
               ]
@@ -535,14 +535,14 @@ const RESUME_DATA = {
           "items": [
             {
               "header": "Fuse AI Fellow | Fusemachines AI Fellowship 2026",
-              "sub": "2026 – Present (Active)",
+              "sub": "May 2026 – October 2026",
               "bullets": [
                 "Built agentic AI and retrieval coursework including a 5-stage Text-to-SQL pipeline (Planner -> Generator -> Validator -> Executor -> Summarizer), a FastAPI RAG AI Assistant (Qdrant, bounded tool calls), a Verified Agentic Assistant checking retrieved context and citations, and Trustworthy AI Guardrails (Pydantic schema, prompt-injection, PII, and groundedness checks against a golden evaluation set).",
                 "Implemented dual-track MLOps coursework for experiment tracking, model serving, data-drift monitoring, and scheduled regression evaluation using MLflow, FastAPI, Docker, PostgreSQL, Evidently, and Airflow."
               ]
             },
             {
-              "header": "NSSR DataCamp Fellow (Cohort 2) | Nepalese Society of Student Researchers",
+              "header": "NSSR DataCamp Fellow (Cohorts 2 and 3) | Nepalese Society of Student Researchers",
               "sub": "April 2026 – Present",
               "bullets": [
                 "Completed applied GenAI projects automating data cleaning, schema normalization, text analysis, and structured exploratory workflows; earned DataCamp CPE credit certificates."
@@ -567,8 +567,8 @@ const RESUME_DATA = {
           "title": "Leadership and Engineering Service",
           "items": [
             {
-              "header": "IEEE KEC KTM Student Branch | Vice Chair (2026 – Present); Vice Secretary (2025 – 2026)",
-              "sub": "2025 – Present",
+              "header": "IEEE KEC KTM Student Branch | Vice Chair (May 2026 – Present); Vice Secretary (May 2025 – May 2026)",
+              "sub": "May 2025 – Present",
               "bullets": [
                 "Coordinate branch planning, technical workshops, and committee communications; organized IEEE Day 2025, IEEE SPAx, and mentored students in the Electronics For All workshop.",
                 "Represented the branch at the IEEE Conference Leadership Workshop 2026 and hosted student technical orientations."

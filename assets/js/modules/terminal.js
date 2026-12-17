@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: terminal.js — aaradhyadt.github.io (v60.15)
+   MODULE: terminal.js — aaradhyadt.github.io (v60.16)
    Interactive retro-futuristic dev terminal widget.
    ============================================================ */
 
@@ -98,7 +98,7 @@
 <span class="term-green">Aaradhya Dev Tamrakar (ADT)</span><br>
   • <span class="term-gold">Role:</span> Electronics, Communication &amp; Information Engineer (BEI IV/II)<br>
   • <span class="term-gold">Institution:</span> Kathmandu Engineering College, IOE, Tribhuvan University<br>
-  • <span class="term-gold">Fellowships:</span> Fuse AI Fellow (Fusemachines 2026) · NSSR DataCamp Fellow (C2)<br>
+  • <span class="term-gold">Fellowships:</span> Fuse AI Fellow (Fusemachines 2026) · NSSR DataCamp Fellow (C2, C3)<br>
   • <span class="term-gold">Leadership:</span> Vice Chair, IEEE KEC Student Branch · EPC Club Event Manager<br>
   • <span class="term-gold">Focus:</span> Edge AI, Embedded Systems, Robotics (ESP32-S3 / PyTorch / TFLite Micro)
 `.trim(),
@@ -174,7 +174,7 @@
       stats: () => {
         const achvCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.achievement || []).length : 39;
         const projCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.project || []).length : 30;
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.15';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.16';
         return `
 <span class="term-green">[ADT PORTFOLIO TELEMETRY ${currentVer}]</span><br>
   • <span class="term-gold">Published Projects:</span> ${projCount} verified repositories &amp; systems<br>
@@ -205,7 +205,7 @@
       },
       run: (arg) => {
         const sub = (arg || '').toLowerCase().trim();
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.15';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.16';
         if (sub === 'spark') {
           return `
 <span class="term-green">[SPARK TELEMETRY SIMULATOR ${currentVer}]</span><br>
@@ -276,10 +276,10 @@
 `.trim(),
       experience: () => `
 <span class="term-green">▶ Engineering Leadership &amp; Experience:</span><br>
-  • <span class="term-gold">Vice Chair</span> — IEEE KEC Student Branch (2025–2026)<br>
+  • <span class="term-gold">Vice Chair</span> — IEEE KEC Student Branch (2026–Present)<br>
   • <span class="term-gold">Fuse AI Fellow</span> — Fusemachines (2026)<br>
-  • <span class="term-gold">NSSR Fellow</span> — DataCamp (Cohort 2)<br>
-  • <span class="term-gold">Event Manager</span> — Electronics &amp; Propagation Club (EPC)<br>
+  • <span class="term-gold">NSSR Fellow</span> — DataCamp (Cohorts 2 and 3)<br>
+  • <span class="term-gold">Event Manager</span> — Electronics Project Club (EPC)<br>
   • <span class="term-gold">Ambassador</span> — KEC Makerspace
 `.trim(),
       achievements: () => `
@@ -385,7 +385,7 @@
         } else {
           checks.push('<span class="term-red">\u2717</span> Search index: SEARCH_STATIC_INDEX not found');
         }
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.15';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.16';
         return `<span class="term-green">[SITE HEALTHCHECK ${currentVer}]</span><br>` + checks.map(c => '  ' + c).join('<br>');
       },
       sound: () => {

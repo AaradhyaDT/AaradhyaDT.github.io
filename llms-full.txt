@@ -1,6 +1,6 @@
 # Aaradhya Dev Tamrakar (ADT) — Full Technical Context & Systems Dossier
 
-> **Aaradhya Dev Tamrakar (ADT)** is an emerging **Intelligent Systems & AI Systems Engineering Researcher-in-Training** and Final-Semester Electronics, Communication & Information Engineering student (BEI IV/II) at Kathmandu Engineering College (IOE, Tribhuvan University, Nepal; expected graduation May 2027). He is a **Fuse AI Fellow** (Fusemachines 2026), **NSSR DataCamp Fellow** (Cohort 2), and **Vice Chair of the IEEE KEC KTM Student Branch**, specializing in computer architecture, near-memory systems, embedded Edge AI (ESP32-S3), robotics, OS-level execution, multi-agent FastMCP orchestration, and zero-token deterministic systems verification.
+> **Aaradhya Dev Tamrakar (ADT)** is an emerging **Intelligent Systems & AI Systems Engineering Researcher-in-Training** and Final-Semester Electronics, Communication & Information Engineering student (BEI IV/II) at Kathmandu Engineering College (IOE, Tribhuvan University, Nepal; expected graduation May 2027). He is a **Fuse AI Fellow** (Fusemachines 2026), **NSSR DataCamp Fellow** (Cohorts 2 and 3), and **Vice Chair of the IEEE KEC KTM Student Branch**, specializing in computer architecture, near-memory systems, embedded Edge AI (ESP32-S3), robotics, OS-level execution, multi-agent FastMCP orchestration, and zero-token deterministic systems verification.
 
 ---
 
@@ -44,7 +44,7 @@
 - **AI/ML:** 1D CNN trained under leakage-free subject-grouped split on SisFall (0.9185 AUC-ROC, 87.81% sensitivity). Hardware validation on physical cohort data remains pending.
 - **Gateway & Explainability:** Edge gateway with local SHAP attribution across 4 distinct biomechanical fall profiles, automated clinical PDF generation, and Nepal cohort data collection campaign.
 
-### Fuse AI Fellowship 14-Week Capstone & Pipelines
+### Fuse AI Fellowship Capstone & Pipelines
 - **Week 14 (Capstone):** BiasAperture — Vision-model fairness & demographic disparity diagnostic suite (co-developed with Tisha Manandhar) with companion fairness learning materials.
 - **Week 13:** Text-to-SQL Agentic Pipeline — 5-stage agentic LLM code generation pipeline achieving 100% benchmark execution accuracy.
 - **Week 12:** Customer Churn & CLV Modeling with XGBoost, LightGBM, and Bayesian PyMC survival analysis (ROC-AUC 0.841).
@@ -119,11 +119,11 @@ Rather than disconnected horizontal project demos, ADT's ecosystem spans an inte
 ---
 
 ## 7. Leadership & Professional Fellowships
-- **Fuse AI Fellow (2026):** Intensive 14-week fellowship in applied machine learning, computer vision, and NLP hosted by Fusemachines.
-- **NSSR DataCamp Fellow (Cohort 2):** Data science and machine learning research fellow under Nepal Social Science Research / DataCamp initiative.
-- **Vice Chair, IEEE KEC KTM Student Branch (2025–2026):** Executive leadership of engineering workshops, hackathons, IEEEXtreme competitive programming (Team #3 nationwide), and technical seminars.
-- **Former Vice Secretary, IEEE KEC Student Branch (2024–2025):** Event coordination, technical documentation, and student member mentorship.
-- **Event & Resource Manager, Electronics and Propagation Club (EPC) (2024–2025):** Led hands-on PCB design, Proteus simulation, and micro-electronics workshops.
+- **Fuse AI Fellow (2026):** Six-month fellowship (May to October 2026) in applied machine learning, computer vision, and NLP hosted by Fusemachines.
+- **NSSR DataCamp Fellow (Cohorts 2 and 3):** Data science and machine learning research fellow under the Nepalese Society of Student Researchers DataCamp initiative.
+- **Vice Chair, IEEE KEC KTM Student Branch (May 2026–Present):** Executive leadership of engineering workshops, hackathons, IEEEXtreme competitive programming (Team #3 nationwide), and technical seminars.
+- **Former Vice Secretary, IEEE KEC Student Branch (May 2025–May 2026):** Event coordination, technical documentation, and student member mentorship.
+- **Event Manager (2026–Present) and Resource Manager (2024–2026), Electronics Project Club (EPC):** Led hands-on PCB design, Proteus simulation, and micro-electronics workshops.
 - **KEC Makerspace Ambassador:** Laser cutter safety training, 3D printing maintenance, and fabrication prototyping.
 
 ---
