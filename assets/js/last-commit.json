@@ -1,6 +1,6 @@
 {
-  "sha": "576d2b5905ea3248ee401c9155e5074e1658d86e",
-  "shortSha": "576d2b5",
-  "date": "2026-12-17T09:55:30+05:45",
-  "message": "fix(og): update OG master card and maskable icon with new portrait (#96) (#97)"
+  "sha": "364fde23aa8ed31cd350992e18924535b23bb164",
+  "shortSha": "364fde2",
+  "date": "2026-12-17T10:51:41+05:45",
+  "message": "fix(og): center portrait and name for square link previews (#98) (#99)"
 }
