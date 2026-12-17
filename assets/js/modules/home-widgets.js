@@ -736,6 +736,8 @@
 
           '<title>' + aff.name + ' (' + aff.org + ')</title>' +
 
+          '<circle class="affiliation-target" cx="155" cy="35" r="27" fill="transparent" />' +
+
           '<image class="svg-badge-image" href="' + aff.logo + '" x="137" y="17" width="36" height="36" clip-path="url(#' + clipId + ')" />' +
 
           '<circle class="svg-badge-bezel" cx="155" cy="35" r="18.5" fill="none" stroke="#f3cf82" stroke-width="1.2" />' +
@@ -755,6 +757,7 @@
 
 
     var detail = document.getElementById('heroAffiliationDetail');
+    stage.dataset.affiliationSummary = N + ' organizations behind my work.';
     var links = stage.querySelectorAll('.svg-badge-anchor');
     for (var a = 0; a < links.length; a++) {
       links[a].setAttribute('aria-describedby', 'heroAffiliationDetail');
@@ -794,12 +797,12 @@
       stage.addEventListener('mouseleave', function () {
         stage.classList.remove('is-collapsed');
         if (detail && !stage.contains(document.activeElement)) {
-          detail.textContent = 'Five organizations behind my work.';
+          detail.textContent = stage.dataset.affiliationSummary;
         }
       });
       stage.addEventListener('focusout', function (event) {
         if (!stage.contains(event.relatedTarget) && detail) {
-          detail.textContent = 'Five organizations behind my work.';
+          detail.textContent = stage.dataset.affiliationSummary;
         }
       });
       if (toggle) toggle.addEventListener('click', toggleExpanded);

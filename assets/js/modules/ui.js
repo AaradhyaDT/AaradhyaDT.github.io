@@ -637,17 +637,11 @@ function initKeyNav() {
 
     // 7. Mobile Navigation Drawer
     const drawer = document.getElementById('navDrawer');
-    const backdrop = document.getElementById('navDrawerBackdrop');
     const hamburger = document.getElementById('navHamburger');
-    if (drawer && drawer.classList.contains('open')) {
-      drawer.classList.remove('open');
-      if (backdrop) backdrop.classList.remove('open');
-      if (hamburger) {
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.setAttribute('aria-label', 'Open menu');
-      }
-      document.body.style.overflow = '';
+    if (hamburger && drawer?.classList.contains('open')) {
+      // Use the same close path as a tap to restore inert and scroll state.
+      hamburger.click();
+      hamburger.focus();
       return;
     }
 
