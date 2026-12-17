@@ -7,10 +7,10 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.30",
+    version: "v60.31",
     date: "2026-12-17",
-    sha: "9b36669bc87f4e01924ec00868c69f5a4265990a",
-    title: "surface Lab and streamline navigation and loading (#120) (#121)",
+    sha: "a2b1c487c06b744fbfc0e45b913f23c86cf0b699",
+    title: "update Fleet Orchestrator logo",
     highlights: []
   },
   {
