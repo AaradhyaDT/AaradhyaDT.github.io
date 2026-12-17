@@ -226,67 +226,156 @@ function initServiceWorker() {
 
 function initNetworkStatusListeners() {
   window.addEventListener('online', () => {
-    showToast('Connection restored — back online');
-    syncQueuedContactMessages();
+    if (typeof showToast === 'function') showToast('Connection restored — back online');
+    void syncQueuedContactMessages();
   });
   window.addEventListener('offline', () => {
-    showToast('You are currently offline');
+    if (typeof showToast === 'function') showToast('You are currently offline');
   });
+
+  // Retry retained submissions when the site is opened while already online.
+  if (navigator.onLine) void syncQueuedContactMessages();
 }
 
-function syncQueuedContactMessages() {
-  try {
-    const raw = localStorage.getItem('adt_queued_contact_submissions');
-    if (!raw) return;
-    const list = JSON.parse(raw);
-    if (!Array.isArray(list) || !list.length) return;
+const CONTACT_QUEUE_STORAGE_KEY = 'adt_queued_contact_submissions';
 
-    const pending = list.slice();
-    localStorage.removeItem('adt_queued_contact_submissions');
+function createContactQueueId() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+    return window.crypto.randomUUID();
+  }
+  return 'contact-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+}
 
-    pending.forEach(async (formData) => {
-      try {
-        const gf = (typeof SITE !== 'undefined' && SITE.googleForm) ? SITE.googleForm : null;
-        if (gf && gf.enabled && gf.actionUrl) {
-          const gfData = new FormData();
-          gfData.append(gf.entries.name, formData.name);
-          gfData.append(gf.entries.email, formData.email);
-          gfData.append(gf.entries.subject, formData.subject);
-          gfData.append(gf.entries.message, formData.message);
-          await fetch(gf.actionUrl, { method: "POST", mode: "no-cors", body: gfData });
-          showToast(`Queued message from ${formData.name} sent successfully!`);
-          if (typeof playAudioCue === 'function') playAudioCue('chime');
-          return;
-        }
+async function syncQueuedContactMessages() {
+  if (!navigator.onLine) return 0;
+  if (window.__adtContactQueueSync) return window.__adtContactQueueSync;
 
-        const FORMSPREE_ID = (typeof SITE !== 'undefined' && SITE.formspreeId) ? SITE.formspreeId : "mrejgjyd";
-        const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(formData),
-        });
-        if (res.ok) {
-          showToast(`Queued message from ${formData.name} sent successfully!`);
-          if (typeof playAudioCue === 'function') playAudioCue('chime');
-        } else {
-          queueOfflineContactMessage(formData);
-        }
-      } catch (err) {
-        queueOfflineContactMessage(formData);
+  const syncPromise = (async () => {
+    try {
+      const raw = localStorage.getItem(CONTACT_QUEUE_STORAGE_KEY);
+      if (!raw) return 0;
+
+      const storedQueue = JSON.parse(raw);
+      if (!Array.isArray(storedQueue) || storedQueue.length === 0) return 0;
+
+      // Preserve old queue records while assigning IDs needed for safe per-item removal.
+      if (!storedQueue.every((entry) =>
+        entry && typeof entry === 'object' && !Array.isArray(entry) &&
+        typeof entry.name === 'string' && typeof entry.email === 'string' &&
+        typeof entry.message === 'string'
+      )) {
+        console.warn('Contact queue contains an invalid record; it was left untouched.');
+        return 0;
       }
-    });
-  } catch (e) {
-    console.warn('Sync queued contact messages:', e);
+
+      const pending = storedQueue.map((entry) => ({
+        ...entry,
+        _queueId: entry._queueId || createContactQueueId(),
+        _queuedAt: entry._queuedAt || new Date().toISOString(),
+      }));
+
+      // Persist IDs before attempting delivery. Do not clear the queue up front.
+      localStorage.setItem(CONTACT_QUEUE_STORAGE_KEY, JSON.stringify(pending));
+
+      let deliveredCount = 0;
+
+      for (const entry of pending) {
+        if (!navigator.onLine) break;
+
+        try {
+          if (typeof window.deliverContactMessage === 'function') {
+            await window.deliverContactMessage(entry);
+          } else {
+            // On non-contact pages, use the verified Formspree endpoint.
+            const formspreeId = (typeof SITE !== 'undefined' && SITE.formspreeId)
+              ? SITE.formspreeId
+              : 'mrejgjyd';
+            const response = await fetch('https://formspree.io/f/' + formspreeId, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+              },
+              body: JSON.stringify({
+                name: entry.name,
+                email: entry.email,
+                subject: entry.subject || 'Portfolio Contact',
+                message: entry.message,
+              }),
+            });
+
+            if (!response.ok) {
+              throw new Error('Formspree returned HTTP ' + response.status + '.');
+            }
+          }
+        } catch (deliveryError) {
+          console.warn('Queued contact delivery deferred; the message remains stored.', deliveryError);
+          break;
+        }
+
+        // Remove only the acknowledged item, preserving pending and newly added records.
+        try {
+          const latestRaw = localStorage.getItem(CONTACT_QUEUE_STORAGE_KEY) || '[]';
+          const latestQueue = JSON.parse(latestRaw);
+          if (!Array.isArray(latestQueue)) {
+            throw new Error('Stored contact queue is not an array.');
+          }
+
+          const remaining = latestQueue.filter((candidate) => candidate._queueId !== entry._queueId);
+          localStorage.setItem(CONTACT_QUEUE_STORAGE_KEY, JSON.stringify(remaining));
+          deliveredCount += 1;
+        } catch (storageError) {
+          console.warn('A contact message was delivered, but its queue entry could not be cleared.', storageError);
+          break;
+        }
+      }
+
+      if (deliveredCount > 0) {
+        const label = deliveredCount === 1 ? 'message' : 'messages';
+        if (typeof showToast === 'function') {
+          showToast(deliveredCount + ' queued contact ' + label + ' delivered.');
+        }
+        if (typeof playAudioCue === 'function') playAudioCue('chime');
+      }
+
+      return deliveredCount;
+    } catch (error) {
+      console.warn('Sync queued contact messages:', error);
+      return 0;
+    }
+  })();
+
+  window.__adtContactQueueSync = syncPromise;
+  try {
+    return await syncPromise;
+  } finally {
+    if (window.__adtContactQueueSync === syncPromise) {
+      window.__adtContactQueueSync = null;
+    }
   }
 }
 
 function queueOfflineContactMessage(formData) {
   try {
-    const list = JSON.parse(localStorage.getItem('adt_queued_contact_submissions') || '[]');
-    list.push(formData);
-    localStorage.setItem('adt_queued_contact_submissions', JSON.stringify(list));
-  } catch (e) {
-    console.warn('Queue offline contact message:', e);
+    const raw = localStorage.getItem(CONTACT_QUEUE_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) throw new Error('Stored contact queue is not an array.');
+
+    const entry = {
+      ...formData,
+      _queueId: createContactQueueId(),
+      _queuedAt: new Date().toISOString(),
+    };
+
+    list.push(entry);
+    localStorage.setItem(CONTACT_QUEUE_STORAGE_KEY, JSON.stringify(list));
+
+    // Return true only after a read-back confirms that the entry was persisted.
+    const persisted = JSON.parse(localStorage.getItem(CONTACT_QUEUE_STORAGE_KEY) || '[]');
+    return Array.isArray(persisted) && persisted.some((item) => item._queueId === entry._queueId);
+  } catch (error) {
+    console.warn('Queue offline contact message:', error);
+    return false;
   }
 }
 
