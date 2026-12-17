@@ -38,6 +38,9 @@ function createHarness({ queue = [], online = true, deliver, storageOptions = {}
     Promise,
     setTimeout,
     clearTimeout,
+    // The queue is extracted in isolation; use a pass-through wrapper for the
+    // production timeout helper, which is tested via the delivery harness below.
+    withContactDeliveryTimeout: async (promise) => await promise,
   });
 
   vm.runInContext(queueSource, context, { filename: "contact-queue.js" });
