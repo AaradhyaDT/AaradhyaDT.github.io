@@ -22,7 +22,7 @@
 
   <script>
 
-    if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    if (matchMedia('(min-width: 601px)').matches && typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
 
       var specScript = document.createElement('script');
 

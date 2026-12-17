@@ -233,7 +233,28 @@ function loadSearchSnapshot() {
   return searchRequest;
 }
 
-function initGlobalSearch() {
+function searchShortcut(event) {
+  const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey;
+  const commandK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+  const focused = document.activeElement;
+  const editing = focused?.matches('input, textarea, select') || focused?.isContentEditable;
+  return commandK || (slash && !editing);
+}
+
+function initGlobalSearch(openImmediately = false) {
+  if (!openImmediately && document.getElementById('hero') && matchMedia('(max-width: 600px)').matches) {
+    const trigger = document.getElementById('navSearchBtn');
+    function activate(event) {
+      if (event.type === 'keydown' && (!searchShortcut(event) || event.defaultPrevented)) return;
+      event.preventDefault();
+      trigger?.removeEventListener('click', activate);
+      document.removeEventListener('keydown', activate);
+      initGlobalSearch(true);
+    }
+    trigger?.addEventListener('click', activate);
+    document.addEventListener('keydown', activate);
+    return;
+  }
   renderCmdk();
   const cmdk = document.getElementById('cmdk');
   const input = document.getElementById('cmdkInput');
@@ -363,15 +384,10 @@ function initGlobalSearch() {
   }
 
   if (navBtn) navBtn.addEventListener('click', openCmdk);
+  if (openImmediately) openCmdk();
 
   document.addEventListener('keydown', e => {
-    if (cmdk.classList.contains('open')) return;
-    const isSlash = (e.key === '/') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey;
-    const isCmdK = (e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K');
-    if (!isSlash && !isCmdK) return;
-
-    const tag = (document.activeElement || {}).tagName || '';
-    if (isSlash && (/^(INPUT|TEXTAREA|SELECT)$/i.test(tag) || document.activeElement?.isContentEditable)) return;
+    if (cmdk.classList.contains('open') || !searchShortcut(e)) return;
 
     e.preventDefault();
     openCmdk();

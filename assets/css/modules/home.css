@@ -1330,3 +1330,10 @@ html[data-theme="light"] .stats-legend-item:hover {
   #hero { --sans: "Inter Mobile", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   #hero .hero-desc { font-family: var(--sans); }
 }
+
+@media (max-width: 600px) {
+  #bg-canvas, #pcb-canvas { display: none; }
+  #hero .hero-glow { animation: none; }
+  #hero .hero-star-stage:not(.is-expanded) .hero-star-svg { display: none; }
+  #hero .hero-star-svg { filter: none; }
+}
