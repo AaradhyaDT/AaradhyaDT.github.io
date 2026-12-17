@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.23",
+    version: "v60.24",
     date: "2026-12-17",
     sha: "83d156dac1f1a40989d9ad435c86084b76790903",
     title: "align site with design-taste house look (#107)",
