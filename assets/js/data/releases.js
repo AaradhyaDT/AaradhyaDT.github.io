@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.16",
+    version: "v60.17",
     date: "2026-12-17",
     sha: "e6e2928bb901897d525747622b2ae60f9c838426",
     title: "update student role, fellowship and degree dates (#94) (#95)",
