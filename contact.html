@@ -757,22 +757,22 @@
             <div class="form-row">
               <div class="form-field">
                 <label class="form-label" for="form-name">Your Name</label>
-                <input class="form-input" id="form-name" type="text" placeholder="Your name" required />
+                <input class="form-input" id="form-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" required />
               </div>
               <div class="form-field">
                 <label class="form-label" for="form-email">Email</label>
-                <input class="form-input" id="form-email" type="email" placeholder="you@example.com" required
+                <input class="form-input" id="form-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required
                   pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" />
               </div>
             </div>
             <div class="form-field">
               <label class="form-label" for="form-subject">Subject</label>
-              <input class="form-input" id="form-subject" type="text"
+              <input class="form-input" id="form-subject" name="subject" type="text" maxlength="160"
                 placeholder="AI/ML role / internship / engineering project" />
             </div>
             <div class="form-field">
               <label class="form-label" for="form-message">Message</label>
-              <textarea class="form-textarea" id="form-message"
+              <textarea class="form-textarea" id="form-message" name="message" maxlength="5000"
                 placeholder="Tell me about your team, the role or project, and the problem you want to solve." required></textarea>
             </div>
             <div class="magnetic-wrap">
@@ -780,7 +780,7 @@
                 Send Message →
               </button>
             </div>
-            <div class="form-status" id="form-status"></div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
           </form>
         </div>
       </div>
@@ -841,9 +841,7 @@
 
   <script src="assets/js/script.js" defer></script>
 
-  <!-- Page-specific: contact form — EmailJS → Formspree → mailto fallback.
-         Lazy-loads EmailJS (~45 KiB) only after page load, since this is
-         already the contact page (no IntersectionObserver gate needed). -->
+  <!-- Contact delivery uses verifiable EmailJS and Formspree responses. -->
   <script>
     const EMAILJS_SERVICE_ID = "service_ndgwufl";
     const EMAILJS_TEMPLATE_ID = "template_537qrr1";
@@ -851,189 +849,495 @@
     const FORMSPREE_ID = "mrejgjyd";
 
     let emailjsReady = null;
-    function loadEmailJS() {
-      if (emailjsReady) return emailjsReady;
-      emailjsReady = new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-        s.integrity = "sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS";
-        s.crossOrigin = "anonymous";
-        s.onload = () => {
-          emailjs.init(EMAILJS_PUBLIC_KEY);
-          resolve();
-        };
-        s.onerror = reject;
-        document.head.appendChild(s);
+    const CONTACT_DELIVERY_TIMEOUT_MS = 15000;
+
+    function withContactDeliveryTimeout(promise, timeoutMs, label, onTimeout) {
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          if (typeof onTimeout === "function") onTimeout();
+          const error = new Error(label + " did not confirm delivery before the timeout.");
+          error.deliveryUncertain = true;
+          reject(error);
+        }, timeoutMs);
+
+        Promise.resolve(promise).then(
+          (value) => {
+            clearTimeout(timer);
+            resolve(value);
+          },
+          (error) => {
+            clearTimeout(timer);
+            reject(error);
+          }
+        );
       });
+    }
+
+    function loadEmailJS() {
+      if (window.emailjs) return Promise.resolve(window.emailjs);
+      if (emailjsReady) return emailjsReady;
+
+      emailjsReady = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        let loadTimer;
+
+        function fail(error) {
+          if (loadTimer) clearTimeout(loadTimer);
+          reject(error);
+        }
+
+        script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+        script.integrity = "sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS";
+        script.crossOrigin = "anonymous";
+        script.onload = () => {
+          if (loadTimer) clearTimeout(loadTimer);
+          if (!window.emailjs) {
+            reject(new Error("EmailJS loaded without exposing its client."));
+            return;
+          }
+          try {
+            window.emailjs.init(EMAILJS_PUBLIC_KEY);
+            resolve(window.emailjs);
+          } catch (error) {
+            reject(error);
+          }
+        };
+        script.onerror = () => fail(new Error("EmailJS could not be loaded."));
+        document.head.appendChild(script);
+        loadTimer = setTimeout(
+          () => fail(new Error("EmailJS script loading timed out.")),
+          10000
+        );
+      }).catch((error) => {
+        emailjsReady = null;
+        throw error;
+      });
+
       return emailjsReady;
     }
 
-    window.addEventListener("load", function () {
-      loadEmailJS().catch(() => { });
+    async function sendContactMessage(formData) {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject || "Portfolio Contact",
+        message: formData.message,
+        time: new Date().toLocaleString(),
+      };
 
-      document
-        .getElementById("contactForm")
-        .addEventListener("submit", async function (e) {
-          e.preventDefault();
-          const btn = document.getElementById("form-btn");
-          const status = document.getElementById("form-status");
-          const nameInput = document.getElementById("form-name");
-          const emailInput = document.getElementById("form-email");
-          const messageInput = document.getElementById("form-message");
-          const hpInput = document.getElementById("form-hp");
+      // EmailJS is primary. A definitive 4xx response permits a fallback;
+      // network failures, timeouts, and 5xx responses have ambiguous outcomes.
+      let emailjsClient = null;
+      try {
+        emailjsClient = await loadEmailJS();
+      } catch (loadError) {
+        console.warn("EmailJS could not be loaded; using Formspree before any EmailJS send.", loadError);
+      }
 
-          // Bot honeypot trap: silently fake success without dispatch
-          if (hpInput && hpInput.value.trim()) {
-            btn.disabled = true;
-            btn.textContent = "Sending...";
-            setTimeout(() => {
-              status.innerHTML = '<div class="form-success-badge"><span>✓</span> Message submitted. You can also reach me directly by email.</div>';
-              if (window.playAudioCue) playAudioCue('chime');
-              this.reset();
-              btn.disabled = false;
-              btn.textContent = "Send Message →";
-            }, 600);
-            return;
+      if (emailjsClient) {
+        try {
+          await withContactDeliveryTimeout(
+            emailjsClient.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload),
+            CONTACT_DELIVERY_TIMEOUT_MS,
+            "EmailJS"
+          );
+          return "EmailJS";
+        } catch (emailjsError) {
+          const statusCode = Number(emailjsError && emailjsError.status);
+          if (Number.isInteger(statusCode) && statusCode >= 400 && statusCode < 500) {
+            console.warn("EmailJS rejected the message; trying Formspree.", emailjsError);
+          } else {
+            emailjsError.deliveryUncertain = true;
+            throw emailjsError;
           }
+        }
+      }
 
-          if (!emailInput.checkValidity()) {
-            status.textContent = "Please enter a valid email address.";
-            status.style.color = "var(--accent)";
-            emailInput.focus();
-            if (window.playAudioCue) playAudioCue('error');
-            return;
-          }
-          if (!nameInput.value.trim()) {
-            status.textContent = "Please enter your name.";
-            status.style.color = "var(--accent)";
-            nameInput.focus();
-            if (window.playAudioCue) playAudioCue('error');
-            return;
-          }
-          if (!messageInput.value.trim()) {
-            status.textContent = "Please enter a message.";
-            status.style.color = "var(--accent)";
-            messageInput.focus();
-            if (window.playAudioCue) playAudioCue('error');
-            return;
-          }
+      // Never fail over after an ambiguous EmailJS send: doing so can duplicate
+      // a message that the provider accepted but whose acknowledgement was lost.
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const formspreeRequest = fetch("https://formspree.io/f/" + FORMSPREE_ID, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify(payload),
+        ...(controller ? { signal: controller.signal } : {}),
+      });
 
-          const formData = {
-            name: nameInput.value,
-            email: emailInput.value,
-            subject: document.getElementById("form-subject").value || "Portfolio Contact",
-            message: messageInput.value,
-          };
-          btn.disabled = true;
-          btn.textContent = "Sending...";
-          status.textContent = "";
+      let response;
+      try {
+        response = await withContactDeliveryTimeout(
+          formspreeRequest,
+          CONTACT_DELIVERY_TIMEOUT_MS,
+          "Formspree",
+          () => { if (controller) controller.abort(); }
+        );
+      } catch (formspreeError) {
+        formspreeError.deliveryUncertain = true;
+        throw formspreeError;
+      }
 
-          // If device is offline, save to local queue for auto-dispatch when reconnected
-          if (!navigator.onLine) {
-            if (window.queueOfflineContactMessage) {
-              queueOfflineContactMessage(formData);
-            }
-            status.innerHTML = '<div class="form-success-badge" style="background:var(--accent-a12);border-color:var(--accent);color:var(--accent);"><span>⏳</span> You are currently offline. Message saved and will auto-send when connection is restored!</div>';
-            if (window.playAudioCue) playAudioCue('click');
-            this.reset();
-            btn.disabled = false;
-            btn.textContent = "Send Message →";
-            return;
-          }
+      if (!response.ok) {
+        const error = new Error("Formspree returned HTTP " + response.status + ".");
+        error.deliveryUncertain = response.status >= 500;
+        throw error;
+      }
 
-          // 1. Primary: Headless Google Forms (Zero-Quota Drive Ledger + Apps Script Trigger)
-          try {
-            const gf = (typeof SITE !== 'undefined' && SITE.googleForm) ? SITE.googleForm : null;
-            if (gf && gf.enabled && gf.actionUrl) {
-              const gfData = new FormData();
-              gfData.append(gf.entries.name, formData.name);
-              gfData.append(gf.entries.email, formData.email);
-              gfData.append(gf.entries.subject, formData.subject);
-              gfData.append(gf.entries.message, formData.message);
+      return "Formspree";
+    }
 
-              await fetch(gf.actionUrl, {
-                method: "POST",
-                mode: "no-cors",
-                body: gfData,
-              });
+    // The outbox is contact-page scoped. This avoids changing the shared site
+    // bootloader and keeps retries tied to the page that owns the delivery UI.
+    window.deliverContactMessage = sendContactMessage;
 
-              status.innerHTML = '<div class="form-success-badge"><span>✓</span> Message submitted. You can also reach me directly by email.</div>';
-              if (window.playAudioCue) playAudioCue('chime');
-              if (window.gtag) {
-                gtag("event", "form_submit", {
-                  event_category: "engagement",
-                  event_label: "Contact form — Google Forms",
-                });
-              }
-              this.reset();
-              btn.disabled = false;
-              btn.textContent = "Send Message →";
-              return;
-            }
-          } catch (err) {
-            console.warn("Google Forms failed, trying EmailJS...", err);
-          }
+    /* CONTACT_QUEUE_TESTABLE_BEGIN */
+    const CONTACT_QUEUE_STORAGE_KEY = "adt_queued_contact_submissions";
+    const CONTACT_QUEUE_LOCK_NAME = "adt-contact-submission-queue";
+    const CONTACT_QUEUE_TIMEOUT_MS = 20000;
 
-          // 2. Secondary fallback: EmailJS
-          try {
-            await loadEmailJS();
-            await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-              name: formData.name,
-              email: formData.email,
-              subject: formData.subject,
-              message: formData.message,
-              time: new Date().toLocaleString(),
-            });
-            status.innerHTML = '<div class="form-success-badge"><span>✓</span> Message submitted. You can also reach me directly by email.</div>';
-            if (window.playAudioCue) playAudioCue('chime');
-            if (window.gtag) {
-              gtag("event", "form_submit", {
-                event_category: "engagement",
-                event_label: "Contact form — EmailJS",
-              });
-            }
-            this.reset();
-            btn.disabled = false;
-            btn.textContent = "Send Message →";
-            return;
-          } catch (err) {
-            console.warn("EmailJS failed, trying Formspree...", err);
-          }
+    function createContactQueueId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "contact-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    }
 
-          // 3. Tertiary fallback: Formspree
-          try {
-            const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify(formData),
-            });
-            if (res.ok) {
-              status.innerHTML = '<div class="form-success-badge"><span>✓</span> Message submitted. You can also reach me directly by email.</div>';
-              if (window.playAudioCue) playAudioCue('chime');
-              if (window.gtag) {
-                gtag("event", "form_submit", {
-                  event_category: "engagement",
-                  event_label: "Contact form — Formspree",
-                });
-              }
-              this.reset();
-              btn.disabled = false;
-              btn.textContent = "Send Message →";
-              return;
-            }
-            throw new Error("Formspree failed");
-          } catch (err) {
-            console.warn("Formspree failed...", err);
-          }
+    function readContactQueue() {
+      const raw = localStorage.getItem(CONTACT_QUEUE_STORAGE_KEY);
+      if (!raw) return [];
+      const queue = JSON.parse(raw);
+      if (!Array.isArray(queue)) throw new Error("Stored contact queue is not an array.");
+      if (!queue.every((entry) =>
+        entry && typeof entry === "object" && !Array.isArray(entry) &&
+        typeof entry.name === "string" &&
+        typeof entry.email === "string" &&
+        typeof entry.message === "string"
+      )) {
+        throw new Error("Stored contact queue contains an invalid record.");
+      }
+      return queue;
+    }
 
-          // 4. Last resort: mailto
-          const mailto = `mailto:aaradhyadevtmr@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent("From: " + formData.name + " (" + formData.email + ")\n\n" + formData.message)}`;
-          window.location.href = mailto;
-          status.textContent = "Opening your mail client as fallback...";
-          status.style.color = "var(--accent)";
-          btn.disabled = false;
-          btn.textContent = "Send Message →";
+    function writeContactQueue(queue) {
+      localStorage.setItem(CONTACT_QUEUE_STORAGE_KEY, JSON.stringify(queue));
+    }
+
+    function normalizeContactQueue(queue) {
+      let changed = false;
+      const normalized = queue.map((entry) => {
+        let status = entry._queueStatus || "pending";
+        // A previous page may have closed during transmission. Never resend it
+        // automatically because the provider may already have accepted it.
+        if (status === "sending") status = "uncertain";
+        if (!["pending", "uncertain", "failed"].includes(status)) status = "uncertain";
+
+        const normalizedEntry = {
+          ...entry,
+          _queueId: entry._queueId || createContactQueueId(),
+          _queuedAt: entry._queuedAt || new Date().toISOString(),
+          _queueStatus: status,
+        };
+        if (
+          normalizedEntry._queueId !== entry._queueId ||
+          normalizedEntry._queuedAt !== entry._queuedAt ||
+          normalizedEntry._queueStatus !== entry._queueStatus
+        ) changed = true;
+        return normalizedEntry;
+      });
+      return { queue: normalized, changed };
+    }
+
+    function updateContactQueueEntry(queueId, changes) {
+      const queue = readContactQueue();
+      const index = queue.findIndex((entry) => entry._queueId === queueId);
+      if (index < 0) return false;
+      queue[index] = { ...queue[index], ...changes };
+      writeContactQueue(queue);
+      return true;
+    }
+
+    function getContactQueueCounts(queue) {
+      return {
+        delivered: 0,
+        uncertain: queue.filter((entry) =>
+          entry._queueStatus === "uncertain" || entry._queueStatus === "sending"
+        ).length,
+        failed: queue.filter((entry) => entry._queueStatus === "failed").length,
+        pending: queue.filter((entry) => entry._queueStatus === "pending").length,
+      };
+    }
+
+    async function processContactQueue() {
+      const queue = readContactQueue();
+      const normalized = normalizeContactQueue(queue);
+      if (normalized.changed) writeContactQueue(normalized.queue);
+
+      let delivered = 0;
+
+      for (const entry of normalized.queue) {
+        if (!navigator.onLine) break;
+        if (entry._queueStatus !== "pending") continue;
+
+        // Persist "sending" before network I/O. If storage cannot record this
+        // transition, do not send: otherwise a later retry could duplicate it.
+        const markedSending = updateContactQueueEntry(entry._queueId, {
+          _queueStatus: "sending",
+          _attemptedAt: new Date().toISOString(),
         });
+        if (!markedSending) continue;
+
+        try {
+          if (typeof window.deliverContactMessage !== "function") {
+            throw new Error("Contact delivery is unavailable on this page.");
+          }
+          await withContactDeliveryTimeout(
+            window.deliverContactMessage(entry),
+            CONTACT_QUEUE_TIMEOUT_MS,
+            "Contact queue delivery"
+          );
+        } catch (deliveryError) {
+          const nextStatus = deliveryError && deliveryError.deliveryUncertain
+            ? "uncertain"
+            : "failed";
+          try {
+            updateContactQueueEntry(entry._queueId, {
+              _queueStatus: nextStatus,
+              _queueError: String(deliveryError && deliveryError.message || "Delivery failed").slice(0, 240),
+            });
+          } catch (storageError) {
+            console.warn("Could not persist contact delivery state; the sending record will not be retried.", storageError);
+          }
+          break;
+        }
+
+        // Remove only an acknowledged record. If this write fails, its persisted
+        // "sending" state is recovered as "uncertain" on the next page visit.
+        try {
+          const latestQueue = readContactQueue();
+          const remaining = latestQueue.filter((candidate) => candidate._queueId !== entry._queueId);
+          if (remaining.length === latestQueue.length) {
+            throw new Error("Acknowledged contact queue entry was not found.");
+          }
+          writeContactQueue(remaining);
+          delivered += 1;
+        } catch (storageError) {
+          console.warn("A contact message was delivered but its queue record could not be cleared.", storageError);
+          break;
+        }
+      }
+
+      const finalQueue = readContactQueue();
+      return {
+        delivered,
+        uncertain: finalQueue.filter((entry) =>
+          entry._queueStatus === "uncertain" || entry._queueStatus === "sending"
+        ).length,
+        failed: finalQueue.filter((entry) => entry._queueStatus === "failed").length,
+        pending: finalQueue.filter((entry) => entry._queueStatus === "pending").length,
+      };
+    }
+
+    function syncQueuedContactMessages() {
+      if (!navigator.onLine) {
+        return Promise.resolve({ delivered: 0, uncertain: 0, failed: 0, pending: 0 });
+      }
+      if (window.__adtContactQueueSync) return window.__adtContactQueueSync;
+
+      let operation;
+      operation = (async () => {
+        try {
+          const run = () => processContactQueue();
+          if (navigator.locks && typeof navigator.locks.request === "function") {
+            return await navigator.locks.request(CONTACT_QUEUE_LOCK_NAME, { mode: "exclusive" }, run);
+          }
+          return await run();
+        } catch (error) {
+          console.warn("Contact queue synchronization failed.", error);
+          return { delivered: 0, uncertain: 0, failed: 0, pending: 0, error: String(error && error.message || error) };
+        } finally {
+          if (window.__adtContactQueueSync === operation) {
+            window.__adtContactQueueSync = null;
+          }
+        }
+      })();
+
+      window.__adtContactQueueSync = operation;
+      return operation;
+    }
+
+    function queueOfflineContactMessage(formData) {
+      try {
+        if (navigator.onLine) return false;
+        const queue = readContactQueue();
+        const entry = {
+          ...formData,
+          _queueId: createContactQueueId(),
+          _queuedAt: new Date().toISOString(),
+          _queueStatus: "pending",
+        };
+        queue.push(entry);
+        writeContactQueue(queue);
+
+        // Confirm persistence before telling the visitor the message is saved.
+        const persisted = readContactQueue();
+        return persisted.some((item) => item._queueId === entry._queueId);
+      } catch (error) {
+        console.warn("Queue offline contact message:", error);
+        return false;
+      }
+    }
+
+    window.queueOfflineContactMessage = queueOfflineContactMessage;
+    window.syncQueuedContactMessages = syncQueuedContactMessages;
+
+    window.addEventListener("online", () => {
+      void syncQueuedContactMessages().then(renderContactQueueSummary);
+    });
+    /* CONTACT_QUEUE_TESTABLE_END */
+
+    function renderContactQueueSummary(summary) {
+      const status = document.getElementById("form-status");
+      if (!status || !summary) return;
+
+      if (summary.delivered > 0) {
+        const label = summary.delivered === 1 ? "message" : "messages";
+        status.textContent = summary.delivered + " queued contact " + label + " delivered.";
+        status.style.color = "var(--accent2)";
+      } else if (summary.uncertain > 0) {
+        const label = summary.uncertain === 1 ? "A queued message has" : "Queued messages have";
+        status.textContent = label + " an uncertain delivery status. They will not be sent again automatically to avoid duplicates.";
+        status.style.color = "var(--error)";
+      } else if (summary.failed > 0) {
+        status.textContent = "A queued message was rejected by the delivery provider. Submit a new message manually.";
+        status.style.color = "var(--error)";
+      }
+    }
+
+    function showManualEmailFallback(status, formData, message) {
+      const subject = encodeURIComponent(formData.subject || "Portfolio Contact");
+      const body = encodeURIComponent(
+        "From: " + formData.name + " (" + formData.email + ")\n\n" + formData.message
+      );
+      const link = document.createElement("a");
+      link.href = "mailto:aaradhyadevtmr@gmail.com?subject=" + subject + "&body=" + body;
+      link.textContent = "Send it by email";
+      status.textContent = message + " ";
+      status.appendChild(link);
+      status.style.color = "var(--error)";
+    }
+
+    window.addEventListener("load", function () {
+      const form = document.getElementById("contactForm");
+      if (!form) return;
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const button = document.getElementById("form-btn");
+        const status = document.getElementById("form-status");
+        const nameInput = document.getElementById("form-name");
+        const emailInput = document.getElementById("form-email");
+        const subjectInput = document.getElementById("form-subject");
+        const messageInput = document.getElementById("form-message");
+        const honeypot = document.getElementById("form-hp");
+
+        // Silently absorb bot submissions without sending or storing their content.
+        if (honeypot && honeypot.value.trim()) {
+          status.textContent = "Thank you for reaching out.";
+          form.reset();
+          return;
+        }
+
+        if (!emailInput.checkValidity()) {
+          status.textContent = "Please enter a valid email address.";
+          status.style.color = "var(--error)";
+          emailInput.focus();
+          if (window.playAudioCue) playAudioCue("error");
+          return;
+        }
+
+        if (!nameInput.value.trim()) {
+          status.textContent = "Please enter your name.";
+          status.style.color = "var(--error)";
+          nameInput.focus();
+          if (window.playAudioCue) playAudioCue("error");
+          return;
+        }
+
+        if (!messageInput.value.trim()) {
+          status.textContent = "Please enter a message.";
+          status.style.color = "var(--error)";
+          messageInput.focus();
+          if (window.playAudioCue) playAudioCue("error");
+          return;
+        }
+
+        const formData = {
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          subject: subjectInput.value.trim() || "Portfolio Contact",
+          message: messageInput.value.trim(),
+        };
+
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        button.textContent = "Sending...";
+        status.textContent = "";
+        status.style.color = "";
+
+        try {
+          // Save only when the browser is offline. Confirm the local write before
+          // telling the visitor that the message is queued.
+          if (!navigator.onLine) {
+            const saved = typeof window.queueOfflineContactMessage === "function" &&
+              window.queueOfflineContactMessage(formData);
+
+            if (!saved) {
+              throw new Error("This browser could not save the message locally.");
+            }
+
+            status.textContent =
+              "Saved on this device. It will retry when you return to this site while online.";
+            status.style.color = "var(--accent2)";
+            if (window.playAudioCue) playAudioCue("click");
+            form.reset();
+            return;
+          }
+
+          const provider = await sendContactMessage(formData);
+          status.textContent = "Message delivered. You can also reach me directly by email.";
+          status.style.color = "var(--accent2)";
+
+          if (window.playAudioCue) playAudioCue("chime");
+          if (window.gtag) {
+            gtag("event", "form_submit", {
+              event_category: "engagement",
+              event_label: "Contact form — " + provider,
+            });
+          }
+
+          form.reset();
+        } catch (error) {
+          console.warn("Contact form delivery could not be confirmed.", error);
+          showManualEmailFallback(
+            status,
+            formData,
+            error && error.deliveryUncertain
+              ? "The delivery status is uncertain. It may already have been received; avoid resubmitting to prevent duplicates, or"
+              : "The delivery provider rejected the message. Please try again or"
+          );
+          if (window.playAudioCue) playAudioCue("error");
+        } finally {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+          button.textContent = "Send Message →";
+        }
+      });
+
+      // Retry retained messages on this page after its delivery handler is ready.
+      void syncQueuedContactMessages().then(renderContactQueueSummary);
     });
   </script>
 </body>

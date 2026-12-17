@@ -261,7 +261,7 @@
   <main id="main-content">
     <header id="page-header">
       <h1 class="page-title">Privacy Policy</h1>
-      <div class="legal-updated">Last updated: August 16, 2026</div>
+      <div class="legal-updated">Last updated: December 17, 2026</div>
     </header>
 
     <section id="privacy" aria-label="Privacy Policy" class="legal-wrap">
@@ -319,8 +319,12 @@
         <h2>4. Contact form</h2>
         <p>
           The contact form on the <a href="contact.html">Connect</a> page sends your name, email address,
-          subject, and message so a reply can reach you. This is handled by one of the following, in order of
-          preference, depending on availability:
+          subject, and message so a reply can reach you. The browser first attempts delivery through EmailJS.
+          If EmailJS cannot be loaded before a request is sent, or explicitly rejects the message with a
+          client-error response, the page tries Formspree. A network failure, timeout, or server-error response
+          can leave delivery uncertain; in that case the page does not contact a second provider automatically,
+          because the first provider may already have accepted the message. The page explains the uncertainty
+          and offers a direct email link with a duplicate-delivery warning.
         </p>
         <table class="legal-table">
           <thead>
@@ -332,30 +336,26 @@
           </thead>
           <tbody>
             <tr>
-              <td>Google Forms &amp; Google Drive</td>
-              <td>Primary form submission receiver and secure spreadsheet ledger, protected under Google Cloud security</td>
-              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></td>
-            </tr>
-            <tr>
               <td>EmailJS</td>
-              <td>Fallback message delivery directly from your browser</td>
+              <td>Primary browser-based contact-message delivery provider</td>
               <td><a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></td>
             </tr>
             <tr>
               <td>Formspree</td>
-              <td>Fallback form-submission relay if Google Forms or EmailJS is unavailable</td>
+              <td>Fallback relay after EmailJS fails to load or definitively rejects the request</td>
               <td><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></td>
             </tr>
             <tr>
               <td>Your mail client</td>
-              <td>Final fallback — opens a pre-filled <code>mailto:</code> email in your default mail app</td>
+              <td>Manual fallback — opens a pre-filled <code>mailto:</code> draft only when you select the email link</td>
               <td>N/A — sent directly by you</td>
             </tr>
           </tbody>
         </table>
         <p>
-          Message content is used solely to respond to you and is not used for marketing or shared with any
-          other party.
+          The site owner uses contact submissions to respond to your inquiry, not for unsolicited marketing.
+          The message is transmitted to the delivery provider that accepts it; review the linked provider
+          policies for their handling and retention practices.
         </p>
 
         <h2>5. Analytics</h2>
@@ -372,16 +372,22 @@
         <p>
           This site does not set its own tracking cookies. Google Analytics may set cookies as described in
           its own policy above. The site itself uses your browser's <code>localStorage</code> — not
-          cookies — to remember your theme preference and, if you choose to sign in, your access tier. This
-          stays on your device and is never transmitted anywhere.
+          cookies — to remember your theme preference and, if you choose to sign in, your access tier. If you
+          submit the contact form while offline, it can also store your name, email address, subject, and
+          message locally so the site can retry delivery. Queued contact data remains on this device until a
+          provider confirms delivery or you clear the site's browser storage. The queue retries when the site
+          is open and the browser reports an online connection; it is not a background delivery service.
         </p>
 
         <h2>7. Data retention</h2>
         <p>
           Locally-stored session data (tier, passcode, and any Google profile fields) persists in your
           browser's <code>localStorage</code> until you log out or clear your browser's site data — it has no
-          separate expiry set by this site. Contact-form messages are retained only in the site owner's own
-          email inbox, for as long as any email is normally kept.
+          separate expiry set by this site. Contact-form messages queued while offline remain in browser
+          storage until delivery is confirmed or you clear that storage. Once delivered, the message is
+          received in the site owner's email inbox and may also be processed or retained by EmailJS or
+          Formspree under their respective policies. The site owner does not set a separate retention period
+          for messages in the email inbox.
         </p>
 
         <h2>8. Children's privacy</h2>
