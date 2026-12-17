@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.32",
+    version: "v60.33",
     date: "2026-12-17",
     sha: "54b56ac5e234de1af6749af04d5806a2b51b14cb",
     title: "Improve mobile Home LCP and stabilize Projects and Lab (#125)",
