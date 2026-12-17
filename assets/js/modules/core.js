@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.26)
+   MODULE: core.js — aaradhyadt.github.io (v60.27)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
