@@ -12,7 +12,6 @@ Handled primarily by `initKeyNav()` in [ui.js](../assets/js/modules/ui.js) (supp
 | :--- | :--- | :--- |
 | `1` – `7` | Navigate to Home, Work, Background, Credentials, About, Build Log, Connect | `initKeyNav()` (`ui.js`) |
 | `0` | Toggle Dark / Light theme (250 ms debounce) | `initKeyNav()` → `toggleTheme()` |
-| `Alt+0` | Cycle color theme accent (250 ms debounce) | `initKeyNav()` → `cycleAccent()` |
 | `?` or `Shift+/` | Open / close Keyboard Shortcuts HUD (`#shortcutsModal`) | `toggleShortcutsModal()` (`shortcuts.js`) |
 | `/` or `Ctrl+K` | Open Command Palette (`#cmdk`) | `cmdk.js` |
 | `` ` `` | Toggle hero date B.S. / A.D. (`index.html` only) | `toggleStatusDate()` (`ui.js`) |

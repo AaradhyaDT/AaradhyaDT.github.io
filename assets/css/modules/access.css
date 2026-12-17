@@ -220,13 +220,13 @@ html[data-theme="light"] .master-diag-status {
   height: 7px;
   border-radius: 50%;
   background: var(--accent2);
-  box-shadow: 0 0 8px var(--accent2);
+  box-shadow: 0 0 8px var(--accent2); /* design-ok: state glow (hover, focus, active, live or progress) */
   flex-shrink: 0;
 }
 
 html[data-theme="light"] .master-diag-dot {
   background: var(--accent2);
-  box-shadow: 0 0 6px var(--accent-a35);
+  box-shadow: 0 0 6px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 .master-diag-val {
@@ -255,10 +255,10 @@ html[data-theme="light"] .master-diag-dot {
   min-height: 36px;
   padding: 0;
   margin: 0;
-  border-radius: 50%;
+  border-radius: 2px;
   font-family: var(--mono);
-  color: var(--heading);
-  background: var(--bg2);
+  color: var(--muted);
+  background: transparent;
   border: 1px solid var(--line);
   cursor: pointer;
   box-sizing: border-box;
@@ -278,7 +278,7 @@ html[data-theme="light"] .master-diag-dot {
 
 .nav-access-btn:hover {
   border-color: var(--accent);
-  box-shadow: 0 0 12px var(--accent-a20);
+  box-shadow: 0 0 12px var(--accent-a20); /* design-ok: state glow (hover, focus, active, live or progress) */
   color: var(--accent);
 }
 
@@ -308,7 +308,7 @@ html[data-theme="light"] .nav-access-btn.tier-vip {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-a12);
-  box-shadow: 0 0 12px var(--accent-a35);
+  box-shadow: 0 0 12px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
   font-weight: 500;
 }
 
@@ -316,7 +316,7 @@ html[data-theme="light"] .nav-access-btn.tier-master {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-a12);
-  box-shadow: 0 0 10px var(--accent-a20);
+  box-shadow: 0 0 10px var(--accent-a20); /* design-ok: state glow (hover, focus, active, live or progress) */
   font-weight: 500;
 }
 
@@ -350,14 +350,12 @@ html[data-theme="light"] .tier-badge-vip {
   background: var(--accent-a12);
   color: var(--accent);
   border: 1px solid var(--accent-a40);
-  box-shadow: 0 0 8px var(--accent-a20);
 }
 
 html[data-theme="light"] .tier-badge-master {
   background: var(--accent-a12);
   color: var(--accent);
   border-color: var(--accent-a40);
-  box-shadow: 0 0 8px var(--accent-a12);
 }
 
 /* ── Access Control Modal ──────────────────────────────────────── */
@@ -709,7 +707,6 @@ html[data-theme="light"] .gated-overlay {
   padding: 0.5rem;
   border-radius: 50%;
   border: 1px solid var(--line);
-  box-shadow: 0 0 15px var(--accent-a20);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -788,13 +785,13 @@ html[data-theme="light"] .gated-overlay {
   border-radius: 30px;
   font-size: 0.7rem;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 12px var(--accent-a20);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   transition: all 0.25s ease;
 }
 
 .master-toggle-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-a35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 .master-toggle-btn svg {
@@ -928,6 +925,7 @@ html[data-theme="light"] .gated-overlay {
 }
 
 .nav-access-btn.has-avatar {
+  border-radius: 50%;
   padding: 0;
   overflow: hidden;
 }

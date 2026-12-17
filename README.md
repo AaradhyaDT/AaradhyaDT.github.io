@@ -3,7 +3,7 @@
 [![Deploy Pages](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/deploy-pages.yml)
 [![Verification Suite](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/verify.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/verify.yml)
 [![Lighthouse Audit](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/lighthouse-audit.yml/badge.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io/actions/workflows/lighthouse-audit.yml)
-[![Version](https://img.shields.io/badge/version-v60.19-blue.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io)
+[![Version](https://img.shields.io/badge/version-v60.23-blue.svg)](https://github.com/AaradhyaDT/AaradhyaDT.github.io)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Zero-Framework](https://img.shields.io/badge/framework-vanilla%20HTML%2FCSS%2FJS-orange.svg)](https://aaradhyadt.github.io)
 
@@ -46,7 +46,7 @@ agent entrypoints.
 │   ├── terms.html              # Terms of service and usage terms
 │   ├── 404.html                # Custom styled Not-Found page (excluded from sitemap, marked noindex)
 │   ├── site.webmanifest        # Progressive Web App manifest metadata (standalone app, dark theme tokens)
-│   ├── sw.js                   # PWA Service Worker (v60.19 cache-first static assets & network-first HTML)
+│   ├── sw.js                   # PWA Service Worker (v60.23 cache-first static assets & network-first HTML)
 │   └── google3e772e11a3eb8313.html # Google Search Console site ownership verification file
 │
 ├── Assets (`assets/`)
@@ -182,7 +182,6 @@ Located directly on the Home page (`index.html`), the **Interactive Dev Terminal
 - `whatsnew`: Triggers the **What's New** major releases modal (`Shift+N`).
 - `healthcheck`: Runs **client-side site diagnostics** (modules, SW, version, timing, nav links).
 - `theme`: Toggles site light/dark color scheme (`0`).
-- `accent [theme]`: Easter egg color theme switcher (gold, emerald, violet, cyan, ruby, prism).
 - `sound / audio`: Toggles UI micro-sound audio cues (`Shift+A`).
 - `tour`: Launches the interactive guided spotlight tour across the site (`Shift+T`).
 - `matrix`: Renders cybernetic digital rain animation stream.

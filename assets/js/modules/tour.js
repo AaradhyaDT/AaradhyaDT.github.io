@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: tour.js — aaradhyadt.github.io (v60.19)
+   MODULE: tour.js — aaradhyadt.github.io (v60.23)
    Cross-page spotlight tour with keyboard navigation.
    ============================================================ */
 
@@ -528,7 +528,7 @@ function promptGuidedTour() {
     banner.setAttribute('aria-label', 'Guided tour invitation');
     banner.innerHTML = `
       <div class="tour-prompt-content">
-        <span class="tour-prompt-icon">🗺️</span>
+        <span class="tour-prompt-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
         <div class="tour-prompt-text">
           <strong>New to ADT Portfolio?</strong>
           <span>Would you like a quick guided tour of the site?</span>

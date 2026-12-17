@@ -164,7 +164,7 @@ html:not([data-theme="light"]) body::before {
   position: absolute;
   transform: translate(-50%, -50%);
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
-  box-shadow: 0 0 8px var(--accent-a45);
+  box-shadow: 0 0 8px var(--accent-a45); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 .cursor-ring {
@@ -188,13 +188,12 @@ body:has(button:hover) .cursor-ring,
 body:has([role="button"]:hover) .cursor-ring,
 body:has(.proj-filter-btn:hover) .cursor-ring,
 body:has(.resume-role-btn:hover) .cursor-ring,
-body:has(.theme-toggle:hover) .cursor-ring,
-body:has(.color-picker-toggle:hover) .cursor-ring {
+body:has(.theme-toggle:hover) .cursor-ring {
   width: 48px;
   height: 48px;
   border-color: var(--accent);
   background-color: var(--accent-a07);
-  box-shadow: 0 0 16px var(--accent-a20);
+  box-shadow: 0 0 16px var(--accent-a20); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 body:active .cursor-ring {
@@ -239,7 +238,7 @@ body:active .cursor-dot {
   width: 100%;
   height: 3px;
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--glow-gold, #d4a85a));
-  box-shadow: 0 0 8px var(--accent), 0 0 14px var(--accent-a40);
+  box-shadow: 0 0 8px var(--accent), 0 0 14px var(--accent-a40); /* design-ok: state glow (hover, focus, active, live or progress) */
   z-index: 10000;
   pointer-events: none;
   transform: scaleX(0);
@@ -449,7 +448,6 @@ html[data-theme="light"] .section-num {
   background: var(--bg);
   position: relative;
   z-index: 1;
-  box-shadow: 0 0 6px var(--accent-a35);
   animation: divider-node-pulse 4s ease-in-out infinite;
   will-change: transform, opacity;
 }
@@ -605,7 +603,6 @@ html[data-theme="light"] .divider::after {
 
 html[data-theme="light"] .divider-node {
   border-color: var(--glow-gold);
-  box-shadow: 0 0 6px var(--glow-gold-a35);
 }
 
 

@@ -445,7 +445,7 @@ details.project-card {
   border-color: var(--accent);
   background: var(--accent-a12, rgba(212, 175, 55, 0.12));
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 12px var(--accent-a18, rgba(212, 175, 55, 0.18));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 12px var(--accent-a18, rgba(212, 175, 55, 0.18)); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 .keymap-modal-btn:active {

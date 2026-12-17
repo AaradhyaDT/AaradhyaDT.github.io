@@ -288,7 +288,6 @@ noscript > nav.scrolled .nav-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 10px var(--accent-a35);
   transition:
     background 0.25s,
     color 0.25s,
@@ -298,12 +297,6 @@ noscript > nav.scrolled .nav-links a {
 #nav.scrolled .nav-cta,
 noscript > nav.scrolled .nav-cta {
   padding: 0.5rem 1.15rem;
-}
-
-@media (hover: hover) and (min-width: 769px) {
-  .nav-cta {
-    animation: nav-cta-flicker 3.2s ease-in-out infinite;
-  }
 }
 
 .nav-cta::before {
@@ -321,7 +314,7 @@ noscript > nav.scrolled .nav-cta {
 .nav-cta:hover {
   background: var(--accent);
   color: var(--bg);
-  box-shadow: 0 0 14px var(--accent-a35);
+  box-shadow: 0 0 14px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
   animation-play-state: paused;
 }
 
@@ -330,26 +323,6 @@ noscript > nav.scrolled .nav-cta {
   color: var(--bg);
   animation: none;
   box-shadow: none;
-}
-
-@keyframes nav-cta-flicker {
-
-  0%,
-  76%,
-  100% {
-    border-color: var(--accent-a80);
-    box-shadow: 0 0 10px var(--accent-a35);
-  }
-
-  84% {
-    border-color: #f0fff4;
-    box-shadow: 0 0 18px 2px var(--accent-a45), 0 0 4px 1px rgba(255, 255, 255, .7);
-  }
-
-  92% {
-    border-color: var(--accent);
-    box-shadow: 0 0 10px 1px var(--accent-a35);
-  }
 }
 
 .nav-cta.active::before {
@@ -619,26 +592,12 @@ footer {
   padding: calc(var(--nav-h) + 3rem) 3rem 2rem;
 }
 
-.page-eyebrow {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
-}
-
 .page-title {
   font-family: var(--serif);
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   font-weight: 300;
   color: var(--heading);
   line-height: 1.1;
-}
-
-.page-title em {
-  font-style: italic;
-  color: var(--accent);
 }
 
 .page-sub {
@@ -710,7 +669,7 @@ html[data-theme="light"] #quick-nav::before {
 .quick-nav-card:hover {
   border-color: var(--accent-a45);
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .3), 0 0 16px var(--accent-a35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .3), 0 0 16px var(--accent-a35); /* design-ok: state glow (hover, focus, active, live or progress) */
 }
 
 .quick-nav-card:focus-visible {
@@ -959,7 +918,6 @@ html[data-theme="light"] #quick-nav::before {
   #nav .theme-toggle,
   #nav .nav-search-btn,
   #nav .nav-access-btn,
-  #nav .color-picker-toggle,
   #nav .nav-hamburger {
     width: 44px;
     height: 44px;
@@ -987,18 +945,6 @@ html[data-theme="light"] #quick-nav::before {
 
   .nav-right {
     gap: 0.3rem;
-  }
-
-  #nav .theme-toggle,
-  #nav .nav-search-btn,
-  #nav .nav-access-btn,
-  #nav .color-picker-toggle,
-  #nav .nav-hamburger {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
-    padding: 0;
   }
 
   #quick-nav {
@@ -1056,17 +1002,6 @@ html[data-theme="light"] #quick-nav::before {
 
   .nav-right {
     gap: 0.2rem;
-  }
-
-  #nav .theme-toggle,
-  #nav .nav-search-btn,
-  #nav .nav-access-btn,
-  #nav .color-picker-toggle,
-  #nav .nav-hamburger {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    min-height: 30px;
   }
 
   #quick-nav {
