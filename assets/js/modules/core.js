@@ -480,9 +480,19 @@ function initHamburger() {
   }
 
   drawer.inert = true;
-  window.matchMedia('(max-width: 900px)').addEventListener('change', event => {
-    if (!event.matches && drawer.classList.contains('open')) setOpen(false);
-  });
+  // Keep the floating sound control off small screens without losing its state.
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const sound = document.getElementById('audioToggle');
+  const slot = document.createComment('sound control');
+  if (sound) sound.before(slot);
+  function syncMenu() {
+    if (!mobile.matches && drawer.classList.contains('open')) setOpen(false);
+    if (!sound) return;
+    if (mobile.matches) drawer.append(sound);
+    else slot.after(sound);
+  }
+  syncMenu();
+  mobile.addEventListener('change', syncMenu);
 
   hamburger.addEventListener('click', () => {
     setOpen(!drawer.classList.contains('open'));

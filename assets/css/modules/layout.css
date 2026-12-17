@@ -858,7 +858,7 @@ html[data-theme="light"] #quick-nav::before {
     flex-shrink: 0;
   }
 
-  body:has(.nav-drawer.open) :is(.back-top, .scroll-pct) {
+  body:has(.nav-drawer.open) :is(#backTop, .scroll-pct) {
     visibility: hidden;
   }
 
@@ -903,7 +903,27 @@ html[data-theme="light"] #quick-nav::before {
   }
 
   #nav .nav-right { gap: 0; }
+}
 
+@media (max-width: 900px) {
+  #nav .nav-logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-drawer { gap: 0.25rem; }
+  #backTop { width: 44px; height: 44px; }
+  .nav-drawer .audio-toggle {
+    position: static;
+    width: auto;
+    min-height: 44px;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+  .nav-drawer .audio-toggle::after { content: "Sound effects"; }
+  #drawerAccessBtn { min-height: 44px; }
+  .nav-drawer a { min-height: 44px; padding-block: 0.75rem; }
+  #nav :focus-visible, .nav-drawer a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   #nav .theme-toggle,
   #nav .nav-search-btn,
   #nav .nav-access-btn,

@@ -1032,6 +1032,12 @@ html[data-theme="light"] .stats-legend-item:hover {
   }
 }
 .svg-badge-anchor { pointer-events: auto; }
+/* A 54-unit disc stays above 44px even on a 320px phone. */
+.affiliation-target { display: none; }
+@media (max-width: 900px) {
+  .hero-star-stage.is-expanded .affiliation-target,
+  .hero-star-stage:focus-within:not(.is-collapsed) .affiliation-target { display: inline; }
+}
 .svg-badge-anchor:focus-visible .svg-badge-bezel {
   stroke: var(--heading);
   stroke-width: 3;
@@ -1266,22 +1272,47 @@ html[data-theme="light"] .stats-legend-item:hover {
 }
 .work-card-link--muted:hover { color: var(--text); }
 @media (min-width: 601px) and (max-width: 1024px) {
-  #hero .desktop-intro { display: none; }
-  #hero .tablet-intro { display: block; font-size: 1.05rem; line-height: 1.65; }
   #hero .hero-content-row { gap: 1.5rem; }
   #hero .hero-actions a { min-height: 44px; }
 }
 @media (max-width: 600px) {
-  #hero .desktop-intro { display: none; }
-  #hero .mobile-intro { display: block; font-size: 1rem; line-height: 1.65; }
-  #hero .hero-left { display: flex; flex-direction: column; }
-  #hero .hero-actions { order: 1; margin-top: 1rem; gap: 0.65rem; }
-  #hero .hero-pills { order: 2; margin-top: 1.25rem; gap: 0.5rem; }
-  #hero .hero-caption { order: 3; }
-  #hero .hero-tag { white-space: normal; flex-wrap: wrap; }
-  #hero .hero-actions a { min-height: 44px; display: inline-flex; align-items: center; }
-  #hero .mobile-intro a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+  #hero { padding-top: calc(var(--nav-h, 76px) + 1.5rem); min-height: auto; }
+  #hero .desktop-intro, #hero .hero-tag, #hero .btn-primary::after { display: none; }
+  #hero .mobile-intro { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.6; }
+  .mobile-intro a { position: relative; white-space: nowrap; color: var(--accent); text-underline-offset: 0.2em; }
+  .mobile-intro a::after { content: ""; position: absolute; inset: -0.8rem 0; }
+  #hero .hero-name { font-size: clamp(2.3rem, 10.6vw, 3.4rem); line-height: 1.1; }
+  #hero .hero-left > *, #hero .hero-right { animation: none; opacity: 1; }
+  #hero .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1rem;
+    gap: 0.75rem 0.5rem;
+  }
+  #hero .hero-actions > :first-child, #hero .hero-right { grid-column: 1 / -1; }
+  #hero .hero-right { order: 0; }
+  #hero .hero-actions .magnetic-wrap { margin: 0; padding: 0; width: 100%; }
+  #hero .magnetic-wrap a {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 46px;
+    padding-inline: 0.4rem;
+  }
+  #hero .hero-right::before, #hero .status-card::before { display: none; }
+  #hero .status-card { padding: 0; background: transparent; border: 0; box-shadow: none; }
+  #hero .hero-star-stage { width: min(82vw, 310px); margin-bottom: 0; }
+  #hero .hero-affiliation-caption { margin: 0; padding: 0; border: 0; }
+  #hero .hero-affiliation-detail { margin-top: 0.5rem; min-height: 3.2em; font-size: 1rem; }
+  #hero .hero-pills { margin-top: 1.25rem; gap: 0.5rem; }
+  #hero .hero-caption { white-space: normal; color: var(--muted); }
+  #work .work-card-desc { font-size: 1rem; line-height: 1.6; }
+  #work .work-tab, #work .work-card-link { min-height: 44px; opacity: 1; }
+  #work .work-card-link { display: inline-flex; align-items: center; }
+  #quick-nav .quick-nav-desc { font-size: 1rem; line-height: 1.6; }
+  #quick-nav .quick-nav-card { padding: 1rem; }
   #stats .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #stats .stat-label { font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; }
   #stats .stat-cell { padding: 1rem 0.5rem; border-right: 0; }
   #stats .stat-cell:nth-child(odd) { border-right: 1px solid var(--line); }
   #stats .stat-cell:nth-last-child(-n+2) { border-bottom: 0; }

@@ -396,6 +396,9 @@
 
 
 
+  <!-- On phones the portrait is visible above the fold. -->
+  <link rel="preload" href="assets/images/photo.webp" as="image" media="(max-width: 600px)" fetchpriority="high" />
+
   <!-- Resource preloads -->
 
   <link rel="preload" href="assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -405,9 +408,9 @@
 
   <link rel="preload" href="assets/css/modules/base.css" as="style" />
 
-  <link rel="preload" href="assets/js/modules/core.js" as="script" />
+  <link rel="preload" href="assets/js/modules/core.js" as="script" media="(min-width: 601px)" />
 
-  <link rel="preload" href="assets/js/modules/ui.js" as="script" />
+  <link rel="preload" href="assets/js/modules/ui.js" as="script" media="(min-width: 601px)" />
 
   <link rel="preload" href="assets/js/script.js" as="script" />
 
@@ -525,7 +528,10 @@
 
           <h1 class="hero-name">Aaradhya Dev<br />Tamrakar</h1>
 
-          <p class="hero-desc">I build ML evaluation pipelines and AI tooling. BiasAperture, my fairness audit for vision models, covers 126 demographic bins. Open to AI/ML engineering roles. <a href="about.html">Full profile &rarr;</a></p>
+          <p class="hero-desc desktop-intro">I build ML evaluation pipelines and AI tooling. BiasAperture, my fairness audit for vision models, covers 126 demographic bins. Open to AI/ML engineering roles. <a href="about.html">Full profile &rarr;</a></p>
+
+          <p class="hero-desc mobile-intro">I build ML evaluation pipelines and AI tooling.
+            <a href="projects.html#p-025">BiasAperture</a> audits vision models across 126 demographic bins.</p>
 
           <div class="hero-pills" aria-label="Core focus areas">
             <span class="hero-pill">Model Evaluation</span>
@@ -665,6 +671,27 @@
 
       </div>
 
+    <script>
+      // Keep reading and tab order aligned before first paint, including on rotation.
+      (() => {
+        const phone = matchMedia('(max-width: 600px)');
+        const row = document.querySelector('#hero .hero-content-row');
+        const portrait = row.querySelector('.hero-right');
+        const actions = row.querySelector('.hero-actions');
+        const pills = row.querySelector('.hero-pills');
+        function arrangeHero() {
+          if (phone.matches) {
+            pills.before(actions);
+            actions.firstElementChild.after(portrait);
+          } else {
+            row.append(portrait);
+            pills.parentElement.append(actions);
+          }
+        }
+        if (phone.matches) arrangeHero();
+        phone.addEventListener('change', arrangeHero);
+      })();
+    </script>
   </section>
 
 
