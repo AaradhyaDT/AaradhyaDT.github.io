@@ -1,6 +1,6 @@
 {
-  "sha": "54b56ac5e234de1af6749af04d5806a2b51b14cb",
-  "shortSha": "54b56ac",
-  "date": "2026-12-17T23:11:00+05:45",
-  "message": "Improve mobile Home LCP and stabilize Projects and Lab (#125)"
+  "sha": "c2c7d8456c453057b7d3d61acfe7ff1c7e4c674e",
+  "shortSha": "c2c7d84",
+  "date": "2026-12-17T23:17:17+05:45",
+  "message": "feat(home): animate Fleet-Orchestrator logo on hover (#126) (#127)"
 }
