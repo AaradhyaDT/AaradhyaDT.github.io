@@ -1,0 +1,242 @@
+/* ── Guided Site Tour (v37) ─────────────────────────────── */
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  pointer-events: none;
+}
+
+.tour-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tour-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tour-mask-svg {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.tour-mask-bg {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#tourHoleRect {
+  transition: x 0.3s cubic-bezier(0.16, 1, 0.3, 1), y 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tour-spotlight-frame {
+  position: fixed;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 20px var(--accent-a35), inset 0 0 10px var(--accent-a12); /* design-ok: state glow (hover, focus, active, live or progress) */
+  pointer-events: none;
+  z-index: 10011;
+  display: none;
+  transition: top 0.3s cubic-bezier(0.16, 1, 0.3, 1), left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Disable content-visibility containment during active tour so highlighted elements
+   and children are never trapped behind the tour scrim stacking context */
+body.tour-active .cv-auto,
+body.tour-active .content-visibility-auto,
+body.tour-active .cv-card {
+  content-visibility: visible !important;
+}
+
+.tour-highlight {
+  position: relative !important;
+  z-index: 10011 !important;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 8px !important;
+  border-radius: 10px !important;
+  transition: outline-color 0.2s ease;
+  pointer-events: auto !important;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 10012;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 340px;
+  padding: 1.4rem 1.5rem 1.5rem;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5), 0 0 2px 1px var(--accent-a12);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), top 0.3s ease, left 0.3s ease;
+}
+
+.tour-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.tour-progress {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.tour-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  line-height: 0;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.tour-close:hover,
+.tour-close:focus-visible {
+  color: var(--heading);
+  background: var(--accent-a07);
+}
+
+.tour-title {
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 0.4rem;
+  color: var(--heading);
+}
+
+.tour-body {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.tour-hint-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 1.15rem;
+  background: var(--accent-a07);
+  border: 1px solid var(--accent-a35);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.tour-hint-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.tour-hint-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text);
+}
+
+.tour-hint-line kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--bg2);
+  border: 1px solid var(--accent-a45);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  margin: 0 0.15rem;
+}
+
+.tour-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+.tour-btn-primary,
+.tour-btn-secondary {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+}
+
+.tour-btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+}
+
+.tour-btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.tour-btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.tour-btn-secondary:hover {
+  background: var(--accent-a07);
+}
+
+.tour-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-overlay,
+  .tour-card,
+  .tour-highlight {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .tour-card {
+    max-width: calc(100% - 2rem);
+    left: 1rem;
+    right: 1rem;
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+}
+

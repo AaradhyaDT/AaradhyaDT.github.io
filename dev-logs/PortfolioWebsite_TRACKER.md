@@ -1,8 +1,10 @@
-# Portfolio Website Tracker — v60.29
+# Portfolio Website Tracker — v60.30
 
 Last updated: _2026-12-17_
 
 
+
+- **Homepage and Lab (#120)** — Added Lab to the shared navbar, drawer and Explore cards. Moved the ADT collapse to transforms, self-hosted Latin fonts, split page styles, and deferred the graph, tour overlay and search data. In local Chrome at 4× CPU slowdown, six desktop transitions took 13 ms of layout work (previously 400 ms). Emulated mobile took 5 ms (previously 4 ms). Local Lighthouse reported 100 desktop and 99 mobile.
 
 - **Design-taste alignment (#104)**: Brought the site in line with the design-taste house look.
   - **Gold only**: Removed the six-preset accent picker (nav popover, `Alt+0`, cmdk entries, terminal `accent`/`color`). The code is archived verbatim in `dev-logs/ACCENT_PICKER_ARCHIVE.md` with restore steps. A stale `adt-accent` key is cleared on load. The terminal `brand` gallery still shows every crest.
@@ -922,7 +924,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.29`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.30`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 

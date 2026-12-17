@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: access.js — aaradhyadt.github.io (v60.29)
+   MODULE: access.js — aaradhyadt.github.io (v60.30)
    Access control, VIP gates, and Google OAuth integration.
    ============================================================ */
 
@@ -1037,9 +1037,12 @@ function renderMasterControlPanel() {
   if (masterGatedCount) masterGatedCount.textContent = gatedCount;
 
   const masterSearchCount = document.getElementById('masterSearchCount');
-  if (masterSearchCount && window.SEARCH_STATIC_INDEX) {
-    const total = (SEARCH_STATIC_INDEX.achievement || []).length + (SEARCH_STATIC_INDEX.project || []).length;
-    masterSearchCount.textContent = total;
+  if (masterSearchCount) {
+    loadSearchSnapshot().then(snapshot => {
+      masterSearchCount.textContent = snapshot
+        ? snapshot.achievement.length + snapshot.project.length
+        : 'Unavailable';
+    });
   }
 
   // Render Custom VIP Emails List

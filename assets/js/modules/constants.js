@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: constants.js — aaradhyadt.github.io (v60.29)
+   MODULE: constants.js — aaradhyadt.github.io (v60.30)
    Site constants, social links, icons, and configuration metadata.
    ============================================================ */
 
@@ -40,6 +40,7 @@ const SITE = {
     { label: 'Background', labelShort: 'Background', href: '/experience.html', key: '3' },
     { label: 'About', labelShort: 'About', href: '/about.html', key: '5' },
     { label: 'Build Log', labelShort: 'Log', href: '/journey.html', key: '6' },
+    { label: 'Lab', labelShort: 'Lab', href: '/lab.html' },
   ],
 };
 
@@ -86,6 +87,11 @@ const QUICK_NAV_PAGES = [
     file: 'journey.html', title: 'Build Log',
     desc: 'How this site was built — applied engineering skillset and architectural milestones behind each release.',
     cta: 'View Build Log',
+  },
+  {
+    file: 'lab.html', title: 'Lab',
+    desc: 'Explore the developer terminal, keyboard shortcuts, and site access tools.',
+    cta: 'Open Lab',
   },
 ];
 

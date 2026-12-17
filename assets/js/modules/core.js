@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.29)
+   MODULE: core.js — aaradhyadt.github.io (v60.30)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -11,7 +11,7 @@ function renderSiteNav() {
   const el = document.getElementById('siteNav');
   if (!el) return;
   const navLinks = SITE.navLinks
-    .map(link => `<li><a href="${link.href}" title="Press ${link.key}">${link.label}</a></li>`)
+    .map(link => `<li><a href="${link.href}"${link.key ? ' title="Press ' + link.key + '"' : ''}>${link.label}</a></li>`)
     .join('');
   const drawerLinks = SITE.navLinks
     .map(link => `<a href="${link.href}">${link.label}</a>`)
@@ -65,6 +65,22 @@ function renderSiteNav() {
         Access Control / Login
       </button>
     </div>`;
+
+  // Keep the expanded words in flow. Measure only when the font or viewport changes.
+  const brand = el.querySelector('.nav-brand-text');
+  const parts = brand.querySelectorAll('.nav-word, .nav-dot');
+  const observer = new ResizeObserver(() => {
+    const gapReduction = parseFloat(getComputedStyle(brand).fontSize) * 0.24;
+    let shift = 0;
+    const offsets = Array.from(parts, part => {
+      const offset = shift;
+      const rest = part.querySelector('.nav-rest');
+      if (rest) shift += rest.offsetWidth + gapReduction;
+      return offset;
+    });
+    parts.forEach((part, i) => part.style.setProperty('--adt-shift', -offsets[i] + 'px'));
+  });
+  observer.observe(brand);
 
   /* ── Homepage in-page smooth scroll for nav anchors ────── */
   if (location.pathname === '/' || location.pathname.endsWith('/index.html') || location.pathname.endsWith('index.html')) {
