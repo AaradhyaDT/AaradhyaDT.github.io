@@ -461,7 +461,9 @@ html[data-theme="light"] .tag {
 }
 
 @media (hover: hover) and (min-width: 769px) {
-  .card-gradient-border::before {
+  /* spin only while engaged: an idle custom-property loop repaints every frame */
+  .card-gradient-border:hover::before,
+  .card-gradient-border:focus-within::before {
     animation: rotateBorderAngle 7s linear infinite;
   }
 }
@@ -493,6 +495,10 @@ html[data-theme="light"] .tag {
   pointer-events: none;
   z-index: 20;
   opacity: 0.65;
+}
+
+.resume-modal-overlay.open .resume-modal-card::before,
+.shortcuts-modal-overlay.open .shortcuts-modal-card::before {
   animation: rotateBorderAngle 9s linear infinite;
 }
 
@@ -522,19 +528,6 @@ html[data-theme="light"] .shortcuts-modal-card::before {
 :hover > .svg-draw-path {
   stroke-dashoffset: 0;
 }
-
-.svg-flow-loop {
-  stroke-dasharray: 20, 10;
-  animation: svgFlowLoop 3s linear infinite;
-}
-
-@keyframes svgFlowLoop {
-  to {
-    stroke-dashoffset: -30;
-  }
-}
-
-
 
 /* ── Reading Time Badge & Filter Result Count (v38) ──────────────── */
 .reading-time-badge {

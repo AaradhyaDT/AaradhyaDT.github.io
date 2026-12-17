@@ -1,14 +1,16 @@
 /* ============================================================
-   MODULE: tour.js — aaradhyadt.github.io (v60.27)
+   MODULE: tour.js — aaradhyadt.github.io (v60.28)
    Cross-page spotlight tour with keyboard navigation.
    ============================================================ */
 
 /* ── Guided Site Tour data (v37) ─────────────────────────── */
 const TOUR_STEPS = {
   'index.html': [
-    { sel: '#hero', title: 'Welcome & Status', body: 'Welcome to ADT Portfolio — start here on any visit. Track real-time focus, role, and NPT clock in the live status widget.' },
+    { sel: '#hero', title: 'Welcome & Status', body: 'Welcome to ADT Portfolio — start here on any visit. See current focus, projects, and how to get in touch.' },
     { sel: '#stats', title: 'Impact & Metrics', body: 'Stat counters tracking 30+ built engineering projects, 4th-year BEI student status, and fellowship milestones.' },
     { sel: '#quick-nav', title: 'Quick Navigation', body: 'Explore hub to jump straight into Projects, Experience, Achievements, Journey, and About.' },
+  ],
+  'lab.html': [
     { sel: '#terminal-section', title: 'Dev Terminal', body: 'A live interactive command line — type "help" for a full command list, or try quick preset buttons like "skills", "projects", and "matrix".' },
     { sel: '#about-sign-in', title: 'Access Control', body: 'Optional browser-only Google Sign-In to unlock additional technical research notes and VIP specs.' },
     { sel: '#keymap', title: 'Keymap & Display Guide', body: 'Complete keyboard shortcuts (1-7, 0, Shift+N, Shift+T, /, Esc) and 400-nit OLED display calibration benchmarks.' },

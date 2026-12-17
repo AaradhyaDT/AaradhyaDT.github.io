@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: cmdk.js — aaradhyadt.github.io (v60.27)
+   MODULE: cmdk.js — aaradhyadt.github.io (v60.28)
    Command palette (Cmd+K) search and quick navigation.
    ============================================================ */
 
@@ -17,14 +17,15 @@ const CMDK_ENTRIES = [
   { title: 'Terms of Service', type: 'page', meta: 'Legal', href: '/terms.html', text: 'terms of service usage guidelines legal disclaimer copyright license' },
 
   // ── Page Locations / Sections ────────────────────────────
+  { title: 'Lab: Site Tools', type: 'page', meta: 'Page', href: '/lab.html', text: 'lab site tools dev terminal keymap shortcuts sign in access' },
   // Home Page Locations
   { title: 'Explore: Where to look next', type: 'section', meta: 'Home · Section', href: '/index.html#quick-nav', text: 'explore where to look next quick nav navigation site directory cards overview explore the site' },
-  { title: 'CLI: Interactive Dev Terminal', type: 'section', meta: 'Home · Section', href: '/index.html#terminal-section', text: 'cli terminal interactive dev terminal developer terminal adt-shell shell zsh bash console command prompt emulator commands' },
-  { title: 'Keymap & Display Guide', type: 'section', meta: 'Home · Section', href: '/index.html#keymap', text: 'keymap key map keyboard shortcuts hotkeys reference display guide oled 400 nits navigation controls shortcuts key bindings' },
+  { title: 'CLI: Interactive Dev Terminal', type: 'section', meta: 'Lab · Section', href: '/lab.html#terminal-section', text: 'cli terminal interactive dev terminal developer terminal adt-shell shell zsh bash console command prompt emulator commands' },
+  { title: 'Keymap & Display Guide', type: 'section', meta: 'Lab · Section', href: '/lab.html#keymap', text: 'keymap key map keyboard shortcuts hotkeys reference display guide oled 400 nits navigation controls shortcuts key bindings' },
   { title: 'At a Glance: Stats & Metrics', type: 'section', meta: 'Home · Section', href: '/index.html#stats', text: 'stats statistics at a glance metrics impact 39 achievements 30 projects key numbers highlights' },
-  { title: 'About Sign In with Google', type: 'section', meta: 'Home · Section', href: '/index.html#about-sign-in', text: 'access control sign in with google login level 1 authentication privacy client storage' },
-  { title: 'Additional Research Notes', type: 'section', meta: 'Home · Section', href: '/index.html#vip-exclusive', text: 'research notes specs shared access supplementary material' },
-  { title: 'Master Level: System Diagnostics & Console', type: 'section', meta: 'Home · Section', href: '/index.html#master-exclusive', text: 'master tier system diagnostics master console admin controls diagnostics health' },
+  { title: 'About Sign In with Google', type: 'section', meta: 'Lab · Section', href: '/lab.html#about-sign-in', text: 'access control sign in with google login level 1 authentication privacy client storage' },
+  { title: 'Additional Research Notes', type: 'section', meta: 'Lab · Section', href: '/lab.html#vip-exclusive', text: 'research notes specs shared access supplementary material' },
+  { title: 'Master Level: System Diagnostics & Console', type: 'section', meta: 'Lab · Section', href: '/lab.html#master-exclusive', text: 'master tier system diagnostics master console admin controls diagnostics health' },
 
   // About Page Locations
   { title: 'Capabilities in Context', type: 'section', meta: 'About · Section', href: '/about.html#skill-radar', text: 'capabilities project examples skills model evaluation embedded ai workflow infrastructure developer automation radar' },

@@ -66,26 +66,37 @@ noscript > nav {
   grid-template-columns: var(--nav-logo-slot) 1fr var(--nav-right-slot);
   column-gap: 1.5rem;
   align-items: center;
-  padding: max(1.75rem, env(safe-area-inset-top, 1.75rem)) max(2.5rem, env(safe-area-inset-right, 2.5rem)) 1.75rem max(3rem, env(safe-area-inset-left, 3rem));
-  border-bottom: 1px solid transparent;
-  transition:
-    padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    background 0.35s ease,
-    box-shadow 0.35s ease,
-    -webkit-backdrop-filter 0.35s ease,
-    backdrop-filter 0.35s ease;
+  --nav-shift: 0.9rem; /* resting offset, animated with transform instead of padding */
+  padding: max(0.85rem, env(safe-area-inset-top, 0.85rem)) max(2.5rem, env(safe-area-inset-right, 2.5rem)) 0.85rem max(3rem, env(safe-area-inset-left, 3rem));
+  transform: translate3d(0, var(--nav-shift), 0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#nav.scrolled,
-noscript > nav.scrolled {
-  padding-top: max(0.85rem, env(safe-area-inset-top, 0.85rem));
-  padding-bottom: 0.85rem;
-  border-color: var(--line);
+/* Backdrop lives on its own layer so scroll only fades opacity (no animated blur, shadow or padding). */
+#nav::before,
+noscript > nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-bottom: 1px solid var(--line);
   background: var(--nav-scrolled-bg);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   box-shadow: inset 0 -1px 0 0 var(--line), 0 4px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#nav.scrolled,
+noscript > nav.scrolled {
+  transform: translate3d(0, 0, 0);
+}
+
+#nav.scrolled::before,
+noscript > nav.scrolled::before {
+  opacity: 1;
 }
 
 .nav-logo {
@@ -101,21 +112,21 @@ noscript > nav.scrolled {
   width: var(--nav-logo-slot, 250px);
   min-width: var(--nav-logo-slot, 250px);
   justify-content: flex-start;
-  transition: font-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), gap 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  contain: layout style; /* brand-text width collapse cannot reflow the nav grid */
   white-space: nowrap;
 }
 
 #nav.scrolled .nav-logo,
 noscript > nav.scrolled .nav-logo {
-  font-size: 1.05rem;
-  gap: 0.35rem;
+  transform: scale(0.913);
 }
 
 .nav-brand-text {
   display: inline-flex;
   align-items: baseline;
   gap: 0.28em;
-  will-change: gap;
   transition: gap 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -146,7 +157,6 @@ noscript > nav.scrolled .nav-logo {
   vertical-align: baseline;
   transform: scaleX(1) translateX(0);
   transform-origin: left baseline;
-  will-change: max-width, opacity, transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transition:
@@ -192,6 +202,9 @@ noscript > nav.scrolled .nav-brand-text {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #nav,
+  #nav::before,
+  .nav-logo,
   .nav-rest,
   .nav-brand-text {
     transition: none !important;
@@ -229,18 +242,11 @@ noscript > nav.scrolled .nav-brand-text {
   transition:
     color 0.2s ease,
     background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.15s ease;
   padding: 0.5rem 0.85rem;
   display: inline-flex;
   align-items: center;
   min-height: 38px;
-}
-
-#nav.scrolled .nav-links a,
-noscript > nav.scrolled .nav-links a {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
 }
 
 .nav-links a:hover {
@@ -292,11 +298,6 @@ noscript > nav.scrolled .nav-links a {
     background 0.25s,
     color 0.25s,
     box-shadow 0.3s;
-}
-
-#nav.scrolled .nav-cta,
-noscript > nav.scrolled .nav-cta {
-  padding: 0.5rem 1.15rem;
 }
 
 .nav-cta::before {
@@ -804,29 +805,17 @@ html[data-theme="light"] #quick-nav::before {
 @media (max-width: 900px) {
   #nav,
   noscript > nav {
-    padding: max(1.25rem, env(safe-area-inset-top, 1.25rem)) max(1.25rem, env(safe-area-inset-right, 1.25rem)) 1.25rem max(1.25rem, env(safe-area-inset-left, 1.25rem));
+    --nav-shift: 0.55rem;
+    padding: max(0.7rem, env(safe-area-inset-top, 0.7rem)) max(1.25rem, env(safe-area-inset-right, 1.25rem)) 0.7rem max(1.25rem, env(safe-area-inset-left, 1.25rem));
     display: flex;
     justify-content: space-between;
     align-items: center;
     grid-template-columns: none;
-    transition:
-      padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.35s ease,
-      background 0.35s ease,
-      box-shadow 0.35s ease,
-      -webkit-backdrop-filter 0.35s ease,
-      backdrop-filter 0.35s ease;
   }
 
   .nav-logo {
     width: auto !important;
     min-width: 0 !important;
-  }
-
-  #nav.scrolled,
-  noscript > nav.scrolled {
-    padding-top: max(0.7rem, env(safe-area-inset-top, 0.7rem));
-    padding-bottom: 0.7rem;
   }
 
   .nav-rest {
@@ -929,13 +918,8 @@ html[data-theme="light"] #quick-nav::before {
 @media (max-width: 480px) {
   #nav,
   noscript > nav {
-    padding: max(1.05rem, env(safe-area-inset-top, 1.05rem)) max(0.85rem, env(safe-area-inset-right, 0.85rem)) 1.05rem max(0.85rem, env(safe-area-inset-left, 0.85rem));
-  }
-
-  #nav.scrolled,
-  noscript > nav.scrolled {
-    padding-top: max(0.6rem, env(safe-area-inset-top, 0.6rem));
-    padding-bottom: 0.6rem;
+    --nav-shift: 0.45rem;
+    padding: max(0.6rem, env(safe-area-inset-top, 0.6rem)) max(0.85rem, env(safe-area-inset-right, 0.85rem)) 0.6rem max(0.85rem, env(safe-area-inset-left, 0.85rem));
   }
 
   .nav-logo {
@@ -987,13 +971,8 @@ html[data-theme="light"] #quick-nav::before {
 @media (max-width: 340px) {
   #nav,
   noscript > nav {
-    padding: max(0.85rem, env(safe-area-inset-top, 0.85rem)) max(0.5rem, env(safe-area-inset-right, 0.5rem)) 0.85rem max(0.5rem, env(safe-area-inset-left, 0.5rem));
-  }
-
-  #nav.scrolled,
-  noscript > nav.scrolled {
-    padding-top: max(0.5rem, env(safe-area-inset-top, 0.5rem));
-    padding-bottom: 0.5rem;
+    --nav-shift: 0.35rem;
+    padding: max(0.5rem, env(safe-area-inset-top, 0.5rem)) max(0.5rem, env(safe-area-inset-right, 0.5rem)) 0.5rem max(0.5rem, env(safe-area-inset-left, 0.5rem));
   }
 
   .nav-logo {
