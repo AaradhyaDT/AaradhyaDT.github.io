@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.32",
     date: "2026-12-17",
-    sha: "a2b1c487c06b744fbfc0e45b913f23c86cf0b699",
-    title: "update Fleet Orchestrator logo",
+    sha: "54b56ac5e234de1af6749af04d5806a2b51b14cb",
+    title: "Improve mobile Home LCP and stabilize Projects and Lab (#125)",
     highlights: []
   },
   {
