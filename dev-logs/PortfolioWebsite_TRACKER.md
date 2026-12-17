@@ -1,4 +1,4 @@
-# Portfolio Website Tracker — v60.28
+# Portfolio Website Tracker — v60.29
 
 Last updated: _2026-12-17_
 
@@ -922,7 +922,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.28`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.29`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 
@@ -1591,5 +1591,7 @@ Full v38 site upgrade suite implemented and verified across the portfolio:
 - **Cursor**: moves with the CSS `translate` property; rAF loop stops once the ring settles.
 - **Loops**: conic card border spins only on hover/focus; modal halos only while the modal is open; unused `.svg-flow-loop` removed. Invisible duplicate `#readProgressBar` (no CSS) and its scroll handler removed site-wide.
 - **Evidence** (`EMPIRICALLY_VERIFIED`, local Chrome, medians of 3, `bg-animations.js` blocked to isolate): nav scroll toggle x6 at 4x CPU throttle: layout 1096 -> 610 ms, main-thread task 7690 -> 5279 ms; 3 s with the mouse still: task 2098 -> 10 ms, style recalc 549 -> 0 ms. Lighthouse mobile (median of 3): performance 66 -> 65, LCP 8.7 -> 9.0 s, DOM 879 -> 539 nodes.
-- **Open**: LCP (~9 s, hero text) is not caused by this change; eager `search-index.js` + `graph-data.js` (224 KB) and the two full-viewport canvases in `bg-animations.js` (draw every frame while visible) are the next targets.
+- **Follow-up pass (same issue)**: hero text no longer starts at `opacity: 0` (`fadeUp` is transform-only with `animation-fill-mode: both`), so LCP = first paint. `graph-data.js` (172 KB) dropped from the boot list; `openGraphModal()` already fetches it on first open. `search-index.js` stays at boot because `initGlobalSearch()` builds the palette index on load. `bg-animations.js` canvases are `position: fixed`, so their IntersectionObserver never paused them: they now observe `#hero`, draw at ~30 fps with time-based speed, and freeze on their last frame below the hero. `lab.html` no longer loads the canvases (no hero there).
+- **Follow-up evidence** (`EMPIRICALLY_VERIFIED`): Lighthouse mobile, real devtools throttling: LCP 4.2 -> 3.2 s (= FCP), performance 75 -> 84. Simulated throttling (median of 3): performance 65 -> 70, LCP 9.0 -> 7.2 s, TBT 130 -> 59 ms, 1561 -> 1399 KiB. Scrolled below the hero at 4x CPU slowdown: 14 ms of main-thread work per 3 s, no rAF loops.
+- **Open**: remaining simulated LCP gap is font and CSS weight: 3 Google Font families / ~10 files, ~121 KiB unused CSS, plus a ~39 KB inline `<style>` in `index.html` that was copied into `lab.html`.
 - **Verification**: `scripts/verify.py` OK (3 warnings: projects.html size, duplicate SVG ids `brand-iris-clip`/`mark-gates` shared with projects.html); `pytest tests` 24 passed; `scripts/test_e2e.py` 46 passed.

@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.28",
+    version: "v60.29",
     date: "2026-12-17",
     sha: "c9b9bc3daae27c2aefb50e9ad945b7780a4952e6",
     title: "add Dependabot version updates and CodeQL workflow (#115) (#116)",
