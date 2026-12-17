@@ -1,10 +1,10 @@
 /* ============================================================
-   SHARED SCRIPT — aaradhyadt.github.io (v60.27)
+   SHARED SCRIPT — aaradhyadt.github.io (v60.29)
    Loaded on every page via <script src="assets/js/script.js">.
    Orchestrates core modules from assets/js/modules/
    ============================================================ */
 
-/* ── Dynamic Module Loader (v60.27) — Tiered Parallel ─────────── */
+/* ── Dynamic Module Loader (v60.29) — Tiered Parallel ─────────── */
 window.__modulesLoadedPromise = (async function () {
   // Modules grouped by dependency tier — each group loads concurrently via
   // Promise.all, but tiers execute sequentially (tier N+1 waits for tier N).
@@ -16,7 +16,7 @@ window.__modulesLoadedPromise = (async function () {
       'assets/js/data/releases.js',
       'assets/js/data/search-index.js',
       'assets/js/data/resume-data.js',
-      'assets/js/data/graph-data.js',
+      // graph-data.js (172 KB) is fetched by openGraphModal() on first open
       'assets/js/modules/constants.js',
     ],
     // Tier 1 — Core runtime (depends on data/constants globals)
@@ -162,7 +162,6 @@ function bootSite() {
   if (typeof initAccessControl === 'function') initAccessControl();
   if (typeof renderSiteFooter === 'function') renderSiteFooter();
   if (typeof initServiceWorker === 'function') initServiceWorker();
-  if (typeof initReadingProgressBar === 'function') initReadingProgressBar();
   if (typeof initNetworkStatusListeners === 'function') initNetworkStatusListeners();
   if (typeof initTour === 'function') initTour();
   if (typeof initTouchGestures === 'function') initTouchGestures();
@@ -207,21 +206,6 @@ function initServiceWorker() {
       window.addEventListener('load', register, { once: true });
     }
   }
-}
-
-function initReadingProgressBar() {
-  const bar = document.getElementById('readProgressBar');
-  if (!bar) return;
-  function updateProgress() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
-  }
-  window.addEventListener('scroll', () => {
-    requestAnimationFrame(updateProgress);
-  }, { passive: true });
-  updateProgress();
 }
 
 function initNetworkStatusListeners() {

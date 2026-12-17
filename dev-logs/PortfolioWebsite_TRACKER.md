@@ -1,4 +1,4 @@
-﻿# Portfolio Website Tracker — v60.27
+# Portfolio Website Tracker — v60.29
 
 Last updated: _2026-12-17_
 
@@ -922,7 +922,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.27`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.29`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 
@@ -1575,3 +1575,23 @@ Full v38 site upgrade suite implemented and verified across the portfolio:
 - **Mobile Access Tier & Keymap Layout Polish**: Fixed squished text column bug on mobile in `#about-sign-in`, `#vip-exclusive`, and `#master-exclusive` by switching icon/content layout to column direction (`flex-direction: column`) and adjusting padding (`.access-card-inner`, `.master-card-inner`). Adjusted keymap card padding and floating widget offsets (`.back-top`, `.audio-toggle`, `.scroll-pct`) on mobile viewports (<=768px and <=480px) to prevent button overlay collisions.
 
 - **Verification status**: `python scripts/verify.py` passes with **0 errors and 0 warnings** (`achievements=37, projects=22, journey=34`).
+
+
+
+---
+
+
+
+## Recruiter-focused home page + animation performance (2026-12-17, issue #118)
+
+- **Home page scope**: `index.html` now ends at the Opportunities CTA. The site-tools hub, dev terminal, keymap, sign-in explainer, VIP and Master tiers moved unchanged to new `lab.html` (linked from the footer, command palette, home quick-nav, `sitemap.xml`, `llms.txt`, `sw.js`, `.lighthouserc.json`). `tour.js` steps and `cmdk.js` deep links repointed; `verify.py`/`site_automation.py` terminal-version fallback now reads `lab.html`.
+- **Hero**: single AI/ML intro line on every breakpoint, 3 focus pills, one CV button (AI/ML CV); "Profile at a glance" card (live NPT clock, stale last-updated) removed.
+- **Selected Work**: tabs removed; 4 cards in ML-first order (BiasAperture, SPARK, Fleet Orchestrator, WinGovernor) + "All projects" link.
+- **Nav**: scroll state animates `transform` (resting `--nav-shift` per breakpoint) and the opacity of a `::before` backdrop layer instead of padding, font-size, background, box-shadow and backdrop-filter. Useless `will-change` on gap/max-width removed; logo `contain: layout style`. Brand-text width collapse still uses `max-width` inside the contained logo (transform-only would need per-letter measurement).
+- **Cursor**: moves with the CSS `translate` property; rAF loop stops once the ring settles.
+- **Loops**: conic card border spins only on hover/focus; modal halos only while the modal is open; unused `.svg-flow-loop` removed. Invisible duplicate `#readProgressBar` (no CSS) and its scroll handler removed site-wide.
+- **Evidence** (`EMPIRICALLY_VERIFIED`, local Chrome, medians of 3, `bg-animations.js` blocked to isolate): nav scroll toggle x6 at 4x CPU throttle: layout 1096 -> 610 ms, main-thread task 7690 -> 5279 ms; 3 s with the mouse still: task 2098 -> 10 ms, style recalc 549 -> 0 ms. Lighthouse mobile (median of 3): performance 66 -> 65, LCP 8.7 -> 9.0 s, DOM 879 -> 539 nodes.
+- **Follow-up pass (same issue)**: hero text no longer starts at `opacity: 0` (`fadeUp` is transform-only with `animation-fill-mode: both`), so LCP = first paint. `graph-data.js` (172 KB) dropped from the boot list; `openGraphModal()` already fetches it on first open. `search-index.js` stays at boot because `initGlobalSearch()` builds the palette index on load. `bg-animations.js` canvases are `position: fixed`, so their IntersectionObserver never paused them: they now observe `#hero`, draw at ~30 fps with time-based speed, and freeze on their last frame below the hero. `lab.html` no longer loads the canvases (no hero there).
+- **Follow-up evidence** (`EMPIRICALLY_VERIFIED`): Lighthouse mobile, real devtools throttling: LCP 4.2 -> 3.2 s (= FCP), performance 75 -> 84. Simulated throttling (median of 3): performance 65 -> 70, LCP 9.0 -> 7.2 s, TBT 130 -> 59 ms, 1561 -> 1399 KiB. Scrolled below the hero at 4x CPU slowdown: 14 ms of main-thread work per 3 s, no rAF loops.
+- **Open**: remaining simulated LCP gap is font and CSS weight: 3 Google Font families / ~10 files, ~121 KiB unused CSS, plus a ~39 KB inline `<style>` in `index.html` that was copied into `lab.html`.
+- **Verification**: `scripts/verify.py` OK (3 warnings: projects.html size, duplicate SVG ids `brand-iris-clip`/`mark-gates` shared with projects.html); `pytest tests` 24 passed; `scripts/test_e2e.py` 46 passed.

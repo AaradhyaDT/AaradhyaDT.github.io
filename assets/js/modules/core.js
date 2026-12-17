@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.27)
+   MODULE: core.js — aaradhyadt.github.io (v60.29)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -197,7 +197,7 @@ function renderSiteFooter() {
       <div class="footer-socials">${socialsHtml}</div>
     </div>
     <div class="footer-rule"></div>
-    <div class="footer-copy">${SITE.footerCopy} · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <button id="wnFooterBtn" type="button" class="footer-wn-btn">${wnLabel}</button></div>`;
+    <div class="footer-copy">${SITE.footerCopy} · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="/lab.html">Lab</a> · <button id="wnFooterBtn" type="button" class="footer-wn-btn">${wnLabel}</button></div>`;
 
   const btn = document.getElementById('wnFooterBtn');
   if (btn) btn.addEventListener('click', openWhatsNewModal);
@@ -590,41 +590,32 @@ function initCursor() {
   const ring = document.getElementById('cursorRing');
   if (!dot || !ring) return;
   let mx = -100, my = -100, rx = -100, ry = -100;
-  let running = true;
-  let firstMove = true;
+  let running = false;
+  dot.style.translate = ring.style.translate = '-100px -100px'; // off screen until first move
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX;
-    my = e.clientY;
-    if (firstMove) {
-      rx = mx;
-      ry = my;
-      firstMove = false;
-    }
-  }, { passive: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      running = false;
-    } else {
-      if (!running) {
-        running = true;
-        requestAnimationFrame(tick);
-      }
-    }
-  });
-
+  // `translate` (not left/top) keeps movement on the compositor and leaves the CSS
+  // `transform` free for the hover/active scale transitions.
   function tick() {
-    if (!running) return;
-    dot.style.left = mx + 'px';
-    dot.style.top = my + 'px';
+    if (document.hidden) { running = false; return; }
+    dot.style.translate = `${mx}px ${my}px`;
     rx += (mx - rx) * 0.16;
     ry += (my - ry) * 0.16;
-    ring.style.left = rx.toFixed(2) + 'px';
-    ring.style.top = ry.toFixed(2) + 'px';
-    requestAnimationFrame(tick);
+    const settled = Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1;
+    if (settled) { rx = mx; ry = my; }
+    ring.style.translate = `${rx.toFixed(2)}px ${ry.toFixed(2)}px`;
+    running = !settled;
+    if (running) requestAnimationFrame(tick); // idle-stop: no frames while the pointer rests
   }
-  requestAnimationFrame(tick);
+  function wake() {
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  document.addEventListener('mousemove', e => {
+    if (rx === -100 && ry === -100) { rx = e.clientX; ry = e.clientY; }
+    mx = e.clientX;
+    my = e.clientY;
+    wake();
+  }, { passive: true });
 }
 
 

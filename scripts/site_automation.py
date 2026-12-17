@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-site_automation.py — Hyper-Automation Engine for AaradhyaDT.github.io (v60.27)
+site_automation.py — Hyper-Automation Engine for AaradhyaDT.github.io (v60.29)
 
 Provides automated workflows for:
 - Automated site verification & diagnostics (via scripts/verify.py)
@@ -438,8 +438,8 @@ def sync_metadata(version_tag=None):
             PYPROJECT_TOML.write_text(new_py, encoding="utf-8")
             results.append(f"Updated pyproject.toml version to '{semver}'")
 
-    # 13. Update index.html static terminal fallback string
-    index_html = ROOT / "index.html"
+    # 13. Update lab.html static terminal fallback string
+    index_html = ROOT / "lab.html"
     if index_html.exists():
         idx_text = index_html.read_text(encoding="utf-8")
         new_idx = re.sub(
@@ -449,7 +449,7 @@ def sync_metadata(version_tag=None):
         )
         if new_idx != idx_text:
             index_html.write_text(new_idx, encoding="utf-8")
-            results.append(f"Updated index.html static terminal fallback to '{clean_v}'")
+            results.append(f"Updated lab.html static terminal fallback to '{clean_v}'")
 
     return results
 

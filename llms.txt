@@ -35,6 +35,7 @@ Rather than disconnected horizontal demos, ADT's ecosystem spans an integrated v
 - [Achievements](https://aaradhyadt.github.io/achievements.html): 39 verified certificates, awards, hackathons, and technical credentials.
 - [About](https://aaradhyadt.github.io/about.html): In-depth biography, vertical systems stack, coursework, and frequently asked questions.
 - [Journey](https://aaradhyadt.github.io/journey.html): Interactive commit-level changelog and portfolio evolution milestones.
+- [Lab](https://aaradhyadt.github.io/lab.html): Interactive dev terminal, keyboard shortcuts, and optional sign-in tools.
 - [Contact](https://aaradhyadt.github.io/contact.html): Communication channels, social handles, and collaboration inquiries.
 
 ## Key Projects & Research Wedges

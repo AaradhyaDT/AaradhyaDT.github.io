@@ -1,0 +1,3716 @@
+<!doctype html>
+
+<html lang="en">
+
+
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta http-equiv="Content-Security-Policy"
+
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://formspree.io https://api.emailjs.com https://www.google-analytics.com https://analytics.google.com https://accounts.google.com https://docs.google.com; frame-src 'self' https://accounts.google.com https://calendar.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io https://docs.google.com;" />
+
+
+
+  <!-- Speculative Rules API — Progressive enhancement for Chromium 121+ -->
+
+  <script>
+
+    if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+
+      var specScript = document.createElement('script');
+
+      specScript.type = 'speculationrules';
+
+      specScript.textContent = JSON.stringify({
+
+        prerender: [
+
+          {
+
+            source: 'list',
+
+            urls: ['index.html', 'projects.html', 'experience.html', 'achievements.html', 'about.html', 'journey.html', 'contact.html'],
+
+            eagerness: 'moderate'
+
+          }
+
+        ]
+
+      });
+
+      document.head.appendChild(specScript);
+
+    }
+
+  </script>
+
+
+
+  <!-- Primary SEO -->
+
+  <title>Lab | Aaradhya Dev Tamrakar</title>
+
+  <meta name="description"
+
+    content="Dev terminal, keyboard shortcuts, and optional sign-in for Aaradhya Dev Tamrakar's portfolio." />
+
+  <meta name="author" content="Aaradhya Dev Tamrakar" />
+
+  <meta name="keywords"
+
+    content="Aaradhya, ADT, Aaradhya Dev Tamrakar, Aaradhya Dev, Aaradhya Tamrakar, Aaradhya D. Tamrakar, A. D. Tamrakar, A. Dev Tamrakar, AaradhyaDT, aaradhyadevtamrakar, Aaradhya Nepal, Aaradhya engineer, electronics engineer, AI ML, embedded systems, robotics, KEC IOE, Fusemachines" />
+
+  <!--
+
+    theme-color injected by script (not static HTML) so Edge Tools
+
+    doesn't flag the Firefox-unsupported meta tag as a warning.
+
+    Works in Chrome/Edge; Firefox never supported it → no-op there.
+
+  -->
+
+  <script>
+
+    (function () {
+
+      var d = document.createElement('meta');
+
+      d.name = 'theme-color';
+
+      d.content = '#0f0e0c';
+
+      d.media = '(prefers-color-scheme: dark)';
+
+      document.head.appendChild(d);
+
+      var l = document.createElement('meta');
+
+      l.name = 'theme-color';
+
+      l.content = '#f4f4f3';
+
+      l.media = '(prefers-color-scheme: light)';
+
+      document.head.appendChild(l);
+
+    })();
+
+  </script>
+
+  <link rel="canonical" href="https://aaradhyadt.github.io/lab.html" />
+
+
+
+  <!-- Open Graph -->
+
+  <meta property="og:type" content="website" />
+
+  <meta property="og:url" content="https://aaradhyadt.github.io/lab.html" />
+
+  <meta property="og:title" content="ADT | Aaradhya Dev Tamrakar — AI/ML Engineering &amp; AI Workflows" />
+
+  <meta property="og:description"
+
+    content="Aaradhya Dev Tamrakar — electronics engineering student building applied ML systems, embedded AI, and efficient AI workflows. Seeking AI/ML engineering opportunities." />
+
+  <meta property="og:image" content="https://aaradhyadt.github.io/assets/images/og/og-master.27034482a1b5.png" />
+
+  <meta property="og:image:type" content="image/png" />
+
+  <meta property="og:image:alt" content="Aaradhya Dev Tamrakar - portrait framed by gold waves, AI/ML Engineering and AI Workflows" />
+
+  <meta name="twitter:image:alt" content="Aaradhya Dev Tamrakar - portrait framed by gold waves, AI/ML Engineering and AI Workflows" />
+
+  <meta property="og:image:width" content="1200" />
+
+  <meta property="og:image:height" content="630" />
+
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:site_name" content="Aaradhya Dev Tamrakar" />
+
+
+
+  <!-- Twitter / X -->
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="twitter:site" content="@AaradhyaDT" />
+
+  <meta name="twitter:creator" content="@AaradhyaDT" />
+
+  <meta name="twitter:title" content="ADT | Aaradhya Dev Tamrakar — AI/ML Engineering &amp; AI Workflows" />
+
+  <meta name="twitter:description"
+
+    content="Aaradhya Dev Tamrakar — electronics engineering student building applied ML systems, embedded AI, and efficient AI workflows. Seeking AI/ML engineering opportunities." />
+
+  <meta property="twitter:image" content="https://aaradhyadt.github.io/assets/images/og/og-master.27034482a1b5.png" />
+
+
+
+  <!-- JSON-LD: Person & WebSite -->
+
+  <!-- Favicon & Touch Icons -->
+
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="apple-touch-icon" href="assets/images/branding/adt-gold-icon-192.png" />
+
+  <link rel="icon" type="image/png" href="assets/images/branding/adt-gold-favicon.png" />
+
+
+
+  <!-- Resource preloads -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="preload" as="style"
+
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+
+  <link rel="preload" href="assets/css/modules/tokens.css" as="style" />
+
+  <link rel="preload" href="assets/css/modules/base.css" as="style" />
+
+  <link rel="preload" href="assets/js/modules/core.js" as="script" />
+
+  <link rel="preload" href="assets/js/modules/ui.js" as="script" />
+
+  <link rel="preload" href="assets/js/script.js" as="script" />
+
+
+
+  <!-- Fonts — non-blocking -->
+
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+
+  <noscript>
+
+    <link rel="stylesheet"
+
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+
+  </noscript>
+
+
+
+  <!-- Critical CSS modules — loaded in parallel (eliminates @import waterfall) -->
+
+  <link rel="stylesheet" href="assets/css/modules/tokens.css" />
+
+  <link rel="stylesheet" href="assets/css/modules/base.css" />
+
+  <link rel="stylesheet" href="assets/css/modules/layout.css" />
+
+  <link rel="stylesheet" href="assets/css/modules/components.css" />
+
+
+
+  <!-- Non-critical interactive CSS modules — deferred via print/onload swap -->
+
+  <link rel="stylesheet" href="assets/css/modules/cmdk.css" media="print" onload="this.media='all'" />
+
+  <link rel="stylesheet" href="assets/css/modules/access.css" media="print" onload="this.media='all'" />
+
+  <link rel="stylesheet" href="assets/css/modules/terminal.css" media="print" onload="this.media='all'" />
+
+  <link rel="stylesheet" href="assets/css/modules/tour.css" media="print" onload="this.media='all'" />
+
+  <link rel="stylesheet" href="assets/css/modules/graph-modal.css" media="print" onload="this.media='all'" />
+
+  <link rel="stylesheet" href="assets/css/modules/print.css" media="print" />
+
+
+
+  <!-- Page-specific: hero, stats strip, quick-nav cards -->
+
+  <style>
+
+    html {
+
+      background: var(--bg);
+
+    }
+
+
+
+    body {
+
+      background: transparent;
+
+    }
+
+
+
+    #bg-canvas,
+
+    #pcb-canvas {
+
+      display: block;
+
+    }
+
+
+
+    /* ── Hero ─────────────────────────────────────────────── */
+
+    #hero {
+
+      min-height: 100dvh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: calc(var(--nav-h, 76px) + 1.25rem) var(--section-pad-x, 3rem) var(--section-separator-gap, 5.5rem);
+
+      position: relative;
+
+      overflow: clip;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    .hero-content-row {
+
+      display: grid;
+
+      grid-template-columns: 1.15fr 0.85fr;
+
+      align-items: center;
+
+      gap: 3.5rem;
+
+      width: 100%;
+
+      max-width: 1240px;
+
+      position: relative;
+
+      z-index: 1;
+
+      margin: auto 0;
+
+    }
+
+
+
+    /* ── Hero Star Stage (Dynamic N-Sided Star Avatar) ── */
+
+    .hero-star-stage {
+
+      position: relative;
+
+      width: min(100%, 310px);
+
+      aspect-ratio: 1;
+
+      margin: 0 auto 0.75rem;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+    }
+
+
+
+    /* Invisible radial hover-bridge to prevent mouse leave between center and deployed tips */
+
+    .hero-star-stage::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: -15px;
+
+      border-radius: 50%;
+
+      pointer-events: auto;
+
+      z-index: 0;
+
+    }
+
+
+
+    /* ── SVG Tang Lotus Dual-Ring Mechanical Backdrop ── */
+
+    .hero-star-svg {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+      overflow: visible;
+
+      filter: var(--lotus-shadow-rest, drop-shadow(0 0 6px rgba(212, 168, 90, 0.12)));
+
+      transition: filter 0.45s ease;
+
+    }
+
+
+
+    .hero-star-polygon {
+
+      fill: rgba(212, 168, 90, 0.03);
+
+      stroke: rgba(212, 168, 90, 0.22);
+
+      stroke-width: 1;
+
+      stroke-linejoin: round;
+
+      transform-box: view-box;
+
+      transform-origin: 155px 155px;
+
+      transform: scale(0.64) rotate(-18deg);
+
+      opacity: 0.35;
+
+      transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+
+                  opacity 0.4s ease,
+
+                  stroke 0.3s ease,
+
+                  fill 0.3s ease;
+
+    }
+
+
+
+    /* Dual Interlocking Lotus Rings */
+
+    .lotus-ring {
+
+      transform-box: view-box;
+
+      transform-origin: 155px 155px;
+
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+
+                  opacity 0.42s ease;
+
+    }
+
+
+
+    .lotus-ring--outer {
+
+      transform: rotate(-18deg);
+
+      opacity: 0.9;
+
+    }
+
+
+
+    .lotus-ring--inner {
+
+      transform: rotate(18deg);
+
+      opacity: 0.76;
+
+    }
+
+
+
+    /* Individual Lotus Blades: synchronized per-petal cascade matching badge motion */
+
+    .lotus-blade {
+
+      transform-box: view-box;
+
+      transform-origin: 155px 155px;
+
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+
+                  opacity 0.32s ease;
+
+      transition-delay: calc(var(--i, 0) * 28ms);
+
+    }
+
+
+
+    .lotus-blade--primary {
+
+      transform: rotate(var(--rot, 0deg)) scale(0.64);
+
+    }
+
+
+
+    .lotus-blade--secondary {
+
+      transform: rotate(var(--rot, 0deg)) scale(0.685);
+
+    }
+
+
+
+    /* Keep logos upright while their blade and outer ring rotate. */
+    .svg-badge-image {
+      transform-box: view-box;
+      transform-origin: 155px 35px;
+      transform: rotate(calc(18deg - var(--rot, 0deg)));
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-star-stage:not(.is-collapsed):hover .svg-badge-image,
+    .hero-star-stage:not(.is-collapsed):focus-within .svg-badge-image,
+    .hero-star-stage.is-expanded .svg-badge-image {
+      transform: rotate(calc(0deg - var(--rot, 0deg)));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lotus-ring,
+      .lotus-blade,
+      .svg-badge-image {
+        transition: none;
+      }
+    }
+
+    /* 3D Faceted Golden Primary Blades */
+
+    .lotus-facet-light {
+
+      fill: url(#lotusGoldLight);
+
+      stroke: #fbe5ad;
+
+      stroke-width: 0.7;
+
+      stroke-linejoin: round;
+
+    }
+
+
+
+    .lotus-facet-dark {
+
+      fill: url(#lotusGoldDark);
+
+      stroke: #c4923e;
+
+      stroke-width: 0.7;
+
+      stroke-linejoin: round;
+
+    }
+
+
+
+    .lotus-blade-filigree {
+
+      fill: rgba(18, 14, 9, 0.26);
+
+      stroke: rgba(255, 238, 190, 0.62);
+
+      stroke-width: 0.85;
+
+      stroke-linejoin: round;
+
+    }
+
+
+
+    .lotus-blade-spine {
+
+      stroke: #fff8de;
+
+      stroke-width: 1.25;
+
+      stroke-linecap: round;
+
+      opacity: 0.95;
+
+    }
+
+
+
+    .lotus-blade-cradle {
+      fill: rgba(14, 17, 24, 0.94);
+      stroke: rgba(246, 214, 142, 0.88);
+      stroke-width: 1.4;
+    }
+
+
+
+    .lotus-core-ring {
+
+      fill: none;
+
+      stroke: none;
+
+    }
+
+
+
+    /* 3D Faceted Crystalline Counter-Blades */
+
+    .lotus-crystal-light {
+
+      fill: url(#lotusCrystalLight);
+
+      stroke: rgba(220, 245, 255, 0.78);
+
+      stroke-width: 0.65;
+
+      stroke-linejoin: round;
+
+    }
+
+
+
+    .lotus-crystal-dark {
+
+      fill: url(#lotusCrystalDark);
+
+      stroke: rgba(110, 178, 224, 0.68);
+
+      stroke-width: 0.65;
+
+      stroke-linejoin: round;
+
+    }
+
+
+
+    .lotus-crystal-filigree {
+
+      fill: rgba(12, 28, 44, 0.3);
+
+      stroke: rgba(195, 236, 255, 0.48);
+
+      stroke-width: 0.7;
+
+    }
+
+
+
+    .lotus-crystal-spine {
+
+      stroke: #e8f8ff;
+
+      stroke-width: 1;
+
+      stroke-linecap: round;
+
+      opacity: 0.88;
+
+    }
+
+
+
+    .lotus-mech-ring {
+      fill: none;
+      stroke: none;
+    }
+
+
+
+    /* ── Circular Core Portrait Stage ── */
+
+    .hero-portrait-stage {
+
+      position: absolute;
+
+      left: 50%;
+
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+      width: calc(194 / 310 * 100%);
+
+      height: calc(194 / 310 * 100%);
+
+      box-sizing: border-box;
+
+      padding: 5px;
+
+      border-radius: 50%;
+
+      overflow: hidden;
+
+      border: 1px solid var(--accent);
+
+      background: var(--bg2);
+
+      box-shadow: 0 0 0 1.5px var(--bg2), 0 0 0 2.8px var(--lotus-core-ring-color, rgba(212, 168, 90, 0.5)), var(--lotus-portrait-rest, 0 8px 24px -6px rgba(0, 0, 0, 0.45));
+
+      z-index: 10;
+
+      cursor: pointer;
+
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+
+                  border-color 0.35s ease,
+
+                  box-shadow 0.35s ease;
+
+    }
+
+
+
+    .hero-portrait-img {
+
+      width: 100%;
+
+      height: 100%;
+
+      display: block;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      object-position: center top;
+
+    }
+
+
+
+    /* ── Affiliation Logo Badges Container ── */
+
+    .hero-star-badges {
+
+      position: absolute;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      z-index: 4;
+
+    }
+
+
+
+    /* Individual Star Badge — 100% glove-fit inside the lotus circle hole */
+
+    .star-badge {
+
+      position: absolute;
+
+      top: 50%;
+
+      left: 50%;
+
+      width: 38px;
+
+      height: 38px;
+
+      padding: 0;
+
+      border-radius: 50%;
+
+      box-sizing: border-box;
+
+      background: var(--surface-2, rgba(22, 28, 40, 0.96));
+
+      border: 1.5px solid #f3cf82;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+      text-decoration: none;
+
+      pointer-events: none;
+
+      opacity: 0;
+
+      transform: translate(-50%, -50%) scale(0.32);
+
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+
+                  opacity 0.32s ease,
+
+                  border-color 0.25s ease,
+
+                  box-shadow 0.25s ease;
+
+      transition-delay: calc(var(--i, 0) * 28ms);
+
+    }
+
+
+
+    .star-badge-icon-wrap {
+
+      width: 100%;
+
+      height: 100%;
+
+      border-radius: 50%;
+
+      overflow: hidden;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .star-badge img {
+
+      width: 100%;
+
+      height: 100%;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+
+
+    /* Tooltip Pill */
+
+    .star-badge-tooltip {
+
+      position: absolute;
+
+      bottom: calc(100% + 9px);
+
+      left: 50%;
+
+      transform: translateX(-50%) translateY(4px);
+
+      padding: 3px 8px;
+
+      border-radius: 4px;
+
+      background: var(--bg2, #14171f);
+
+      color: var(--text-primary, #f3f4f6);
+
+      font-family: var(--mono);
+
+      font-size: 0.65rem;
+
+      letter-spacing: 0.05em;
+
+      white-space: nowrap;
+
+      pointer-events: none;
+
+      opacity: 0;
+
+      border: 1px solid var(--accent);
+
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+      transition: opacity 0.2s ease, transform 0.2s ease;
+
+      z-index: 12;
+
+    }
+
+
+
+    /* ── HOVER / FOCUS MECHANICAL LOTUS BLOOM ACTIVATION ── */
+
+    .hero-star-stage:not(.is-collapsed):hover .hero-star-svg,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .hero-star-svg,
+
+    .hero-star-stage.is-expanded .hero-star-svg {
+
+      filter: var(--lotus-shadow-active, drop-shadow(0 0 10px rgba(212, 168, 90, 0.22)) drop-shadow(0 0 14px rgba(120, 190, 240, 0.09)));
+
+    }
+
+
+
+    .hero-star-stage:not(.is-collapsed):hover .lotus-ring--outer,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .lotus-ring--outer,
+
+    .hero-star-stage.is-expanded .lotus-ring--outer {
+
+      transform: rotate(0deg);
+
+      opacity: 1;
+
+    }
+
+
+
+    .hero-star-stage:not(.is-collapsed):hover .lotus-ring--inner,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .lotus-ring--inner,
+
+    .hero-star-stage.is-expanded .lotus-ring--inner {
+
+      transform: rotate(0deg);
+
+      opacity: 0.94;
+
+    }
+
+
+
+    .hero-star-stage:not(.is-collapsed):hover .lotus-blade,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .lotus-blade,
+
+    .hero-star-stage.is-expanded .lotus-blade {
+
+      transform: rotate(var(--rot, 0deg)) scale(1);
+
+    }
+
+
+
+    .hero-star-stage:not(.is-collapsed):hover .hero-star-polygon,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .hero-star-polygon,
+
+    .hero-star-stage.is-expanded .hero-star-polygon {
+
+      transform: scale(1) rotate(0deg);
+
+      opacity: 0.65;
+
+      stroke: var(--accent);
+
+      fill: rgba(212, 168, 90, 0.06);
+
+    }
+
+
+
+    .hero-star-stage:not(.is-collapsed):hover .hero-portrait-stage,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .hero-portrait-stage,
+
+    .hero-star-stage.is-expanded .hero-portrait-stage {
+
+      border-color: var(--accent);
+
+      box-shadow: 0 0 0 1.5px var(--bg2), 0 0 0 2.8px var(--lotus-core-ring-color, rgba(212, 168, 90, 0.5)), var(--lotus-portrait-active, 0 10px 30px -4px rgba(0, 0, 0, 0.55), 0 0 22px -2px rgba(212, 168, 90, 0.35)); /* design-ok: state glow (hover, focus, active, live or progress) */
+
+    }
+
+
+
+    /* Deployed badges glide outward into the lotus circle holes */
+
+    .hero-star-stage:not(.is-collapsed):hover .star-badge,
+
+    .hero-star-stage:not(.is-collapsed):focus-within .star-badge,
+
+    .hero-star-stage.is-expanded .star-badge {
+
+      opacity: 1;
+
+      pointer-events: auto;
+
+      transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1);
+
+    }
+
+
+
+    /* Individual badge hover highlight */
+
+    .star-badge:hover,
+
+    .star-badge:focus-visible {
+
+      border-color: #fff6d6;
+
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 16px rgba(245, 208, 125, 0.75); /* design-ok: state glow (hover, focus, active, live or progress) */
+
+      transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1.14);
+
+      z-index: 6;
+
+    }
+
+
+
+    .star-badge:hover .star-badge-tooltip,
+
+    .star-badge:focus-visible .star-badge-tooltip {
+
+      opacity: 1;
+
+      transform: translateX(-50%) translateY(0);
+
+    }
+
+
+
+    /* Light Theme Harmonization */
+
+    html[data-theme="light"] .status-card {
+      --lotus-shadow-rest: drop-shadow(0 2px 3px rgba(15, 14, 12, 0.12));
+      --lotus-shadow-active: drop-shadow(0 3px 5px rgba(15, 14, 12, 0.18));
+      --lotus-core-ring-color: rgba(122, 84, 16, 0.55);
+      --lotus-portrait-rest: 0 3px 12px rgba(15, 14, 12, 0.12);
+      --lotus-portrait-active: 0 4px 16px rgba(15, 14, 12, 0.16);
+    }
+    html[data-theme="light"] .lotus-blade-cradle {
+      fill: var(--panel);
+      stroke: var(--accent);
+    }
+    html[data-theme="light"] .lotus-blade-filigree {
+      fill: var(--accent-a07);
+      stroke: var(--accent);
+    }
+    html[data-theme="light"] .lotus-facet-light { stroke: var(--accent); }
+    html[data-theme="light"] .lotus-crystal-light { stroke: var(--accent-2); }
+    html[data-theme="light"] .lotus-crystal-filigree {
+      fill: rgba(11, 107, 99, 0.14);
+      stroke: var(--accent-2);
+    }
+    html[data-theme="light"] .hero-star-stage .hero-portrait-stage {
+      background: var(--bg2);
+      border-color: var(--accent);
+    }
+
+    html[data-theme="light"] .star-badge {
+
+      background: var(--panel);
+
+      border-color: var(--accent-edge);
+
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+
+    }
+
+
+
+    html[data-theme="light"] .star-badge-tooltip {
+
+      background: var(--panel);
+
+      color: var(--text);
+
+      border-color: var(--accent);
+
+    }
+
+
+
+    @media (max-width: 480px) {
+
+      .hero-star-stage {
+
+        width: 280px;
+
+      }
+
+      .star-badge {
+
+        width: 34px;
+
+        height: 34px;
+
+      }
+
+    }
+
+
+
+    @media (max-width: 960px) {
+
+      .hero-content-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 2.5rem;
+
+      }
+
+    }
+
+
+
+    .hero-bg-lines {
+
+      position: absolute;
+
+      inset: -200px;
+
+      pointer-events: none;
+
+      z-index: 0;
+
+      background:
+
+        linear-gradient(90deg, var(--line) 1px, transparent 1px),
+
+        linear-gradient(0deg, var(--line) 1px, transparent 1px);
+
+      background-size: 80px 80px;
+
+      -webkit-mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 20%, transparent 75%);
+
+      mask-image: radial-gradient(ellipse 120% 120% at 50% 50%, black 20%, transparent 75%);
+
+    }
+
+
+
+    .hero-glow {
+
+      position: absolute;
+
+      top: 20%;
+
+      right: -10%;
+
+      width: 600px;
+
+      height: 600px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(circle, var(--accent-a07) 0%, transparent 70%);
+
+      pointer-events: none;
+
+      z-index: 0;
+
+      contain: paint;
+
+      will-change: transform;
+
+      animation: glow-drift 20s ease-in-out infinite;
+
+    }
+
+
+
+    @keyframes glow-drift {
+
+
+
+      0%,
+
+      100% {
+
+        transform: translate(0, 0) scale(1);
+
+      }
+
+
+
+      33% {
+
+        transform: translate(28px, -18px) scale(1.06);
+
+      }
+
+
+
+      66% {
+
+        transform: translate(-18px, 12px) scale(.96);
+
+      }
+
+    }
+
+
+
+    .hero-left {
+
+      position: relative;
+
+      z-index: 1;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+    }
+
+
+
+    .hero-tag {
+
+      font-family: var(--mono);
+
+      font-size: 0.68rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.15em;
+
+      text-transform: uppercase;
+
+      color: var(--accent);
+
+      margin-bottom: 1.15rem;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.75rem;
+
+      opacity: 0;
+
+      animation: fadeUp .8s .2s forwards;
+
+    }
+
+
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .hero-location-flag {
+      display: block;
+      width: auto;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .hero-tag::before {
+
+      content: "";
+
+      display: block;
+
+      width: 32px;
+
+      height: 1px;
+
+      background: var(--accent);
+
+    }
+
+
+
+    .hero-name {
+
+      font-family: var(--serif);
+
+      font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+
+      font-weight: 300;
+
+      line-height: 1.05;
+
+      color: var(--heading);
+
+      letter-spacing: -0.01em;
+
+      opacity: 0;
+
+      animation: fadeUp .9s .35s forwards;
+
+    }
+
+
+
+    .hero-desc {
+
+      margin-top: 1.25rem;
+
+      font-size: 0.95rem;
+
+      line-height: 1.75;
+
+      color: var(--text);
+
+      max-width: 500px;
+
+      opacity: 0;
+
+      animation: fadeUp .9s .5s forwards;
+
+    }
+
+
+
+    .hero-pills {
+
+      margin-top: 1rem;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 0.55rem;
+
+      max-width: 520px;
+
+      opacity: 0;
+
+      animation: fadeUp .9s .58s forwards;
+
+    }
+
+
+
+    .hero-pill {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      background: rgba(255, 255, 255, 0.02);
+
+      color: var(--muted);
+
+      border-radius: 999px;
+
+      padding: 0.4rem 0.75rem;
+
+      font-family: var(--mono);
+
+      font-size: 0.62rem;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      transition: border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+
+    }
+
+
+
+    .hero-pill:hover {
+
+      color: var(--heading);
+
+      border-color: var(--accent-a35);
+
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02), 0 0 16px rgba(212,168,90,0.08); /* design-ok: state glow (hover, focus, active, live or progress) */
+
+      transform: translateY(-1px);
+
+    }
+
+
+
+    .hero-caption {
+
+      margin-top: 0.75rem;
+
+      font-family: var(--sans);
+
+      font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+
+      color: var(--muted, var(--text));
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+      max-width: 100%;
+
+      opacity: 0;
+
+      animation: fadeUp .9s .62s forwards;
+
+    }
+
+
+
+    .hero-actions {
+
+      margin-top: 1.75rem;
+
+      display: flex;
+
+      gap: 0.75rem;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      opacity: 0;
+
+      animation: fadeUp .9s .65s forwards;
+
+    }
+
+
+
+    .hero-right {
+
+      position: relative;
+
+      z-index: 1;
+
+      opacity: 0;
+
+      animation: fadeIn 1.2s .7s forwards;
+
+    }
+
+
+
+    /* Quiet the moving page backdrop immediately around the portrait card. */
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      inset: -1rem;
+      z-index: -1;
+      background: var(--bg);
+      border-radius: 1rem;
+      filter: blur(18px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+
+      from {
+
+        opacity: 0;
+
+        transform: translateY(24px)
+
+      }
+
+
+
+      to {
+
+        opacity: 1;
+
+        transform: translateY(0)
+
+      }
+
+    }
+
+
+
+    @keyframes fadeIn {
+
+      from {
+
+        opacity: 0
+
+      }
+
+
+
+      to {
+
+        opacity: 1
+
+      }
+
+    }
+
+
+
+    .status-card {
+
+      border-radius: 8px;
+
+      padding: 1.35rem 1.5rem;
+
+      position: relative;
+
+      background: var(--bg2);
+
+      border: 1px solid rgba(255, 255, 255, .14);
+
+      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .5);
+
+      transition: border-color .35s ease;
+
+      overflow: visible;
+
+    }
+
+
+
+    .status-card::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      border-radius: inherit;
+
+      background: linear-gradient(135deg, rgba(212, 168, 90, 0.08), transparent 38%, rgba(0, 0, 0, 0));
+
+      pointer-events: none;
+
+    }
+
+
+
+    .status-card:hover {
+
+      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .5);
+
+      transform: none;
+
+    }
+
+
+
+    .status-card .status-label,
+
+    .status-card .status-items {
+
+      position: relative;
+
+      z-index: 3;
+
+    }
+
+
+
+    .status-label {
+
+      font-family: var(--mono);
+
+      font-size: 0.72rem;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 1rem;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.5rem;
+
+      font-weight: 800;
+
+      color: var(--accent2);
+
+      text-shadow: 0 0 10px var(--glow-teal-a70);
+
+      animation: label-glow 2.4s ease-in-out infinite;
+
+      will-change: opacity;
+
+    }
+
+
+
+    html[data-theme="light"] .status-label {
+
+      color: var(--accent2);
+
+      text-shadow: none;
+
+      animation: none;
+
+    }
+
+
+
+    @keyframes label-glow {
+
+      0%, 100% {
+
+        opacity: 0.88;
+
+      }
+
+      50% {
+
+        opacity: 1;
+
+      }
+
+    }
+
+
+
+    .status-clock {
+
+      margin-left: auto;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      align-items: baseline;
+
+      justify-content: flex-end;
+
+      gap: 0.35rem;
+
+      font-family: var(--mono);
+
+      letter-spacing: 0.04em;
+
+      text-transform: none;
+
+      color: var(--heading);
+
+      font-variant-numeric: tabular-nums;
+
+      opacity: 0;
+
+      animation: fadeIn .9s .8s forwards;
+
+    }
+
+
+
+    .status-clock #statusClockDate {
+
+      font-size: 0.68rem;
+
+      color: var(--muted);
+
+      cursor: pointer;
+
+      transition: color .2s ease;
+
+    }
+
+
+
+    .status-clock #statusClockDate:hover {
+
+      color: var(--accent2);
+
+    }
+
+
+
+    .status-clock #statusClockTime {
+
+      font-size: 0.78rem;
+
+    }
+
+
+
+    .status-clock-tz {
+
+      font-size: 0.55rem;
+
+      letter-spacing: 0.12em;
+
+      color: var(--accent2);
+
+    }
+
+
+
+    .status-items {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 0.65rem;
+
+    }
+
+
+
+    .status-item {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: flex-start;
+
+      gap: 1rem;
+
+      padding-bottom: 0.65rem;
+
+      border-bottom: 1px solid var(--line);
+
+    }
+
+
+
+    .status-item:last-child {
+
+      border-bottom: none;
+
+      padding-bottom: 0;
+
+    }
+
+
+
+    .status-item-label {
+
+      font-family: var(--mono);
+
+      font-size: 0.62rem;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      color: var(--text);
+
+    }
+
+
+
+    .status-item-value {
+
+      font-family: var(--serif);
+
+      font-size: 0.92rem;
+
+      font-weight: 400;
+
+      color: var(--heading);
+
+      text-align: right;
+
+      max-width: 210px;
+
+      line-height: 1.35;
+
+    }
+
+
+
+    html[data-theme="light"] .status-card {
+
+      background: #ffffff;
+
+      border-color: rgba(0, 0, 0, 0.08);
+
+      box-shadow: none;
+
+    }
+
+
+
+    html[data-theme="light"] .status-card:hover {
+
+      box-shadow: none;
+
+    }
+
+
+
+    html[data-theme="light"] .status-label {
+
+      color: var(--accent2);
+
+      font-weight: 800;
+
+    }
+
+
+
+    html[data-theme="light"] .status-item-label {
+
+      color: var(--text);
+
+      font-weight: 700;
+
+    }
+
+
+
+    html[data-theme="light"] .hero-tag {
+
+      color: var(--accent);
+
+      font-weight: 600;
+
+    }
+
+
+
+    html[data-theme="light"] .hero-tag::before {
+
+      background: var(--accent);
+
+    }
+
+
+
+    html[data-theme="light"] .hero-desc {
+
+      color: var(--text);
+
+    }
+
+
+
+    html[data-theme="light"] .status-clock-tz {
+
+      color: var(--accent2);
+
+    }
+
+
+
+    /* ── Stats strip ──────────────────────────────────────── */
+
+    #stats {
+
+      padding: var(--section-separator-gap, 5.5rem) var(--section-pad-x, 3rem);
+
+      background: transparent;
+
+      position: relative;
+
+    }
+
+
+
+    #stats::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 0;
+
+      background: rgba(15, 14, 12, .65);
+
+      pointer-events: none;
+
+    }
+
+
+
+    html[data-theme="light"] #stats::before {
+
+      background: rgba(244, 244, 243, .78);
+
+    }
+
+
+
+    .stats-strip {
+
+      position: relative;
+
+      z-index: 1;
+
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      border: 1px solid var(--line);
+
+      border-radius: 4px;
+
+      overflow: hidden;
+
+    }
+
+
+
+    .stat-cell {
+
+      background: var(--bg2);
+
+      padding: 2rem 1.5rem;
+
+      text-align: center;
+
+      border-right: 1px solid var(--line);
+
+      transition: background .3s;
+
+    }
+
+
+
+    .stat-cell:last-child {
+
+      border-right: none;
+
+    }
+
+
+
+    .stat-cell:hover {
+
+      background: var(--bg3);
+
+    }
+
+
+
+    .stat-num {
+
+      font-family: var(--serif);
+
+      font-size: 2.6rem;
+
+      font-weight: 300;
+
+      color: var(--heading);
+
+      line-height: 1;
+
+    }
+
+
+
+    .stat-num span {
+
+      font-size: 1.3rem;
+
+      color: var(--accent);
+
+    }
+
+
+
+    .stat-label {
+
+      margin-top: 0.6rem;
+
+      font-family: var(--mono);
+
+      font-size: 0.62rem;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      color: var(--muted);
+
+    }
+
+
+
+    /* ── Stats legend ─────────────────────────────────────── */
+
+    .stats-legend {
+
+      position: relative;
+
+      z-index: 1;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      gap: 1.25rem 2rem;
+
+      margin-top: 1.5rem;
+
+      padding: 0.75rem 1rem;
+
+      border: 1px solid var(--line);
+
+      border-radius: 4px;
+
+      background: var(--bg2);
+
+    }
+
+
+
+    .stats-legend-item {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.5rem;
+
+      font-family: var(--mono);
+
+      font-size: 0.62rem;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+      color: var(--muted);
+
+      text-decoration: none;
+
+      transition: color .2s ease, transform .15s ease;
+
+    }
+
+
+
+    .stats-legend-item:hover {
+
+      color: var(--heading);
+
+      transform: translateY(-1px);
+
+    }
+
+
+
+    .stats-legend-swatch {
+
+      width: 10px;
+
+      height: 10px;
+
+      border-radius: 50%;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .stats-legend-swatch--projects {
+
+      background: var(--accent);
+
+
+    }
+
+
+
+    .stats-legend-swatch--academic {
+
+      background: var(--glow-teal);
+
+
+    }
+
+
+
+    .stats-legend-swatch--fellowships {
+
+      background: var(--glow-stone);
+
+
+    }
+
+
+
+    .stats-legend-swatch--roles {
+
+      background: var(--glow-coral);
+
+
+    }
+
+
+
+    html[data-theme="light"] .stats-legend {
+
+      background: #ffffff;
+
+      border-color: rgba(0, 0, 0, 0.08);
+
+    }
+
+
+
+    html[data-theme="light"] .stats-legend-swatch {
+
+      box-shadow: none;
+
+    }
+
+
+
+    html[data-theme="light"] .stats-legend-item:hover {
+
+      color: var(--heading);
+
+    }
+
+
+
+    /* ── Quick-nav cards: base styles in shared modules/layout.css.
+
+       Padding values below are entangled with #stats in the same media
+
+       queries, so they stay inline; #quick-nav's own numbers match
+
+       layout.css exactly. ── */
+
+
+
+    /* ── 16:10 & 16:9 Screen Layout Optimization ──────────────── */
+
+    @media (min-width: 901px) and (max-height: 980px) {
+
+      #hero {
+
+        min-height: 0;
+
+        padding-top: calc(var(--nav-h, 76px) + 0.75rem);
+
+        padding-bottom: var(--section-separator-gap, 4.5rem);
+
+        gap: 2.5rem;
+
+      }
+
+
+
+      .hero-tag {
+
+        margin-bottom: 0.75rem;
+
+      }
+
+
+
+      .hero-desc {
+
+        margin-top: 1rem;
+
+        line-height: 1.6;
+
+      }
+
+
+
+      .hero-actions {
+
+        margin-top: 1.5rem;
+
+      }
+
+
+
+      .status-card {
+
+        padding: 1rem 1.25rem;
+
+      }
+
+
+
+      .status-label {
+
+        margin-bottom: 0.75rem;
+
+      }
+
+
+
+      .status-items {
+
+        gap: 0.5rem;
+
+      }
+
+
+
+      .status-item {
+
+        padding-bottom: 0.5rem;
+
+      }
+
+
+
+      .status-item-value {
+
+        font-size: 0.85rem;
+
+      }
+
+
+
+    }
+
+
+
+    @media (max-width: 1100px) {
+
+      #hero {
+
+        gap: 2.5rem;
+
+        padding: calc(var(--nav-h, 76px) + 1.5rem) var(--section-pad-x, 2rem) var(--section-separator-gap, 4.5rem);
+
+      }
+
+
+
+      #stats {
+
+        padding: var(--section-separator-gap, 4.5rem) var(--section-pad-x, 2rem);
+
+      }
+
+    }
+
+
+
+    @media (max-width: 900px) {
+
+      #hero {
+
+        grid-template-columns: 1fr;
+
+        padding: 7rem var(--section-pad-x, 1.25rem) var(--section-separator-gap, 3.5rem);
+
+        gap: 2.5rem;
+
+      }
+
+
+
+      .hero-left,
+
+      .hero-right {
+
+        min-width: 0;
+
+      }
+
+
+
+      .hero-right {
+
+        order: 1;
+
+      }
+
+
+
+      .hero-tag {
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+
+        white-space: nowrap;
+
+        min-width: 0;
+
+      }
+
+
+
+      .hero-name {
+
+        font-size: clamp(2.4rem, 9vw, 3.5rem);
+
+      }
+
+
+
+      .hero-desc {
+
+        max-width: 100%;
+
+      }
+
+
+
+      .hero-caption {
+
+        max-width: calc(100vw - 3rem);
+
+        white-space: normal;
+
+        overflow: visible;
+
+        text-overflow: clip;
+
+        word-break: break-word;
+
+        overflow-wrap: break-word;
+
+      }
+
+
+
+      .status-card {
+
+        padding: 1.5rem;
+
+      }
+
+
+
+      .status-item-value {
+
+        max-width: 55%;
+
+        word-break: break-word;
+
+        overflow-wrap: break-word;
+
+      }
+
+
+
+      #stats {
+
+        padding: var(--section-separator-gap, 3.5rem) var(--section-pad-x, 1.25rem);
+
+      }
+
+
+
+      .stats-strip {
+
+        grid-template-columns: repeat(2, 1fr);
+
+      }
+
+
+
+      .stat-cell:nth-child(2n) {
+
+        border-right: none;
+
+      }
+
+
+
+      .stat-cell:nth-child(-n+2) {
+
+        border-bottom: 1px solid var(--line);
+
+      }
+
+    }
+
+
+
+    @media (max-width: 480px) {
+
+      #hero {
+
+        padding: calc(var(--nav-h, 60px) + 1.25rem) var(--section-pad-x, 0.85rem) var(--section-separator-gap, 2.75rem);
+
+        gap: 1.75rem;
+
+      }
+
+
+
+      .hero-tag {
+
+        font-size: 0.58rem;
+
+        max-width: calc(100vw - 1.7rem);
+
+      }
+
+
+
+      .hero-name {
+
+        font-size: clamp(2rem, 9vw, 2.6rem);
+
+      }
+
+
+
+      .hero-caption {
+
+        max-width: calc(100vw - 1.7rem);
+
+        white-space: normal;
+
+        overflow: visible;
+
+        text-overflow: clip;
+
+        word-break: break-word;
+
+        overflow-wrap: break-word;
+
+        font-size: 0.82rem;
+
+      }
+
+
+
+      .hero-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0.6rem;
+
+      }
+
+
+
+      .hero-actions .btn {
+
+        width: 100%;
+
+        text-align: center;
+
+      }
+
+
+
+      .status-card {
+
+        padding: 1.1rem 0.9rem;
+
+      }
+
+
+
+      .status-label {
+
+        flex-wrap: wrap;
+
+        row-gap: 0.35rem;
+
+      }
+
+
+
+      .status-clock {
+
+        margin-left: 0;
+
+        width: 100%;
+
+      }
+
+
+
+      .status-item-value {
+
+        font-size: 0.82rem;
+
+        max-width: 60%;
+
+      }
+
+
+
+      #stats {
+
+        padding: var(--section-separator-gap, 2.75rem) var(--section-pad-x, 0.85rem);
+
+      }
+
+
+
+      .stats-strip {
+
+        grid-template-columns: 1fr;
+
+      }
+
+
+
+      .stat-cell {
+
+        border-right: none !important;
+
+        border-bottom: 1px solid var(--line);
+
+        padding: 1.25rem 0.75rem;
+
+      }
+
+
+
+      .stat-cell:last-child {
+
+        border-bottom: none;
+
+      }
+
+
+
+      .stat-num {
+
+        font-size: 2rem;
+
+      }
+
+    }
+
+
+
+    @media (max-width: 360px) {
+
+      #hero {
+
+        padding: calc(var(--nav-h, 56px) + 1rem) var(--section-pad-x, 0.65rem) var(--section-separator-gap, 2.25rem);
+
+      }
+
+
+
+      .hero-name {
+
+        font-size: 1.85rem;
+
+      }
+
+
+
+      .status-card {
+
+        padding: 0.9rem 0.75rem;
+
+      }
+
+
+
+      #stats {
+
+        padding: var(--section-separator-gap, 2.25rem) var(--section-pad-x, 0.65rem);
+
+      }
+
+    }
+
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+
+
+      .hero-tag,
+
+      .hero-name,
+
+      .hero-desc,
+
+      .hero-actions,
+
+      .hero-right {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+        animation: none !important;
+
+      }
+
+
+
+      .hero-glow {
+
+        animation: none !important;
+
+      }
+
+
+
+      .status-clock {
+
+        opacity: 1 !important;
+
+        animation: none !important;
+
+      }
+
+    }
+
+
+
+    .svg-badge-anchor { pointer-events: auto; }
+    .svg-badge-anchor:focus-visible .svg-badge-bezel {
+      stroke: var(--heading);
+      stroke-width: 3;
+    }
+    .hero-affiliation-caption {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin: 0 0 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-affiliation-toggle {
+      min-height: 44px;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .hero-affiliation-toggle:focus-visible,
+    .hero-portrait-stage:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .hero-affiliation-detail {
+      margin: 0.75rem auto 0;
+      max-width: 32ch;
+      min-height: 4.8em;
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .status-card .status-item { min-width: 0; }
+    .status-card .status-item-value {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 960px) {
+      .status-card .status-item {
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .status-card .status-item-value {
+        max-width: 100%;
+        width: 100%;
+        text-align: left;
+      }
+      .status-card .status-label { flex-wrap: wrap; gap: 0.5rem; }
+      .status-card .status-clock { margin-left: 0; width: 100%; }
+      .status-card .status-items,
+      .status-card .status-label { padding-right: 2.75rem; }
+      .hero-star-stage { max-width: 100%; }
+    }
+
+    /* CV lightbox: page-specific 80vh body sizing (vs default in modules/components.css) */
+
+
+
+    .lightbox-body {
+
+      flex: 1;
+
+      overflow: auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-height: 80vh;
+
+    }
+
+
+
+    .lightbox-body iframe {
+
+      width: 100%;
+
+      height: 80vh;
+
+      border: none;
+
+      display: block;
+
+    }
+
+
+
+    .lightbox-body img {
+
+      width: 100%;
+
+      max-height: 80vh;
+
+      border: none;
+
+      display: block;
+
+      object-fit: contain;
+
+    }
+
+    #work .work-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    #work .work-header-row .section-header {
+      margin-bottom: 0;
+    }
+
+    .work-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .work-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      opacity: 0.72;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .work-tab:hover { opacity: 1; }
+
+    .work-tab.active {
+      background: var(--accent);
+      color: var(--bg);
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    .work-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .work-tab-count {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .work-panel[hidden] { display: none; }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-a40, var(--accent));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .work-card-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+      background: var(--bg);
+    }
+
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .work-card:hover .work-card-media img {
+      transform: scale(1.02);
+    }
+
+    .work-card-media--contain {
+      background: #0f1115;
+    }
+
+    .work-card-media--contain img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .work-card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 1.2rem 1.35rem 1.25rem;
+      flex: 1;
+    }
+
+    .work-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .work-card-head {
+        flex-wrap: wrap;
+      }
+
+      .work-card-id {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .work-card-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .work-card-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .work-badge {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .work-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .work-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      margin-top: 0.15rem;
+    }
+
+    .work-card-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .work-card-link:hover,
+    .work-card-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .work-card-link--muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .work-card-link--muted:hover { color: var(--text); }
+
+  </style>
+
+<style>
+    @media (min-width: 601px) and (max-width: 1024px) {
+      #hero .desktop-intro { display: none; }
+      #hero .tablet-intro { display: block; font-size: 1.05rem; line-height: 1.65; }
+      #hero .hero-content-row { gap: 1.5rem; }
+      #hero .hero-actions a { min-height: 44px; }
+    }
+    @media (max-width: 600px) {
+      #hero .desktop-intro { display: none; }
+      #hero .mobile-intro { display: block; font-size: 1rem; line-height: 1.65; }
+      #hero .hero-left { display: flex; flex-direction: column; }
+      #hero .hero-actions { order: 1; margin-top: 1rem; gap: 0.65rem; }
+      #hero .hero-pills { order: 2; margin-top: 1.25rem; gap: 0.5rem; }
+      #hero .hero-caption { order: 3; }
+      #hero .hero-tag { white-space: normal; flex-wrap: wrap; }
+      #hero .hero-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+      #hero .mobile-intro a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+      #stats .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #stats .stat-cell { padding: 1rem 0.5rem; border-right: 0; }
+      #stats .stat-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+      #stats .stat-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    }
+</style>
+</head>
+
+
+
+<body>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="cursor" id="cursor">
+
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+
+  </div>
+
+
+
+  <noscript>
+
+    <nav aria-label="Primary navigation"><a href="index.html" class="nav-logo">ADT<span>.</span></a>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html" >Home</a></li>
+
+        <li><a href="projects.html">Projects</a></li>
+
+        <li><a href="experience.html">Experience</a></li>
+
+        <li><a href="achievements.html">Achievements</a></li>
+
+        <li><a href="about.html">About</a></li>
+
+        <li><a href="journey.html">Journey</a></li>
+
+      </ul>
+
+      <div class="nav-right"><a href="contact.html" class="nav-cta">Connect</a></div>
+
+    </nav>
+
+  </noscript>
+
+  <div id="siteNav"></div>
+
+
+
+  <main id="main-content">
+    <section id="lab-intro" aria-label="Lab">
+      <div class="section-header reveal">
+        <div class="section-num">Lab</div>
+        <h1 class="section-title">Site <em>tools</em></h1>
+      </div>
+    </section>
+    <section class="exploration-highlight" id="site-tools" aria-labelledby="site-tools-title">
+
+      <div class="exploration-heading">
+
+        <p class="exploration-eyebrow">Explore beyond the projects</p>
+
+        <h2 id="site-tools-title">A closer look at <em>how I work.</em></h2>
+
+        <p>Try the interactive tools, learn the shortcuts, or explore the research notes behind the work.</p>
+
+      </div>
+
+      <div class="exploration-links" role="tablist" aria-label="Explore tools and research">
+
+        <a href="#terminal-section" class="exploration-link" role="tab" id="tab-terminal" aria-selected="false" aria-expanded="false" aria-controls="panel-terminal" data-target="panel-terminal">
+
+          <span class="exploration-index">01 / INTERACT</span>
+
+          <h3>Dev terminal <span class="exploration-arrow" aria-hidden="true">↗</span></h3>
+
+          <p>Explore projects and skills through a command line built into this site.</p>
+
+          <span class="exploration-action" data-default="Try a command" data-active="Hide section ↑">Try a command</span>
+
+        </a>
+
+        <a href="#keymap" class="exploration-link is-active" role="tab" id="tab-keymap" aria-selected="true" aria-expanded="true" aria-controls="panel-keymap" data-target="panel-keymap">
+
+          <span class="exploration-index">02 / NAVIGATE</span>
+
+          <h3>Shortcuts &amp; controls <span class="exploration-arrow" aria-hidden="true">↗</span></h3>
+
+          <p>Find the command palette, keyboard navigation, and display guide.</p>
+
+          <span class="exploration-action" data-default="Find your shortcut" data-active="Hide section ↑">Hide section ↑</span>
+
+        </a>
+
+        <a href="#about-sign-in" class="exploration-link" role="tab" id="tab-research" aria-selected="false" aria-expanded="false" aria-controls="panel-research" data-target="panel-research">
+
+          <span class="exploration-index">03 / GO DEEPER</span>
+
+          <h3>Research &amp; specs <span class="exploration-arrow" aria-hidden="true">↗</span></h3>
+
+          <p>Learn about optional sign-in and access to additional technical notes.</p>
+
+          <span class="exploration-action" data-default="Explore research access" data-active="Hide section ↑">Explore research access</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+
+    <div class="exploration-panels-wrap" id="explorationPanelsWrap">
+
+      <!-- 01 Dev Terminal Panel -->
+
+      <div class="exploration-panel" id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" hidden>
+
+        <section id="terminal-section" class="terminal-section cv-auto" aria-label="Interactive Developer Terminal">
+
+      <div class="section-header reveal">
+
+        <div class="section-num">CLI</div>
+
+        <h2 class="section-title">Interactive <em>Dev Terminal</em></h2>
+
+      </div>
+
+      <div class="terminal-card reveal" id="adtTerminal">
+
+        <div class="terminal-header">
+
+          <div class="terminal-dots">
+
+            <span class="terminal-dot red"></span>
+
+            <span class="terminal-dot yellow"></span>
+
+            <span class="terminal-dot green"></span>
+
+          </div>
+
+          <span class="terminal-title">adt-shell — zsh — 80x24</span>
+
+          <div></div>
+
+        </div>
+
+        <div class="terminal-quick-cmds">
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="help">help</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="skills">skills</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="projects">projects</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="experience">experience</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="achievements">achievements</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="graph">graph</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="whatsnew">whatsnew</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="contact">contact</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="matrix">matrix</button>
+
+          <button type="button" class="terminal-quick-cmd" data-cmd="clear">clear</button>
+
+        </div>
+
+        <div class="terminal-body">
+
+          <div class="term-line">
+
+            <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
+
+              (v60.29).</span><br />
+
+            Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
+
+          </div>
+
+        </div>
+
+        <div class="terminal-input-row">
+
+          <span class="terminal-prompt-user"><span class="term-user">visitor@adt</span>:<span
+
+              class="term-path">~</span>$</span>
+
+          <input type="text" class="terminal-input" placeholder="Type a command (e.g. skills, projects, help)..."
+
+            aria-label="Terminal command input" autocomplete="off" spellcheck="false" />
+
+        </div>
+
+      </div>
+
+    </section>
+
+        <div class="exploration-panel-footer">
+
+          <button type="button" class="btn-ghost exploration-close-btn" data-close-target="panel-terminal">Hide section ↑</button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 02 Shortcuts & Controls Panel -->
+
+      <div class="exploration-panel is-open" id="panel-keymap" role="tabpanel" aria-labelledby="tab-keymap">
+
+        <section id="keymap" class="cv-auto" aria-label="Keyboard shortcuts and display guidance">
+
+      <div class="section-header reveal">
+
+        <div class="section-num">Reference</div>
+
+        <h2 class="section-title">Keymap &amp; <em>display guide</em></h2>
+
+      </div>
+
+      <div class="keymap-grid reveal">
+
+        <div class="keymap-card">
+
+          <div class="keymap-header">
+
+            <h3 class="keymap-card-title">
+
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="16" height="16" aria-hidden="true">
+
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+
+                <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M18 12h.001M7 16h10"/>
+
+              </svg>
+
+              <span>Essential Controls &amp; Shortcuts</span>
+
+            </h3>
+
+            <div class="keymap-spec-badge" title="Tuned for 400 nits OLED displays">
+
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="13" height="13" aria-hidden="true">
+
+                <circle cx="12" cy="12" r="5"/>
+
+                <line x1="12" y1="1" x2="12" y2="3"/>
+
+                <line x1="12" y1="21" x2="12" y2="23"/>
+
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+
+                <line x1="1" y1="12" x2="3" y2="12"/>
+
+                <line x1="21" y1="12" x2="23" y2="12"/>
+
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+
+              </svg>
+
+              <span>400 nits OLED &middot; Light &ge;20% &middot; Dark &ge;50%</span>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="keymap-items">
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Command Palette</span>
+
+                <span class="keymap-item-desc">Global search &amp; actions</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>/</kbd><span class="keymap-sep">or</span><kbd>Ctrl</kbd><span class="keymap-plus">+</span><kbd>K</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Shortcuts Cheat Sheet</span>
+
+                <span class="keymap-item-desc">Interactive visual HUD</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>?</kbd><span class="keymap-sep">or</span><kbd>Shift</kbd><span class="keymap-plus">+</span><kbd>/</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Toggle Color Mode</span>
+
+                <span class="keymap-item-desc">Dark and light contrast palettes</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>0</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Page Navigation</span>
+
+                <span class="keymap-item-desc">Jump to pages 1 (Home) &ndash; 7 (Connect)</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>1</kbd><span class="keymap-sep">&ndash;</span><kbd>7</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Guided Site Tour</span>
+
+                <span class="keymap-item-desc">Interactive spotlight walkthrough</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>Shift</kbd><span class="keymap-plus">+</span><kbd>T</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Universal Close</span>
+
+                <span class="keymap-item-desc">Dismiss any modal, palette, or drawer</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>Esc</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Graph / Tree View</span>
+
+                <span class="keymap-item-desc">Toggle ecosystem view on Work page</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>Shift</kbd><span class="keymap-plus">+</span><kbd>2</kbd>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="keymap-item">
+
+              <div class="keymap-item-info">
+
+                <span class="keymap-item-title">Track &amp; Card Toggles</span>
+
+                <span class="keymap-item-desc">Credentials track / expand page cards</span>
+
+              </div>
+
+              <div class="keymap-keys">
+
+                <kbd>Shift</kbd><span class="keymap-plus">+</span><kbd>4</kbd><span class="keymap-sep">/</span><kbd>Alt</kbd><span class="keymap-plus">+</span><kbd>2</kbd>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="keymap-footer">
+
+            <p class="keymap-note">Shortcuts automatically pause inside text fields. Both palettes tuned for low ambient contrast.</p>
+
+            <button type="button" class="keymap-modal-btn" onclick="if(typeof openShortcutsModal==='function')openShortcutsModal();" aria-label="Open complete keyboard shortcuts HUD">
+
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="15" height="15" aria-hidden="true">
+
+                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+
+                <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M18 12h.001M7 16h10"/>
+
+              </svg>
+
+              <span>View All Shortcuts HUD</span>
+
+              <kbd>?</kbd>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+        <div class="exploration-panel-footer">
+
+          <button type="button" class="btn-ghost exploration-close-btn" data-close-target="panel-keymap">Hide section ↑</button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 03 Research & Specs Panel -->
+
+      <div class="exploration-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+
+        <div class="access-tier-row">
+
+      <section id="about-sign-in" aria-label="About Sign In With Google" class="access-tier-col">
+
+        <div class="section-header reveal">
+
+          <div class="section-num">Access</div>
+
+          <h2 class="section-title">About <em>Sign in with Google</em></h2>
+
+        </div>
+
+        <div class="reveal access-card-inner">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"
+
+            stroke-linejoin="round" class="about-signin-icon">
+
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+
+          </svg>
+
+          <div class="about-signin-content">
+
+            <p class="about-signin-lead">
+
+              This site is my personal portfolio. <strong>Signing in with Google is
+
+                optional</strong> and only unlocks one extra content tier below — additional research notes and
+
+              specs. It's never required to read anything else on the site.
+
+            </p>
+
+            <ul class="about-signin-list">
+
+              <li>
+
+                Sign-in is handled <strong>entirely in your browser</strong> —
+
+                nothing is sent to a server.
+
+              </li>
+
+              <li>
+
+                Your name, email, and picture are used only to check which tier to show you, and stay on your
+
+                device.
+
+              </li>
+
+            </ul>
+
+            <p class="about-signin-sub">
+
+              See the <a href="privacy.html">Privacy Policy</a>
+
+              for full details.
+
+            </p>
+
+            <p class="about-signin-note">
+
+              I built this tier as a lightweight way to share deeper technical notes with recruiters and
+
+              collaborators without publishing them to every visitor by default — sign-in is just the simplest
+
+              gate for that, not an attempt to collect data.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- Higher Tier Access Gated Section -->
+
+      <section id="vip-exclusive" aria-label="Exclusive Higher Tier Access" class="access-tier-col">
+
+        <div class="section-header reveal">
+
+          <div class="section-num">Access Tier</div>
+
+          <h2 class="section-title">Additional <em>Research Notes</em> <span class="tier-badge tier-badge-vip">Shared Access</span></h2>
+
+        </div>
+
+        <div class="reveal access-card-inner" data-access-tier="vip" data-payload-id="index-vip">
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+
+    <div class="divider-wrap" id="master-divider-1" aria-hidden="true">
+
+      <div class="divider-edge divider-edge--left"></div>
+
+      <div class="divider"></div>
+
+      <div class="divider-node"></div>
+
+      <div class="divider"></div>
+
+      <div class="divider-edge divider-edge--right"></div>
+
+    </div>
+
+
+
+    <!-- Master Level Gated Section -->
+
+    <section id="master-exclusive" aria-label="Master Level Diagnostic Console" class="master-exclusive-section">
+
+      <div class="section-header reveal">
+
+        <div class="section-num">Master Level</div>
+
+        <h2 class="section-title">Diagnostic Console &amp; <em>Site Telemetry</em> <span
+
+            class="tier-badge tier-badge-master">Master Tier</span></h2>
+
+      </div>
+
+      <div class="reveal master-card-inner" data-access-tier="master" data-payload-id="index-master">
+
+      </div>
+
+    </section>
+
+        <div class="exploration-panel-footer">
+
+          <button type="button" class="btn-ghost exploration-close-btn" data-close-target="panel-research">Hide section ↑</button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+
+
+  <button class="back-top" id="backTop" aria-label="Back to top">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+
+      stroke-linejoin="round">
+
+      <polyline points="18 15 12 9 6 15" />
+
+    </svg>
+
+  </button>
+
+  <button class="back-top audio-toggle" id="audioToggle" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle sound (Shift+A)">
+
+    <svg class="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+
+    </svg>
+
+    <svg class="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+
+      <line x1="23" y1="9" x2="17" y2="15"/>
+
+      <line x1="17" y1="9" x2="23" y2="15"/>
+
+    </svg>
+
+  </button>
+
+  <div class="scroll-pct" id="scrollPct" aria-hidden="true">0%</div>
+
+
+
+  <footer role="contentinfo">
+
+    <noscript>
+
+      <div class="footer-inner" style="padding: 1.5rem 2rem; border-top: 1px solid var(--line, #30363d); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: var(--sans, sans-serif); font-size: 0.85rem; color: var(--muted, #8b949e);">
+
+        <div><strong>ADT.</strong> — Aaradhya Dev Tamrakar · Electronics &amp; AI/ML Engineer</div>
+
+        <div>
+
+          <a href="privacy.html" style="color: var(--accent, #58a6ff);">Privacy Policy</a> · <a href="terms.html" style="color: var(--accent, #58a6ff);">Terms of Service</a>
+
+        </div>
+
+      </div>
+
+    </noscript>
+
+    <div id="siteFooter"></div>
+
+  </footer>
+
+
+
+  <!-- CV lightbox -->
+
+  <div id="cert-lightbox" role="dialog" aria-modal="true" aria-label="Curriculum vitae viewer">
+
+    <div class="lightbox-inner">
+
+      <div class="lightbox-bar">
+
+        <span class="lightbox-label" id="lb-label">CV Preview</span>
+
+        <div class="lightbox-actions">
+
+          <a id="lb-download" class="lb-btn" title="Download CV" download>
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+
+              <polyline points="7 10 12 15 17 10" />
+
+              <line x1="12" y1="3" x2="12" y2="15" />
+
+            </svg>
+
+          </a>
+
+          <a id="lb-open" class="lb-btn" title="Open in new tab" target="_blank" rel="noopener">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+
+              <polyline points="15 3 21 3 21 9" />
+
+              <line x1="10" y1="14" x2="21" y2="3" />
+
+            </svg>
+
+          </a>
+
+          <button id="lb-close" class="lb-btn lb-close" aria-label="Close CV viewer">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+
+              stroke-linejoin="round">
+
+              <line x1="18" y1="6" x2="6" y2="18" />
+
+              <line x1="6" y1="6" x2="18" y2="18" />
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="lightbox-body" id="lb-body"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Cert/CV lightbox logic lives in assets/js/script.js (initLightbox) -->
+
+
+
+  <!-- Shared site script — must be last. Home-page widgets (Kathmandu
+
+       clock, live dates, last-commit badge) live in
+
+       assets/js/modules/home-widgets.js, loaded via its MODULES list. -->
+
+  <script src="assets/js/script.js" defer></script>
+
+</body>
+
+
+
+</html>
+

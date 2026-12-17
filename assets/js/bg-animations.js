@@ -1,6 +1,7 @@
 /* ============================================================
    BACKGROUND ANIMATIONS — SignalWaveBackground & PCBTraces
-   Loaded on index.html with defer; paused when offscreen / hidden.
+   Loaded on index.html with defer; ~30 fps, paused once the hero leaves the
+   viewport or the tab is hidden (canvas keeps its last frame).
    ============================================================ */
 
 class SignalWaveBackground {
@@ -38,7 +39,8 @@ class SignalWaveBackground {
         this.isObs = e.isIntersecting;
         if (this.isVis && this.isObs) this.start();
       });
-      obs.observe(this.canvas);
+      // canvases are position:fixed (always intersecting), so gate on the hero instead
+      obs.observe(document.getElementById('hero') || this.canvas);
     }
   }
   start() {
@@ -56,9 +58,15 @@ class SignalWaveBackground {
       this.animating = false;
       return;
     }
+    const now = performance.now();
+    if (this.last && now - this.last < 32) { // cap at ~30 fps
+      requestAnimationFrame(() => this.animate());
+      return;
+    }
+    this.t += this.last ? Math.min((now - this.last) / 16.7, 4) : 1; // time-based so 30 fps keeps the 60 fps speed
+    this.last = now;
     const { W, H, ctx } = this;
     ctx.clearRect(0, 0, W, H);
-    this.t += 1;
     const isDark = document.documentElement.getAttribute("data-theme") !== "light";
     const rgb1 = isDark ? "212,168,90" : "122,84,16";
     const rgb2 = isDark ? "109,191,170" : "11,107,99";
@@ -125,7 +133,8 @@ class PCBTraces {
         this.isObs = e.isIntersecting;
         if (this.isVis && this.isObs) this.start();
       });
-      obs.observe(this.canvas);
+      // canvases are position:fixed (always intersecting), so gate on the hero instead
+      obs.observe(document.getElementById('hero') || this.canvas);
     }
   }
   start() {
@@ -199,9 +208,15 @@ class PCBTraces {
       this.animating = false;
       return;
     }
+    const now = performance.now();
+    if (this.last && now - this.last < 32) { // cap at ~30 fps
+      requestAnimationFrame(() => this.animate());
+      return;
+    }
+    this.t += this.last ? Math.min((now - this.last) / 16.7, 4) : 1; // time-based so 30 fps keeps the 60 fps speed
+    this.last = now;
     const { W, H, ctx } = this;
     ctx.clearRect(0, 0, W, H);
-    this.t += 1;
     const isDark = document.documentElement.getAttribute("data-theme") !== "light";
     const col1 = isDark ? "rgba(212,168,90," : "rgba(122,84,16,";
     const col2 = isDark ? "rgba(109,191,170," : "rgba(11,107,99,";
