@@ -1,11 +1,11 @@
-﻿# Portfolio Website Tracker — v60.20
+﻿# Portfolio Website Tracker — v60.21
 
 Last updated: _2026-12-17_
 
 
 
 - **Design-taste alignment (#104)**: Brought the site in line with the design-taste house look.
-  - **Gold only**: Removed the six-preset accent picker (nav popover, `Alt+0`, cmdk entries, terminal `accent`/`color`). The code is archived verbatim in `dev-logs/archive/accent-picker/` with restore steps. A stale `adt-accent` key is cleared on load. The terminal `brand` gallery still shows every crest.
+  - **Gold only**: Removed the six-preset accent picker (nav popover, `Alt+0`, cmdk entries, terminal `accent`/`color`). The code is archived verbatim in `dev-logs/ACCENT_PICKER_ARCHIVE.md` with restore steps. A stale `adt-accent` key is cleared on load. The terminal `brand` gallery still shows every crest.
   - **Light theme**: Replaced the cream ground and burnt-orange accent with the house neutral grey (`#f4f4f3`) and dark gold (`#7a5410`, 6.9:1 on the ground). Added the house semantic tokens (`--panel`, `--raised`, `--accent-fill`, `--on-accent`, `--accent-edge`, `--control-border`, `--divider`, status colours) with the old names kept as aliases.
   - **No violet**: Violet category colours became `--glow-stone` (journey architecture, certifications, fellowships), blue (research status, skill bar) and teal (graph user dot). The graph palette in `scripts/generate_graph_data.py` was remapped to match.
   - **Glows show state only**: Removed resting glows from legend swatches, badges, window dots, sliders, modal cards and skill bars, and removed the idle Connect-button flicker. The 60 remaining hover, focus, active, live and progress glows carry `design-ok` notes.
@@ -922,7 +922,7 @@ eq$ server-side authorization*. Resolved stale reference to non-existent audit d
 
 | **Site Verification Suite (`verify.py`)** | **100% PASS (24/24 Categories)** — Zero errors, zero warnings. Content: 39 achievements, 30 projects, 36 journey nodes.                          |
 
-| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.20`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
+| **PWA Service Worker & Offline Caching**  | **Active (`aaradhya-portfolio-v60.21`)** — Cache-first static assets, network-first HTML navigation, offline contact form queue.                  |
 
 | **Mobile Responsiveness & CSS Cascade**   | **Optimized down to 280px viewports** — Responsive navigation drawer, fluid Explore grid, de-squished modals, auto-scaling Skill Radar canvas.   |
 

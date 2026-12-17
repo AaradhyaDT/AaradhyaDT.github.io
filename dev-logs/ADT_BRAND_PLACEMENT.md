@@ -15,7 +15,7 @@ The portrait introduces Aaradhya. The monogram identifies the site and signs the
 | Installed app | Gold ADT icons; a separate padded maskable export protects the entire mark. |
 | Social previews | One portrait, the full name, and a small gold signature in the shared 1200 by 630-pixel card. |
 
-Gold is the dark-mode identity. Light mode uses the ink-on-parchment crest on a neutral grey page. The accent picker was retired in #104 (archived in `archive/accent-picker/`), so only the terminal `brand` gallery shows the other crests. Installed-app and social assets keep a stable gold identity because they are exported independently of page theme state.
+Gold is the dark-mode identity. Light mode uses the ink-on-parchment crest on a neutral grey page. The accent picker was retired in #104 (archived in `ACCENT_PICKER_ARCHIVE.md`), so only the terminal `brand` gallery shows the other crests. Installed-app and social assets keep a stable gold identity because they are exported independently of page theme state.
 
 Use square assets for icons and preserve the 8:5 ratio of full artwork. Allow clear space around each mark. Keep branding free of repeating glints, image zoom, and stacked decorative borders. Home links need a visible focus indicator and an accessible name; images inside an already named link have empty alternative text.
 
