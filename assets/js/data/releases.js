@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.16",
-    date: "2026-12-16",
-    sha: "8a5ea9cac216d20a8e6070e218f3bf972857fa32",
-    title: "correct BiasAperture image count and project dates (#92) (#93)",
+    date: "2026-12-17",
+    sha: "e6e2928bb901897d525747622b2ae60f9c838426",
+    title: "update student role, fellowship and degree dates (#94) (#95)",
     highlights: []
   },
   {
