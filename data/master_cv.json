@@ -39,7 +39,7 @@
       "institution": "Kathmandu Engineering College, Institute of Engineering (IOE), Tribhuvan University",
       "degree": "Bachelor of Engineering (B.E.) in Electronics, Communication and Information Engineering",
       "location": "Kathmandu, Nepal",
-      "dates": "December 2022 – Expected May 2027",
+      "dates": "April 2023 – Expected May 2027",
       "status": "Final Year (Year IV, Part II — 8th / Final Semester)",
       "gpa": "Cumulative Average: ~75% across completed semesters",
       "coursework": [
@@ -71,7 +71,7 @@
       "id": "fusemachines",
       "title": "Fuse AI Fellow",
       "organization": "Fusemachines AI Fellowship 2026",
-      "dates": "2026 – Present (Active)",
+      "dates": "May 2026 – October 2026",
       "location": "Kathmandu, Nepal",
       "tags": [
         "master",
@@ -125,7 +125,7 @@
     },
     {
       "id": "nssr",
-      "title": "NSSR DataCamp Fellow (Cohort 2)",
+      "title": "NSSR DataCamp Fellow (Cohorts 2 and 3)",
       "organization": "Nepalese Society of Student Researchers",
       "dates": "April 2026 – Present",
       "location": "Kathmandu, Nepal",
@@ -135,7 +135,7 @@
         "research",
         "fullstack"
       ],
-      "summary": "Selected for competitive Cohort 2 fellowship with sponsored DataCamp access for applied data science and generative AI workflows.",
+      "summary": "Selected for Cohort 2 of the competitive six-month fellowship and continuing in Cohort 3, with sponsored DataCamp access for applied data science and generative AI workflows.",
       "bullets": [
         {
           "text": "Completed applied GenAI projects automating data cleaning, schema normalization, text analysis, and structured exploratory workflows; earned DataCamp CPE credit certificates.",
@@ -722,9 +722,9 @@
   ],
   "leadership_and_service": [
     {
-      "role": "Vice Chair (2026 – Present); Vice Secretary (2025 – 2026)",
+      "role": "Vice Chair (May 2026 – Present); Vice Secretary (May 2025 – May 2026)",
       "organization": "IEEE KEC KTM Student Branch",
-      "dates": "2025 – Present",
+      "dates": "May 2025 – Present",
       "location": "Kathmandu, Nepal",
       "tags": [
         "master",

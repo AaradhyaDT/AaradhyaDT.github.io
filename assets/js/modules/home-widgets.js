@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.15)
+   HOME WIDGETS — index.html-only status widgets (v60.16)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -58,7 +58,7 @@
 
       'live-fellowship': function (L) {
 
-        return L.fuseLabel + ' · NSSR DataCamp (C2)';
+        return L.fuseLabel + ' · NSSR DataCamp (C3)';
 
       },
 
@@ -604,7 +604,7 @@
 
       name: 'EPC Event Mgr',
 
-      org: 'Engineering Project Club',
+      org: 'Electronics Project Club',
 
       logo: 'assets/images/logos/epc-club-circle.webp',
 

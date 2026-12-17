@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.15",
+    version: "v60.16",
     date: "2026-12-16",
     sha: "8a5ea9cac216d20a8e6070e218f3bf972857fa32",
     title: "correct BiasAperture image count and project dates (#92) (#93)",

@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.15)
+   MODULE: ui.js — aaradhyadt.github.io (v60.16)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
@@ -892,7 +892,7 @@ function generateResumeJson(roleKey) {
         "institution": "Kathmandu Engineering College, IOE, Tribhuvan University",
         "area": "Electronics, Communication & Information Engineering",
         "studyType": "Bachelor of Engineering (BEI)",
-        "startDate": "2022-11-01",
+        "startDate": "2023-04-15",
         "endDate": "2027-05-01"
       }
     ],

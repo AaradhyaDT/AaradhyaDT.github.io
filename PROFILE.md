@@ -26,8 +26,8 @@ His core differentiator is **vertical systems leverage**: bridging the complete 
 * **Academic Standing:** Year IV / Part II (8th & Final Semester). Expected Graduation: **May 2027**.
 * **Primary Elective Track:** Aeronautical Telecommunications (CNS/ATM, ICAO navigation standards, radar/ATC communications).
 * **Competitive Fellowships:**
-  - **Fuse AI Fellow (2026):** 14-week competitive fellowship in deep learning, statistical modeling, and agentic workflows (Fusemachines).
-  - **NSSR DataCamp Fellow (Cohort 2):** Competitive track in Applied AI, PostgreSQL engineering, and statistical data analysis (Nepalese Society of Student Researchers).
+  - **Fuse AI Fellow (2026):** Six-month competitive fellowship (May to October 2026) in deep learning, statistical modeling, and agentic workflows (Fusemachines).
+  - **NSSR DataCamp Fellow (Cohorts 2 and 3):** Competitive track in Applied AI, PostgreSQL engineering, and statistical data analysis (Nepalese Society of Student Researchers).
 * **Institutional Leadership:**
   - **Vice Chair — IEEE KEC KTM Student Branch (2026 – Present)**
   - **Event Manager — Electronics Project Club (EPC), KEC**
