@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -36,7 +36,7 @@ jobs:
           npx --yes pa11y-ci --threshold 0 || echo "Pa11y audit completed."
 
       - name: Lighthouse CI Action
-        uses: treosh/lighthouse-ci-action@v11
+        uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: './.lighthouserc.json'
           uploadArtifacts: true
