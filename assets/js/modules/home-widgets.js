@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.31)
+   HOME WIDGETS — index.html-only status widgets (v60.32)
 
    Kathmandu clock · live date labels · last-commit badge.
 
@@ -738,7 +738,7 @@
 
           '<circle class="affiliation-target" cx="155" cy="35" r="27" fill="transparent" />' +
 
-          '<image class="svg-badge-image" href="' + aff.logo + '" x="137" y="17" width="36" height="36" clip-path="url(#' + clipId + ')" />' +
+          '<image class="svg-badge-image" data-affiliation-src="' + aff.logo + '" x="137" y="17" width="36" height="36" clip-path="url(#' + clipId + ')" />' +
 
           '<circle class="svg-badge-bezel" cx="155" cy="35" r="18.5" fill="none" stroke="#f3cf82" stroke-width="1.2" />' +
 
@@ -756,6 +756,19 @@
 
 
 
+    function hydrateBadges() {
+      stage.querySelectorAll('image[data-affiliation-src]:not([href])').forEach(image => {
+        image.setAttribute('href', image.dataset.affiliationSrc);
+      });
+    }
+    const phone = window.matchMedia('(max-width: 600px)');
+    if (!phone.matches || stage.classList.contains('is-expanded')) hydrateBadges();
+    if (!stage.dataset.starBound) {
+      phone.addEventListener('change', () => { if (!phone.matches) hydrateBadges(); });
+      stage.addEventListener('focusin', hydrateBadges);
+      stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hydrateBadges(); });
+    }
+
     var detail = document.getElementById('heroAffiliationDetail');
     stage.dataset.affiliationSummary = N + ' organizations behind my work.';
     var links = stage.querySelectorAll('.svg-badge-anchor');
@@ -771,6 +784,7 @@
       var toggle = document.getElementById('heroAffiliationToggle');
 
       function setExpanded(expanded) {
+        if (expanded) hydrateBadges();
         stage.classList.toggle('is-expanded', expanded);
         stage.classList.toggle('is-collapsed', !expanded);
         if (portrait) portrait.setAttribute('aria-expanded', String(expanded));
@@ -881,15 +895,67 @@
 
     initLastCommitBadge();
 
-    initHeroCrestScrollFade();
+    initLiveDates(); // depends on core.js applyLiveDates labels
 
-    initExplorationDropdown();
+    function bootInteractiveWidgets() {
 
-    initHeroStarAffiliations();
+      initHeroCrestScrollFade();
 
-    initWorkTabs();
+      initExplorationDropdown();
 
-    initLiveDates(); // last — depends on core.js applyLiveDates labels
+      initWorkTabs();
+
+    }
+
+    if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
+
+      setTimeout(bootInteractiveWidgets, 0);
+
+      var stage = document.getElementById('heroStarStage');
+
+      if (stage && !stage.dataset.starBound) {
+
+        var portrait = document.getElementById('heroPortraitStage');
+
+        var toggle = document.getElementById('heroAffiliationToggle');
+
+        var starReady = false;
+
+        var ensureStar = function (openAfter) {
+
+          if (starReady) return;
+
+          starReady = true;
+
+          initHeroStarAffiliations();
+
+          if (openAfter && toggle) toggle.click();
+
+        };
+
+        if (portrait) portrait.addEventListener('click', function () { ensureStar(true); }, { once: true });
+
+        if (toggle) toggle.addEventListener('click', function () { ensureStar(true); }, { once: true });
+
+        if (typeof window.requestIdleCallback === 'function') {
+
+          window.requestIdleCallback(function () { ensureStar(false); }, { timeout: 2500 });
+
+        } else {
+
+          setTimeout(function () { ensureStar(false); }, 600);
+
+        }
+
+      }
+
+    } else {
+
+      bootInteractiveWidgets();
+
+      initHeroStarAffiliations();
+
+    }
 
   }
 

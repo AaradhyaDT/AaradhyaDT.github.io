@@ -280,6 +280,16 @@
         <h1 class="section-title">Site <em>tools</em></h1>
       </div>
     </section>
+    <details class="responsive-disclosure lab-disclosure"><summary>Tools, shortcuts, and research notes</summary>
+    <script>
+      (() => {
+        const disclosure = document.currentScript.parentElement;
+        const compact = matchMedia('(max-width: 600px)');
+        const update = () => { disclosure.open = !compact.matches; };
+        update();
+        compact.addEventListener('change', update);
+      })();
+    </script>
     <section class="exploration-highlight" id="site-tools" aria-labelledby="site-tools-title">
 
       <div class="exploration-heading">
@@ -336,6 +346,7 @@
 
 
 
+    </details>
     <div class="exploration-panels-wrap" id="explorationPanelsWrap">
 
       <!-- 01 Dev Terminal Panel -->
@@ -402,7 +413,7 @@
 
             <span class="term-green">Welcome to Aaradhya Dev Tamrakar's Interactive Developer Terminal
 
-              (v60.31).</span><br />
+              (v60.32).</span><br />
 
             Type <span class="term-gold">'help'</span> or click the preset buttons above to explore.
 

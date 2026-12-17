@@ -267,9 +267,18 @@ function initBackgroundAnimations() {
 }
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(() => initBackgroundAnimations(), { timeout: 1500 });
-  } else {
-    window.addEventListener('load', () => setTimeout(initBackgroundAnimations, 200));
+  const canvasViewport = window.matchMedia("(min-width: 601px)");
+  function scheduleBackground() {
+    if (!canvasViewport.matches) return;
+    canvasViewport.removeEventListener("change", scheduleBackground);
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(initBackgroundAnimations, { timeout: 1500 });
+    } else if (document.readyState === "complete") {
+      setTimeout(initBackgroundAnimations, 200);
+    } else {
+      window.addEventListener("load", () => setTimeout(initBackgroundAnimations, 200), { once: true });
+    }
   }
+  canvasViewport.addEventListener("change", scheduleBackground);
+  scheduleBackground();
 }

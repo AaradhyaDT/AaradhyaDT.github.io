@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.31)
+   MODULE: ui.js — aaradhyadt.github.io (v60.32)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
@@ -1218,9 +1218,7 @@ function initResponsiveReading() {
   }
 
   disclose([...document.querySelectorAll('#hero .status-label, #hero .status-items')], 'Profile details', '(max-width: 600px)');
-  disclose([...document.querySelectorAll('#ecosystem-browser')], 'Explore project connections', '(max-width: 1024px)');
   disclose([...document.querySelectorAll('#projects > .project-category-nav, #projects > .projects-header-bar')], 'Browse categories and filters', '(max-width: 600px)', 'responsive-browse');
-  disclose([...document.querySelectorAll('#site-tools')], 'Tools, shortcuts, and research notes', '(max-width: 600px)');
   disclose([...document.querySelectorAll('#work > .featured-grid > .featured-card')].slice(3), 'Three more projects', '(max-width: 600px)', 'responsive-featured-more');
   document.querySelectorAll('.project-card-body .project-story').forEach(story => {
     const context = document.createElement('div');

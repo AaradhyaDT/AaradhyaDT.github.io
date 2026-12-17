@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.31",
+    version: "v60.32",
     date: "2026-12-17",
     sha: "a2b1c487c06b744fbfc0e45b913f23c86cf0b699",
     title: "update Fleet Orchestrator logo",

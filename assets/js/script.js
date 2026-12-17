@@ -1,10 +1,10 @@
 /* ============================================================
-   SHARED SCRIPT — aaradhyadt.github.io (v60.31)
+   SHARED SCRIPT — aaradhyadt.github.io (v60.32)
    Loaded on every page via <script src="assets/js/script.js">.
    Orchestrates core modules from assets/js/modules/
    ============================================================ */
 
-/* ── Dynamic Module Loader (v60.31) — Tiered Parallel ─────────── */
+/* ── Dynamic Module Loader (v60.32) — Tiered Parallel ─────────── */
 window.__modulesLoadedPromise = (async function () {
   // Modules grouped by dependency tier — each group loads concurrently via
   // Promise.all, but tiers execute sequentially (tier N+1 waits for tier N).
@@ -149,31 +149,47 @@ function bootSite() {
   if (typeof setActiveNav === 'function') setActiveNav();
   if (typeof renderQuickNav === 'function') renderQuickNav();
   if (typeof initThemeToggle === 'function') initThemeToggle();
-  if (typeof initKeyNav === 'function') initKeyNav();
   if (typeof initStatusDate === 'function') initStatusDate();
   if (typeof initHamburger === 'function') initHamburger();
-  if (typeof initScroll === 'function') initScroll();
-  if (typeof initReveal === 'function') initReveal();
-  if (typeof initCountUp === 'function') initCountUp();
-  if (typeof initTypedCaption === 'function') initTypedCaption();
-  if (typeof initCursor === 'function') initCursor();
-  if (typeof initLightbox === 'function') initLightbox();
-  if (typeof initGlobalSearch === 'function') initGlobalSearch();
   if (typeof initAccessControl === 'function') initAccessControl();
   if (typeof renderSiteFooter === 'function') renderSiteFooter();
-  if (typeof initServiceWorker === 'function') initServiceWorker();
-  if (typeof initNetworkStatusListeners === 'function') initNetworkStatusListeners();
-  if (typeof initTour === 'function') initTour();
-  if (typeof initTouchGestures === 'function') initTouchGestures();
-  if (typeof initSkillBars === 'function') initSkillBars();
-  if (typeof initScrollParallax === 'function') initScrollParallax();
-  if (typeof initSwipeNav === 'function') initSwipeNav();
-  if (typeof initAudioCues === 'function') initAudioCues();
-  if (typeof initReadingMetrics === 'function') initReadingMetrics();
-  if (typeof initFilterCountIndicators === 'function') initFilterCountIndicators();
-  if (typeof initSkillRadar === 'function') initSkillRadar(false);
-  if (typeof scheduleGA4 === 'function') scheduleGA4();
-  else if (typeof loadGA4 === 'function') window.addEventListener('load', loadGA4);
+
+  function bootInteractive() {
+    if (typeof initKeyNav === 'function') initKeyNav();
+    if (typeof initScroll === 'function') initScroll();
+    if (typeof initReveal === 'function') initReveal();
+    if (typeof initCountUp === 'function') initCountUp();
+    if (typeof initTypedCaption === 'function') initTypedCaption();
+    if (typeof initCursor === 'function') initCursor();
+    if (typeof initLightbox === 'function') initLightbox();
+    if (typeof initGlobalSearch === 'function') initGlobalSearch();
+  }
+
+  function bootEnhancements() {
+    if (typeof initServiceWorker === 'function') initServiceWorker();
+    if (typeof initNetworkStatusListeners === 'function') initNetworkStatusListeners();
+    if (typeof initTour === 'function') initTour();
+    if (typeof initTouchGestures === 'function') initTouchGestures();
+    if (typeof initSkillBars === 'function') initSkillBars();
+    if (typeof initScrollParallax === 'function') initScrollParallax();
+    if (typeof initSwipeNav === 'function') initSwipeNav();
+    if (typeof initAudioCues === 'function') initAudioCues();
+    if (typeof initReadingMetrics === 'function') initReadingMetrics();
+    if (typeof initFilterCountIndicators === 'function') initFilterCountIndicators();
+    if (typeof initSkillRadar === 'function') initSkillRadar(false);
+    if (typeof scheduleGA4 === 'function') scheduleGA4();
+    else if (typeof loadGA4 === 'function') window.addEventListener('load', loadGA4);
+  }
+
+  if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
+    setTimeout(function () {
+      bootInteractive();
+      setTimeout(bootEnhancements, 0);
+    }, 0);
+  } else {
+    bootInteractive();
+    bootEnhancements();
+  }
 }
 
 if (window.__modulesLoadedPromise) {
