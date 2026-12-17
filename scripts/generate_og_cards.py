@@ -100,25 +100,28 @@ def embedded_webp(relative_path: str) -> str:
 
 
 def render_identity_card() -> str:
-    """Compose the personal introduction with one portrait and one ADT signature."""
+    """Keep the portrait and text inside the central 630-pixel square."""
     portrait = embedded_webp("assets/images/photo.webp")
-    signature = embedded_webp("assets/images/branding/adt-gold.webp")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="identity-title">
-  <title id="identity-title">Aaradhya Dev Tamrakar - electronics student building ML systems and AI workflows</title>
-  <defs><clipPath id="portrait-circle"><circle cx="976" cy="285" r="148" /></clipPath></defs>
-  <rect width="1200" height="630" fill="#0f0e0c" />
-  <rect x="32" y="32" width="1136" height="566" rx="8" fill="none" stroke="#39352e" />
-  <image href="{signature}" x="64" y="64" width="112" height="70" />
-  <text x="64" y="202" fill="#d4a85a" font-family="monospace" font-size="16" letter-spacing="2">ELECTRONICS STUDENT · KATHMANDU</text>
-  <text x="60" y="292" fill="#f5f1e8" font-family="Georgia, serif" font-size="70">Aaradhya Dev</text>
-  <text x="60" y="372" fill="#d4a85a" font-family="Georgia, serif" font-size="70" font-style="italic">Tamrakar</text>
-  <text x="64" y="436" fill="#e4ded4" font-family="Arial, sans-serif" font-size="24">Building ML systems and efficient AI workflows.</text>
-  <circle cx="976" cy="285" r="156" fill="none" stroke="#d4a85a" />
-  <image href="{portrait}" x="828" y="137" width="296" height="296" preserveAspectRatio="xMidYMin slice" clip-path="url(#portrait-circle)" />
-  <path d="M64 500H1136" stroke="#39352e" />
-  <text x="64" y="553" fill="#b5ada0" font-family="Arial, sans-serif" font-size="20">ML evaluation · AI workflows · Embedded ML</text>
-  <text x="1136" y="553" text-anchor="end" fill="#d4a85a" font-family="monospace" font-size="18">aaradhyadt.github.io</text>
-</svg>'''
+    waves = ''.join(f'<path d="M-20 {135+i*9} C165 {580-i*6} 326 {5+i*4} 600 {220+i*3}"/>' for i in range(40))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Aaradhya Dev Tamrakar | AI/ML Engineering &amp; AI Workflows</title>
+<defs>
+<radialGradient id="ink" cy="36%" r="65%"><stop stop-color="#302317"/><stop offset="1" stop-color="#0e0d0c"/></radialGradient>
+<linearGradient id="gold"><stop stop-color="#b5833b"/><stop offset=".42" stop-color="#ffe0a0"/><stop offset="1" stop-color="#c89248"/></linearGradient>
+<clipPath id="head"><circle cx="600" cy="230" r="182"/></clipPath>
+<g id="wave" fill="none" stroke="url(#gold)" stroke-opacity=".47" stroke-width=".85">{waves}</g>
+</defs>
+<rect width="1200" height="630" fill="url(#ink)"/>
+<use href="#wave"/><use href="#wave" transform="translate(1200 0) scale(-1 1)"/>
+<g transform="translate(600 230)" stroke="url(#gold)">
+<circle r="196" fill="#110f0d" stroke-width="1"/>
+<circle r="189" fill="none" stroke-width="2.5"/>
+</g>
+<image href="{portrait}" x="418" y="48" width="364" height="364" preserveAspectRatio="xMidYMin slice" clip-path="url(#head)"/>
+<g text-anchor="middle">
+<text x="600" y="510" font-family="Georgia,serif" font-size="49" fill="#fff7e9">Aaradhya Dev <tspan font-style="italic" fill="#edbd71">Tamrakar</tspan></text>
+<text x="600" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="bold" letter-spacing="2.8" fill="#dfbc84">AI/ML ENGINEERING  ·  AI WORKFLOWS</text>
+</g></svg>'''
 
 
 def render_maskable_icon() -> str:
