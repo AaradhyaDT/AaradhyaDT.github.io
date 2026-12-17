@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.18",
+    version: "v60.19",
     date: "2026-12-17",
     sha: "c97ede71e646d93123a181b5f11be686ec42b112",
     title: "add general CV variant, IEEEXtreme rank and NEPCON role (#102) (#103)",
