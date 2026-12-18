@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: constants.js — aaradhyadt.github.io (v60.35)
+   MODULE: constants.js — aaradhyadt.github.io (v60.36)
    Site constants, social links, icons, and configuration metadata.
    ============================================================ */
 

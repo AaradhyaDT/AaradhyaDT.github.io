@@ -7,9 +7,9 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.35",
+    version: "v60.36",
     date: "2026-12-18",
-    sha: "173c0060a20ce848ad4c65a7ee1e44a0cce6fe43",
+    sha: "99124f66109c6231535cb398e97b2c8f4ef384e5",
     title: "harden downloader one-click setup (python store stub, private-clone error, playwright env var)",
     highlights: []
   },
