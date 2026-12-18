@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.35",
     date: "2026-12-18",
-    sha: "6026a7bf9798d9c10a7182fbd18b07849fc4bf60",
-    title: "add downloader-scripts one-click setup and showcase page",
+    sha: "173c0060a20ce848ad4c65a7ee1e44a0cce6fe43",
+    title: "harden downloader one-click setup (python store stub, private-clone error, playwright env var)",
     highlights: []
   },
   {

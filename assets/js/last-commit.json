@@ -1,6 +1,6 @@
 {
-  "sha": "6026a7bf9798d9c10a7182fbd18b07849fc4bf60",
-  "shortSha": "6026a7b",
-  "date": "2026-12-18T13:22:55+05:45",
-  "message": "feat(pages): add downloader-scripts one-click setup and showcase page"
+  "sha": "173c0060a20ce848ad4c65a7ee1e44a0cce6fe43",
+  "shortSha": "173c006",
+  "date": "2026-12-18T13:28:07+05:45",
+  "message": "fix(pages): harden downloader one-click setup (python store stub, private-clone error, playwright env var)"
 }
