@@ -281,7 +281,7 @@
                     <ul>
                         <li>Checks for <code>git</code>, <code>python</code>, and <code>ffmpeg</code> and installs any missing ones via <code>winget</code>.</li>
                         <li>Clones (or updates) <code>downloader-scripts</code> under <code>%USERPROFILE%\downloader-scripts</code> and downloads <code>yt-dlp.exe</code> if missing.</li>
-                        <li>Installs <code>pillow</code> for verified image downloads (pass <code>-WithPlaywright</code> if you also want Gate 3 Chromium capture).</li>
+                        <li>Installs <code>pillow</code> for verified image downloads (to also install Gate 3 Chromium capture, run <code>$env:UMD_WITH_PLAYWRIGHT='1'</code> before the setup command).</li>
                         <li>Registers Start Menu hotkeys (<code>Ctrl+Alt+Y</code>, <code>Ctrl+Alt+M</code>, <code>Ctrl+Alt+V</code>), creates a Desktop shortcut, and launches the hub.</li>
                     </ul>
                 </details>

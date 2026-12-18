@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.34",
+    version: "v60.35",
     date: "2026-12-18",
     sha: "6026a7bf9798d9c10a7182fbd18b07849fc4bf60",
     title: "add downloader-scripts one-click setup and showcase page",

@@ -28,20 +28,54 @@ function Ensure-WingetPackage {
     winget install --id $PackageId -e --accept-package-agreements --accept-source-agreements --silent
 }
 
+function Update-SessionPath {
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+}
+
+# The Windows Store "python" alias passes Get-Command but does not print a Python 3 version
+function Test-RealPython {
+    try {
+        $v = (& python --version 2>&1 | Out-String).Trim()
+        return ($LASTEXITCODE -eq 0 -and $v -match '^Python 3\.')
+    } catch {
+        return $false
+    }
+}
+
+function Ensure-Python {
+    if (Test-RealPython) {
+        Write-Host "[OK] Python 3 already installed." -ForegroundColor Green
+        return
+    }
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        throw "Python 3 is missing and winget is unavailable. Install Python.Python.3.12 manually."
+    }
+    Write-Host "[+] Installing Python 3 (Python.Python.3.12)..." -ForegroundColor Cyan
+    winget install --id Python.Python.3.12 -e --accept-package-agreements --accept-source-agreements --silent
+    Update-SessionPath
+    if (-not (Test-RealPython)) {
+        throw "Python 3 was installed but 'python' does not work in this window yet. Open a new PowerShell and run the setup again."
+    }
+}
+
 Write-Host "=== Universal Media Downloader Setup ===" -ForegroundColor Cyan
 Ensure-WingetPackage -CmdName "git" -PackageId "Git.Git" -Label "Git"
-Ensure-WingetPackage -CmdName "python" -PackageId "Python.Python.3.12" -Label "Python 3"
+Ensure-Python
 Ensure-WingetPackage -CmdName "ffmpeg" -PackageId "Gyan.FFmpeg" -Label "FFmpeg"
 
 # Refresh PATH in current session after winget installs
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+Update-SessionPath
 
 if (Test-Path (Join-Path $InstallDir ".git")) {
     Write-Host "[+] Updating existing install at $InstallDir..." -ForegroundColor Cyan
     git -C $InstallDir pull --rebase --autostash
+    if ($LASTEXITCODE -ne 0) { throw "git pull failed in $InstallDir." }
 } else {
     Write-Host "[+] Cloning repository into $InstallDir..." -ForegroundColor Cyan
     git clone $RepoUrl $InstallDir
+    if ($LASTEXITCODE -ne 0) {
+        throw "git clone failed for $RepoUrl. The repository may be private; it needs to be public (or shared with you) for this one-click setup to work."
+    }
 }
 
 $ytDlpExe = Join-Path $InstallDir "yt-dlp.exe"
@@ -52,7 +86,8 @@ if (-not (Test-Path $ytDlpExe)) {
 
 Write-Host "[+] Installing Python dependencies (pillow)..." -ForegroundColor Cyan
 python -m pip install --quiet --upgrade pillow
-if ($WithPlaywright) {
+# Also settable as an env var, because "irm ... | iex" cannot pass switches:  $env:UMD_WITH_PLAYWRIGHT='1'
+if ($WithPlaywright -or ($env:UMD_WITH_PLAYWRIGHT -eq '1')) {
     Write-Host "[+] Installing Playwright & Chromium for Gate 3..." -ForegroundColor Cyan
     python -m pip install --quiet --upgrade playwright
     python -m playwright install chromium
