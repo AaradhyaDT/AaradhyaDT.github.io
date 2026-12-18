@@ -488,6 +488,43 @@ html[data-theme="light"] .star-badge-tooltip {
   max-width: 500px;
   animation: fadeUp .9s .5s both;
 }
+.hero-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  margin-top: 0.35rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-decoration: none;
+  text-transform: uppercase;
+  animation: fadeUp .9s .54s both;
+  transition: color .2s ease, gap .2s ease;
+}
+.hero-profile-link:hover,
+.hero-profile-link:focus-visible {
+  color: var(--heading);
+  gap: 0.6rem;
+}
+.hero-profile-arrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.hero-profile-link:hover .hero-profile-arrow,
+.hero-profile-link:focus-visible .hero-profile-arrow {
+  transform: translate(2px, -2px);
+}
+.hero-profile-link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
 .hero-pills {
   margin-top: 1rem;
   display: flex;
@@ -1017,6 +1054,7 @@ html[data-theme="light"] .stats-legend-item:hover {
   .hero-tag,
   .hero-name,
   .hero-desc,
+  .hero-profile-link,
   .hero-actions,
   .hero-right {
     opacity: 1 !important;
@@ -1029,6 +1067,10 @@ html[data-theme="light"] .stats-legend-item:hover {
   .status-clock {
     opacity: 1 !important;
     animation: none !important;
+  }
+  .hero-profile-link,
+  .hero-profile-arrow {
+    transition: none;
   }
 }
 .svg-badge-anchor { pointer-events: auto; }
