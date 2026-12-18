@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.36",
+    version: "v60.37",
     date: "2026-12-18",
     sha: "7a589c74810cdffb54d7000fae09e6595ff6305f",
     title: "repoint v60.35 release sha to the rewritten commit (#131)",

@@ -9,6 +9,7 @@ PUBLIC_ROOT_FILES = {
     "site.webmanifest", "robots.txt", "sitemap.xml", "sw.js",
     "llms.txt", "llms-full.txt",
     "WinGovernor/index.html",
+    "downloader-scripts/index.html", "downloader-scripts/install.ps1",
 }
 PUBLIC_DATA_FILES = {
     "data/ecosystem.json", "data/output-captures.json",
