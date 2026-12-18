@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.34",
-    date: "2026-12-17",
-    sha: "c2c7d8456c453057b7d3d61acfe7ff1c7e4c674e",
-    title: "animate Fleet-Orchestrator logo on hover (#126) (#127)",
+    date: "2026-12-18",
+    sha: "6026a7bf9798d9c10a7182fbd18b07849fc4bf60",
+    title: "add downloader-scripts one-click setup and showcase page",
     highlights: []
   },
   {
