@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.37",
     date: "2026-12-18",
-    sha: "7a589c74810cdffb54d7000fae09e6595ff6305f",
-    title: "repoint v60.35 release sha to the rewritten commit (#131)",
+    sha: "3c2a107ba70616a4a26586580e8e16c35bb932e8",
+    title: "publish downloader-scripts page and installer (#132)",
     highlights: []
   },
   {
