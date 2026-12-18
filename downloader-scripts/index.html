@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Media Downloader — 3-Gate Sniffer &amp; Clipboard Hub</title>
+    <meta name="description" content="Platform-agnostic Windows media downloader combining yt-dlp, DOM/HLS stream sniffing, headless Playwright interception, multi-link batching, and live per-file progress.">
+    <link rel="canonical" href="https://aaradhyadt.github.io/downloader-scripts/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23262624'/%3E%3Cpath d='M128 56 L128 164 M84 124 L128 168 L172 124' fill='none' stroke='%23E58F70' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M68 196 L188 196' fill='none' stroke='%23E8E6DC' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg-canvas: #f8f7f4;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1efe9;
+            --bg-code: #141820;
+            --text-primary: #141820;
+            --text-secondary: #4a5568;
+            --text-code: #e2e8f0;
+            --border-subtle: #e2dfd7;
+            --border-strong: #cbd5e1;
+            --accent: #9e4a2a;
+            --accent-hover: #7f3a20;
+            --accent-soft: #faeee8;
+            --on-accent: #ffffff;
+            --shadow-sm: 0 1px 2px rgba(20, 24, 32, 0.05);
+            --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.07);
+            --radius: 12px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        html[data-theme="obsidian"] {
+            color-scheme: dark;
+            --bg-canvas: #0d1117;
+            --bg-surface: #161b22;
+            --bg-subtle: #1f2630;
+            --bg-code: #090d12;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-subtle: #2b3440;
+            --border-strong: #3b4656;
+            --accent: #e58f70;
+            --accent-hover: #f0ab91;
+            --accent-soft: #2e2320;
+            --on-accent: #090d12;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button { font-family: inherit; }
+        a { color: var(--accent); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        code { font-family: var(--font-mono); }
+        p code, li code {
+            font-size: 0.86em;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            overflow-wrap: anywhere;
+        }
+
+        .container { max-width: 1020px; margin: 0 auto; padding: 24px 20px 64px; }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0 28px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+        .arrow { transition: transform 350ms cubic-bezier(0.2, 0.75, 0.25, 1); }
+        .brand:hover .arrow, .brand:focus-visible .arrow { transform: translateY(10px); }
+        @media (prefers-reduced-motion: reduce) {
+            .arrow { transition: none; }
+            .brand:hover .arrow, .brand:focus-visible .arrow { transform: none; }
+        }
+        .topbar-actions { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: var(--bg-subtle); }
+        .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .btn-subtle { padding: 7px 12px; font-size: 0.82rem; border-color: var(--border-subtle); }
+
+        .hero { padding: 40px 0 32px; display: grid; gap: 18px; }
+        .eyebrow {
+            width: fit-content;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        h1 { margin: 0; font-size: clamp(1.85rem, 3.6vw, 2.55rem); line-height: 1.18; letter-spacing: -0.02em; }
+        .hero-copy { margin: 0; max-width: 70ch; font-size: 1.03rem; color: var(--text-secondary); }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .card h2 { margin: 0; font-size: 1.2rem; color: var(--text-primary); }
+        .card h2 + p { margin: 4px 0 18px; }
+
+        .cmd-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-code);
+            color: var(--text-code);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 8px 0;
+            font-size: 0.86rem;
+        }
+
+        .cmd-box code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .copy-btn {
+            flex-shrink: 0;
+            min-width: 92px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover { background: #334155; }
+        .copy-btn:focus-visible { outline-color: #e58f70; }
+
+        details { margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+        summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
+        li { margin-top: 8px; }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .tier-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tier-card h2 { margin: 0 0 10px; font-size: 1rem; }
+        .tier-card p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+
+        dialog {
+            width: min(420px, calc(100% - 40px));
+            padding: 20px 24px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        dialog::backdrop { background: rgba(9, 13, 18, 0.6); }
+        .dialog-head, .shortcut { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .dialog-head h2 { margin: 0; font-size: 1.1rem; }
+        .shortcuts { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.9rem; }
+        kbd {
+            min-width: 28px;
+            padding: 2px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: 5px;
+            background: var(--bg-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        footer {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <a class="brand" href="./">
+                <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+                    <rect width="256" height="256" rx="56" fill="#262624"/>
+                    <path class="arrow" d="M128 56 L128 164 M84 124 L128 168 L172 124" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M68 196 L188 196" fill="none" stroke="#E8E6DC" stroke-width="18" stroke-linecap="round"/>
+                </svg>
+                Universal Media Downloader
+            </a>
+            <div class="topbar-actions">
+                <button type="button" class="btn btn-subtle" id="shortcuts-open" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-keyshortcuts="?">?</button>
+                <button type="button" class="btn btn-subtle" id="theme-toggle" title="Switch theme (0)" aria-keyshortcuts="0">Obsidian Mode</button>
+                <a class="btn btn-subtle" href="../projects.html">&larr; Portfolio</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">Windows 10/11 &middot; Python 3.10+ &middot; 3-Gate Sniffer</span>
+                <h1>Universal Media Downloader &amp; Stream Sniffer.</h1>
+                <p class="hero-copy">
+                    A zero-friction Windows WPF clipboard hub and agent-ready JSON CLI. Routes YouTube &amp; YouTube Music through <code>yt-dlp</code> with live progress, while non-YouTube URLs run through a 3-Gate Sniffer cascade (<code>yt-dlp</code> GenericIE &rarr; DOM/HLS parser &rarr; headless Playwright network capture).
+                </p>
+                <nav class="hero-ctas" aria-label="Jump to section">
+                    <a class="btn btn-primary" href="#launch">Desktop Hub</a>
+                    <a class="btn" href="#cascade">3-Gate Sniffer</a>
+                    <a class="btn" href="#cli">Agent CLI &amp; Hotkeys</a>
+                </nav>
+            </section>
+
+            <section class="card" id="launch" aria-labelledby="launch-heading">
+                <h2 id="launch-heading">One-click setup for Windows 10/11</h2>
+                <p>Open PowerShell and paste this command to install prerequisites, clone the suite, fetch <code>yt-dlp.exe</code>, bind global hotkeys, and create a Desktop shortcut.</p>
+                <div class="cmd-box">
+                    <code id="install-command">irm https://aaradhyadt.github.io/downloader-scripts/install.ps1 | iex</code>
+                    <button type="button" class="copy-btn" data-copy="install-command" id="copy-command" aria-live="polite" title="Copy setup command (c)" aria-keyshortcuts="c">Copy</button>
+                </div>
+                <p style="margin-top:12px;">
+                    <a class="btn btn-subtle" id="download-installer" href="./install.ps1" download="install.ps1" title="Download install.ps1 (d)" aria-keyshortcuts="d">Download install.ps1</a>
+                    <span style="margin-left:10px;">Already installed? Run <code>.\download.bat</code> from your repo folder or press <code>Ctrl + Alt + Y</code>.</span>
+                </p>
+
+                <details>
+                    <summary>What this setup command does</summary>
+                    <ul>
+                        <li>Checks for <code>git</code>, <code>python</code>, and <code>ffmpeg</code> and installs any missing ones via <code>winget</code>.</li>
+                        <li>Clones (or updates) <code>downloader-scripts</code> under <code>%USERPROFILE%\downloader-scripts</code> and downloads <code>yt-dlp.exe</code> if missing.</li>
+                        <li>Installs <code>pillow</code> for verified image downloads (pass <code>-WithPlaywright</code> if you also want Gate 3 Chromium capture).</li>
+                        <li>Registers Start Menu hotkeys (<code>Ctrl+Alt+Y</code>, <code>Ctrl+Alt+M</code>, <code>Ctrl+Alt+V</code>), creates a Desktop shortcut, and launches the hub.</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>Smart Routing &amp; Modes</summary>
+                    <ul>
+                        <li><strong>Video</strong>: Defaults to the <code>universal_sniffer.py</code> 3-Gate Cascade for general sites, while keeping <code>youtube.com</code>, <code>music.youtube.com</code>, <code>youtu.be</code>, and playlists on direct <code>yt-dlp</code>.</li>
+                        <li><strong>Audio</strong>: Extracts <code>MP3</code>, <code>FLAC</code>, <code>M4A</code>, <code>OPUS</code>, or <code>WAV</code> at best quality with embedded cover art and metadata tags.</li>
+                        <li><strong>Image</strong>: Downloads verified raster images from direct image URLs or static HTML pages (<code>og:image</code> / <code>&lt;img&gt;</code>) to <code>Pictures</code>.</li>
+                        <li><strong>Captions &amp; Probe</strong>: Extracts subtitles/descriptions to <code>.captions.txt</code> + clipboard, or inspects stream metadata without downloading.</li>
+                    </ul>
+                </details>
+
+                <details>
+                    <summary>Multi-Link Batch &amp; Live Per-File Progress</summary>
+                    <ul>
+                        <li>Paste multiple URLs separated by newlines, spaces, commas, or semicolons; duplicates are stripped automatically and a live badge shows how many links are queued.</li>
+                        <li>Each queued URL gets its own progress bar showing percentage, speed, ETA, and post-processing stage (merge, audio convert, metadata embed), plus an overall batch bar.</li>
+                        <li>Closing the progress window cancels remaining downloads cleanly; it auto-closes on full success and stays open on failures.</li>
+                    </ul>
+                </details>
+            </section>
+
+            <section class="tier-grid" id="cascade" aria-label="Core capabilities">
+                <article class="tier-card">
+                    <h2>Gate 1 &middot; yt-dlp Universal</h2>
+                    <p>Uses 1,800+ site extractors and <code>GenericIE</code> with automatic cookie resolution (<code>cookies.txt</code> &rarr; Edge &rarr; Brave &rarr; Chrome) and throttled 24-hour nightly updates.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Gate 2 &middot; DOM &amp; HLS Parser</h2>
+                    <p>Inspects HTTP media headers, <code>&lt;video&gt;</code>/<code>&lt;source&gt;</code> tags, <code>og:video</code>, <code>twitter:player:stream</code>, JSON-LD <code>VideoObject</code>, and embedded <code>.mp4</code>/<code>.m3u8</code> streams.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Gate 3 &middot; Headless Sniffer</h2>
+                    <p>Falls back to Playwright Chromium network interception with play-first triggering to capture runtime XHR/fetch streams and mux HLS via <code>ffmpeg</code>.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Verified Image Ingest</h2>
+                    <p>Validates raster image bytes with Pillow before saving, preventing corrupt or HTML-redirect payloads from polluting your <code>Pictures</code> folder.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Playlist &amp; Archive Safe</h2>
+                    <p>Defaults to <code>--no-playlist</code> for single watch links inside playlists, revealing a playlist checkbox only when <code>list=</code> is detected in the URL.</p>
+                </article>
+                <article class="tier-card">
+                    <h2>Windows Toast Alerts</h2>
+                    <p>Fires native Windows Toast notifications on batch start and completion; clicking the notification opens the exact output folder in Explorer.</p>
+                </article>
+            </section>
+
+            <section class="card" id="cli" aria-labelledby="cli-heading">
+                <h2 id="cli-heading">Agent JSON CLI &amp; Global Hotkeys</h2>
+                <p>Use <code>agent-download.bat</code> for deterministic JSON output (<code>probe</code>, <code>video</code>, <code>audio</code>, <code>captions</code>, <code>image</code>) or install Start Menu hotkeys.</p>
+                <div class="cmd-box">
+                    <code id="cli-command">.\agent-download.bat --url "https://example.com/video" --mode probe --json</code>
+                    <button type="button" class="copy-btn" data-copy="cli-command">Copy</button>
+                </div>
+                <div class="cmd-box">
+                    <code id="hotkey-command">powershell -ExecutionPolicy Bypass -File .\scripts\setup-hotkeys.ps1</code>
+                    <button type="button" class="copy-btn" data-copy="hotkey-command">Copy</button>
+                </div>
+                <details>
+                    <summary>Installed Global Shortcuts</summary>
+                    <ul>
+                        <li><code>Ctrl + Alt + Y</code> &mdash; Opens the interactive Universal Media Downloader popup.</li>
+                        <li><code>Ctrl + Alt + M</code> &mdash; Instant headless MP3 audio download from clipboard.</li>
+                        <li><code>Ctrl + Alt + V</code> &mdash; Instant headless 1080p video download from clipboard.</li>
+                    </ul>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <span>Universal Media Downloader (<code>downloader-scripts</code>) &middot; by <a href="https://aaradhyadt.github.io/">Aaradhya Dev Tamrakar</a></span>
+            <span><a href="../projects.html">All Projects</a></span>
+        </footer>
+    </div>
+
+    <dialog id="shortcuts" closedby="any" aria-labelledby="shortcuts-heading">
+        <div class="dialog-head">
+            <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+            <form method="dialog"><button class="btn btn-subtle" aria-label="Close shortcuts">Esc</button></form>
+        </div>
+        <ul class="shortcuts">
+            <li class="shortcut"><span>Switch Paper / Obsidian theme</span><kbd>0</kbd></li>
+            <li class="shortcut"><span>Copy Windows setup command</span><kbd>c</kbd></li>
+            <li class="shortcut"><span>Download install.ps1</span><kbd>d</kbd></li>
+            <li class="shortcut"><span>Show or hide this list</span><kbd>?</kbd></li>
+        </ul>
+    </dialog>
+
+    <script>
+        document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const target = document.getElementById(btn.dataset.copy);
+                if (!target) return;
+                try {
+                    await navigator.clipboard.writeText(target.textContent);
+                    btn.textContent = "Copied";
+                } catch {
+                    btn.textContent = "Copy failed";
+                }
+                setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+            });
+        });
+
+        const themeButton = document.getElementById("theme-toggle");
+        themeButton.addEventListener("click", () => {
+            const dark = document.documentElement.dataset.theme !== "obsidian";
+            document.documentElement.dataset.theme = dark ? "obsidian" : "paper";
+            themeButton.textContent = dark ? "Paper Mode" : "Obsidian Mode";
+        });
+
+        const shortcuts = document.getElementById("shortcuts");
+        const toggleShortcuts = () => shortcuts.open ? shortcuts.close() : shortcuts.showModal();
+        document.getElementById("shortcuts-open").addEventListener("click", toggleShortcuts);
+
+        const copyPrimary = document.getElementById("copy-command");
+        const buttonForKey = { "0": themeButton, c: copyPrimary, d: document.getElementById("download-installer") };
+        document.addEventListener("keydown", (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+            if (event.key === "?") toggleShortcuts();
+            else if (!shortcuts.open) buttonForKey[event.key.toLowerCase()]?.click();
+        });
+    </script>
+</body>
+</html>

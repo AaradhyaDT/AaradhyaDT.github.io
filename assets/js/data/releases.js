@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.33",
+    version: "v60.34",
     date: "2026-12-17",
     sha: "c2c7d8456c453057b7d3d61acfe7ff1c7e4c674e",
     title: "animate Fleet-Orchestrator logo on hover (#126) (#127)",
