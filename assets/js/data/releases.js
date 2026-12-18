@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.36",
     date: "2026-12-18",
-    sha: "99124f66109c6231535cb398e97b2c8f4ef384e5",
-    title: "harden downloader one-click setup (python store stub, private-clone error, playwright env var)",
+    sha: "7a589c74810cdffb54d7000fae09e6595ff6305f",
+    title: "repoint v60.35 release sha to the rewritten commit (#131)",
     highlights: []
   },
   {
