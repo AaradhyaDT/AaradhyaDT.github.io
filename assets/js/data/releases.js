@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.42",
     date: "2026-12-19",
-    sha: "e0bd54563fc514bb0b1d038e12b9343d621e86a5",
-    title: "match BiasAperture pure white light canvas background",
+    sha: "e09f5486d216e0d6626ef7d02189705cd9963754",
+    title: "use looping 3-gate animated logo SVG in header",
     highlights: []
   },
   {
