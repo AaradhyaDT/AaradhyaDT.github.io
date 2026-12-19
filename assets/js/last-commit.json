@@ -1,6 +1,6 @@
 {
-  "sha": "6e76de42d3ed59a691e981971e2a7f7451bee533",
-  "shortSha": "6e76de4",
-  "date": "2026-12-19T16:28:05+05:45",
-  "message": "feat(downloader): add short /downloader/ install page with extension setup"
+  "sha": "6a7015e5f98722935073ed238f13875535826fcc",
+  "shortSha": "6a7015e",
+  "date": "2026-12-19T16:30:22+05:45",
+  "message": "style(downloader): match /downloader/ logo SVG and colors to project palette"
 }
