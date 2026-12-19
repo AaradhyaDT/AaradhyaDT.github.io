@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Service Worker — Aaradhya Dev Tamrakar Portfolio (v60.39)
+   Service Worker — Aaradhya Dev Tamrakar Portfolio (v60.40)
    Provides offline capability & asset caching for fast return visits.
    ========================================================================== */
 
-const CACHE_NAME = 'aaradhya-portfolio-v60.39';
+const CACHE_NAME = 'aaradhya-portfolio-v60.40';
 
 const STATIC_ASSETS = [
   './',

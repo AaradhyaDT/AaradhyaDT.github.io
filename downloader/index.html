@@ -16,6 +16,7 @@
             --bg-code: #0f0e0c;
             --text-primary: #171512;
             --text-secondary: #4e483f;
+            --text-muted: #6b6357;
             --text-code: #eeeae2;
             --border-subtle: #e0d9cc;
             --border-strong: #c8beae;
@@ -23,11 +24,12 @@
             --accent-hover: #6e4f18;
             --accent-soft: #f5ecd8;
             --accent-secondary: #1e705c;
+            --accent-secondary-soft: #e3f2ee;
             --on-accent: #ffffff;
             --shadow-sm: 0 1px 2px rgba(15, 14, 12, 0.05);
             --shadow-md: 0 8px 24px rgba(15, 14, 12, 0.07);
-            --radius: 12px;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --radius: 20px;
+            --font-sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
         }
 
@@ -39,12 +41,15 @@
             --bg-code: #0a0908;
             --text-primary: #eeeae2;
             --text-secondary: #b8b0a4;
+            --text-muted: #857c6f;
+            --text-code: #eeeae2;
             --border-subtle: #2c2822;
             --border-strong: #423c33;
             --accent: #d4a85a;
             --accent-hover: #e1b86d;
-            --accent-soft: #262015;
+            --accent-soft: rgba(212, 168, 90, 0.14);
             --accent-secondary: #6dbfaa;
+            --accent-secondary-soft: rgba(109, 191, 170, 0.14);
             --on-accent: #0f0e0c;
             --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
             --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -67,7 +72,7 @@
         p code, li code {
             font-size: 0.86em;
             padding: 2px 6px;
-            border-radius: 5px;
+            border-radius: 6px;
             background: var(--bg-subtle);
             border: 1px solid var(--border-subtle);
             overflow-wrap: anywhere;
@@ -85,65 +90,182 @@
             flex-wrap: wrap;
         }
 
-        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand-emblem {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
         .arrow { transition: transform 350ms cubic-bezier(0.2, 0.75, 0.25, 1); }
         .brand:hover .arrow, .brand:focus-visible .arrow { transform: translateY(10px); }
         @media (prefers-reduced-motion: reduce) {
             .arrow { transition: none; }
             .brand:hover .arrow, .brand:focus-visible .arrow { transform: none; }
         }
-        .topbar-actions { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+
+        .topbar-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 16px;
-            border-radius: 8px;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 500;
             border: 1px solid var(--border-strong);
             background: var(--bg-surface);
             color: var(--text-primary);
             text-decoration: none;
             cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
         .btn:hover { background: var(--bg-subtle); }
-        .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 8px 24px -8px rgba(140, 101, 32, 0.45);
+        }
+        html[data-theme="obsidian"] .btn-primary {
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.25), 0 8px 24px -8px rgba(212, 168, 90, 0.5);
+        }
         .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-        .btn-subtle { padding: 7px 12px; font-size: 0.82rem; border-color: var(--border-subtle); }
 
-        .hero { padding: 40px 0 32px; display: grid; gap: 18px; }
+        .btn-teal {
+            background: var(--accent-secondary-soft);
+            border-color: rgba(109, 191, 170, 0.45);
+            color: var(--accent-secondary);
+        }
+        .btn-teal:hover { background: var(--accent-secondary-soft); border-color: var(--accent-secondary); }
+
+        .btn-subtle { padding: 7px 13px; font-size: 0.82rem; border-color: var(--border-subtle); }
+
+        .hero {
+            padding: 44px 0 36px;
+            display: grid;
+            gap: 20px;
+            background:
+                radial-gradient(closest-side at 86% 6%, rgba(212, 168, 90, 0.14), rgba(212, 168, 90, 0)) no-repeat,
+                radial-gradient(closest-side at 68% 0%, rgba(109, 191, 170, 0.09), rgba(109, 191, 170, 0)) no-repeat;
+        }
+
         .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             width: fit-content;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
         }
 
-        h1 { margin: 0; font-size: clamp(1.85rem, 3.6vw, 2.55rem); line-height: 1.18; letter-spacing: -0.02em; }
-        .hero-copy { margin: 0; max-width: 70ch; font-size: 1.03rem; color: var(--text-secondary); }
-        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 4.6vw, 3.25rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+        }
+
+        .hero-copy {
+            margin: 0;
+            max-width: 68ch;
+            font-size: 1.03rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
 
         .card {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
             box-shadow: var(--shadow-md);
-            padding: 24px;
+            padding: 26px;
             margin-top: 16px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .card-header p {
+            margin: 4px 0 0;
             font-size: 0.9rem;
             color: var(--text-secondary);
         }
 
-        .card h2 { margin: 0; font-size: 1.2rem; color: var(--text-primary); }
-        .card h2 + p { margin: 4px 0 18px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(212, 168, 90, 0.35);
+            white-space: nowrap;
+        }
+
+        .badge.teal {
+            background: var(--accent-secondary-soft);
+            color: var(--accent-secondary);
+            border-color: rgba(109, 191, 170, 0.4);
+        }
 
         .cmd-box {
             display: flex;
@@ -151,37 +273,39 @@
             gap: 12px;
             background: var(--bg-code);
             color: var(--text-code);
-            border-radius: 10px;
+            border: 1px solid #2c2822;
+            border-radius: 14px;
             padding: 14px 16px;
-            margin: 8px 0;
+            margin: 10px 0;
             font-size: 0.86rem;
         }
 
         .cmd-box code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
         .copy-btn {
             flex-shrink: 0;
-            min-width: 92px;
-            padding: 7px 12px;
-            border-radius: 6px;
+            min-width: 88px;
+            padding: 7px 14px;
+            border-radius: 999px;
             border: 1px solid #3a342c;
             background: #221f1a;
             color: #eeeae2;
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.78rem;
+            font-weight: 500;
             cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        .copy-btn:hover { background: #302b24; }
+        .copy-btn:hover { background: #302b24; border-color: #d4a85a; }
         .copy-btn:focus-visible { outline-color: #d4a85a; }
 
         details { margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
-        summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
+        summary { cursor: pointer; font-weight: 500; color: var(--text-primary); }
         li { margin-top: 8px; }
 
         .tier-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 14px;
             margin: 24px 0;
         }
 
@@ -189,18 +313,42 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 22px;
             box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .tier-card h2 { margin: 0 0 10px; font-size: 1rem; }
+        .tier-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .tier-card h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+        }
+
         .tier-card p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
-        .tier-card.live-sniffer { border-color: var(--accent-secondary); }
+
+        .tier-card.live-sniffer {
+            border-color: var(--accent-secondary);
+            background: linear-gradient(180deg, var(--accent-secondary-soft) 0%, var(--bg-surface) 48%);
+        }
+
+        .tier-card.live-sniffer .tier-kicker,
         .tier-card.live-sniffer h2 { color: var(--accent-secondary); }
 
         dialog {
             width: min(420px, calc(100% - 40px));
-            padding: 20px 24px;
+            padding: 22px 24px;
             border: 1px solid var(--border-strong);
             border-radius: var(--radius);
             background: var(--bg-surface);
@@ -208,27 +356,27 @@
             box-shadow: var(--shadow-md);
         }
 
-        dialog::backdrop { background: rgba(9, 13, 18, 0.6); }
+        dialog::backdrop { background: rgba(15, 14, 12, 0.65); }
         .dialog-head, .shortcut { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        .dialog-head h2 { margin: 0; font-size: 1.1rem; }
-        .shortcuts { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.9rem; }
+        .dialog-head h2 { margin: 0; font-size: 1.1rem; font-weight: 500; }
+        .shortcuts { list-style: none; margin: 14px 0 0; padding: 0; font-size: 0.9rem; }
         kbd {
             min-width: 28px;
             padding: 2px 8px;
             border: 1px solid var(--border-strong);
-            border-radius: 5px;
+            border-radius: 6px;
             background: var(--bg-subtle);
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-align: center;
         }
 
         footer {
-            margin-top: 36px;
-            padding-top: 18px;
+            margin-top: 40px;
+            padding-top: 20px;
             border-top: 1px solid var(--border-subtle);
             font-size: 0.82rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             display: flex;
             justify-content: space-between;
             gap: 12px;
@@ -240,7 +388,7 @@
     <div class="container">
         <header class="topbar">
             <a class="brand" href="./">
-                <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
+                <svg class="brand-emblem" viewBox="0 0 256 256" aria-hidden="true">
                     <rect width="256" height="256" rx="56" fill="#0f0e0c"/>
                     <g stroke-width="12" stroke-linecap="round" fill="none">
                         <path stroke="#857c6f" d="M52 62 H106 M150 62 H204"/>
@@ -261,27 +409,32 @@
 
         <main>
             <section class="hero">
-                <span class="eyebrow">Windows 10/11 &middot; Python 3.10+ &middot; Browser Extension &amp; 3-Gate Sniffer</span>
+                <span class="eyebrow">Windows 10/11 &middot; Python 3.10+ &middot; MV3 Extension &amp; 3-Gate Sniffer</span>
                 <h1>Universal Media Downloader &amp; Stream Sniffer.</h1>
                 <p class="hero-copy">
                     A zero-friction Windows WPF clipboard hub, Manifest V3 live browser stream sniffer, and agent-ready JSON CLI. Captures play-first streams (<code>.m3u8</code>, <code>.mpd</code>, <code>.mp4</code>, <code>.webm</code>) straight from Chrome, Edge, Brave, or Vivaldi, and routes URLs through <code>yt-dlp</code> or a 3-Gate Sniffer cascade.
                 </p>
                 <nav class="hero-ctas" aria-label="Jump to section">
                     <a class="btn btn-primary" href="#launch">Desktop Hub</a>
-                    <a class="btn" href="#extension">Browser Extension</a>
+                    <a class="btn btn-teal" href="#extension">Browser Extension</a>
                     <a class="btn" href="#cascade">3-Gate Sniffer</a>
                     <a class="btn" href="#cli">Agent CLI &amp; Hotkeys</a>
                 </nav>
             </section>
 
             <section class="card" id="launch" aria-labelledby="launch-heading">
-                <h2 id="launch-heading">One-click setup for Windows 10/11</h2>
-                <p>Open PowerShell and paste this command to install prerequisites, clone the suite, fetch <code>yt-dlp.exe</code>, bind global hotkeys, and create a Desktop shortcut.</p>
+                <div class="card-header">
+                    <div>
+                        <h2 id="launch-heading">One-click setup for Windows 10/11</h2>
+                        <p>Open PowerShell and paste this command to install prerequisites, clone the suite, fetch <code>yt-dlp.exe</code>, bind global hotkeys, and create a Desktop shortcut.</p>
+                    </div>
+                    <span class="badge">v2.0 &middot; PowerShell</span>
+                </div>
                 <div class="cmd-box">
                     <code id="install-command">irm https://aaradhyadt.github.io/downloader/install.ps1 | iex</code>
                     <button type="button" class="copy-btn" data-copy="install-command" id="copy-command" aria-live="polite" title="Copy setup command (c)" aria-keyshortcuts="c">Copy</button>
                 </div>
-                <p style="margin-top:12px;">
+                <p style="margin-top:14px;">
                     <a class="btn btn-subtle" id="download-installer" href="./install.ps1" download="install.ps1" title="Download install.ps1 (d)" aria-keyshortcuts="d">Download install.ps1</a>
                     <span style="margin-left:10px;">Already installed? Run <code>.\download.bat</code> from your repo folder or press <code>Ctrl + Alt + Y</code>.</span>
                 </p>
@@ -317,8 +470,13 @@
             </section>
 
             <section class="card" id="extension" aria-labelledby="extension-heading">
-                <h2 id="extension-heading">Browser Extension (Chrome / Edge / Brave / Vivaldi)</h2>
-                <p>For videos that must be played first before they can be downloaded. Captures live <code>.m3u8</code>, <code>.mpd</code>, <code>.mp4</code>, and <code>.webm</code> streams along with their <code>Referer</code>, <code>Origin</code>, and <code>User-Agent</code> headers, and sends them over zero-port Chromium Native Messaging to your local hub.</p>
+                <div class="card-header">
+                    <div>
+                        <h2 id="extension-heading">Browser Extension (Chrome / Edge / Brave / Vivaldi)</h2>
+                        <p>For videos that must be played first before they can be downloaded. Captures live <code>.m3u8</code>, <code>.mpd</code>, <code>.mp4</code>, and <code>.webm</code> streams along with their <code>Referer</code>, <code>Origin</code>, and <code>User-Agent</code> headers, and sends them over zero-port Chromium Native Messaging to your local hub.</p>
+                    </div>
+                    <span class="badge teal">MV3 &middot; Native Host</span>
+                </div>
                 <ol>
                     <li>Open <code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, or <code>vivaldi:extensions</code> and enable <strong>Developer mode</strong>.</li>
                     <li>Click <strong>Load unpacked</strong> and select <code>%USERPROFILE%\downloader-scripts\extension</code>.</li>
@@ -350,34 +508,45 @@
 
             <section class="tier-grid" id="cascade" aria-label="Core capabilities">
                 <article class="tier-card live-sniffer">
+                    <span class="tier-kicker">Gate 0 &middot; In-Tab</span>
                     <h2>Live Browser Sniffer</h2>
                     <p>Passively captures playing <code>.m3u8</code>, <code>.mpd</code>, <code>.mp4</code>, and <code>.webm</code> streams directly in your real browser tab with <code>Referer</code>/<code>Origin</code>/<code>User-Agent</code> intact — no headless launch needed.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Gate 1 &middot; yt-dlp Universal</h2>
+                    <span class="tier-kicker">Gate 1 &middot; Extractors</span>
+                    <h2>yt-dlp Universal</h2>
                     <p>Uses 1,800+ site extractors and <code>GenericIE</code> with automatic cookie resolution (<code>cookies.txt</code> &rarr; Edge &rarr; Brave &rarr; Chrome) and throttled 24-hour nightly updates.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Gate 2 &middot; DOM &amp; HLS Parser</h2>
+                    <span class="tier-kicker">Gate 2 &middot; Static</span>
+                    <h2>DOM &amp; HLS Parser</h2>
                     <p>Inspects HTTP media headers, <code>&lt;video&gt;</code>/<code>&lt;source&gt;</code> tags, <code>og:video</code>, <code>twitter:player:stream</code>, JSON-LD <code>VideoObject</code>, and embedded <code>.mp4</code>/<code>.m3u8</code> streams.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Gate 3 &middot; Headless Sniffer</h2>
+                    <span class="tier-kicker">Gate 3 &middot; Fallback</span>
+                    <h2>Headless Sniffer</h2>
                     <p>Falls back to Playwright Chromium network interception with play-first triggering to capture runtime XHR/fetch streams and mux HLS via <code>ffmpeg</code>.</p>
                 </article>
                 <article class="tier-card">
+                    <span class="tier-kicker">Safety &middot; Media</span>
                     <h2>Verified Image Ingest</h2>
                     <p>Validates raster image bytes with Pillow before saving, preventing corrupt or HTML-redirect payloads from polluting your <code>Pictures</code> folder.</p>
                 </article>
                 <article class="tier-card">
+                    <span class="tier-kicker">Safety &middot; Queue</span>
                     <h2>Playlist &amp; Archive Safe</h2>
                     <p>Defaults to <code>--no-playlist</code> for single watch links inside playlists, revealing a playlist checkbox only when <code>list=</code> is detected in the URL.</p>
                 </article>
             </section>
 
             <section class="card" id="cli" aria-labelledby="cli-heading">
-                <h2 id="cli-heading">Agent JSON CLI &amp; Global Hotkeys</h2>
-                <p>Use <code>agent-download.bat</code> for deterministic JSON output (<code>probe</code>, <code>video</code>, <code>audio</code>, <code>captions</code>, <code>image</code>) or install Start Menu hotkeys.</p>
+                <div class="card-header">
+                    <div>
+                        <h2 id="cli-heading">Agent JSON CLI &amp; Global Hotkeys</h2>
+                        <p>Use <code>agent-download.bat</code> for deterministic JSON output (<code>probe</code>, <code>video</code>, <code>audio</code>, <code>captions</code>, <code>image</code>) or install Start Menu hotkeys.</p>
+                    </div>
+                    <span class="badge">CLI &middot; Automation</span>
+                </div>
                 <div class="cmd-box">
                     <code id="cli-command">.\agent-download.bat --url "https://example.com/video" --mode probe --json</code>
                     <button type="button" class="copy-btn" data-copy="cli-command">Copy</button>

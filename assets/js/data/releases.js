@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.39",
+    version: "v60.40",
     date: "2026-12-19",
     sha: "6a7015e5f98722935073ed238f13875535826fcc",
     title: "match /downloader/ logo SVG and colors to project palette",

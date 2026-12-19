@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.39)
+   MODULE: ui.js — aaradhyadt.github.io (v60.40)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
