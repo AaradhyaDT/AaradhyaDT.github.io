@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.40",
+    version: "v60.41",
     date: "2026-12-19",
     sha: "dfa79185c7524f3dc9ec8c4bd65fc88fc864d4a5",
     title: "apply BiasAperture/fuse.ai theme with logo palette",
