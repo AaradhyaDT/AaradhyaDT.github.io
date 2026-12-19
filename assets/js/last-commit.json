@@ -1,6 +1,6 @@
 {
-  "sha": "6a7015e5f98722935073ed238f13875535826fcc",
-  "shortSha": "6a7015e",
-  "date": "2026-12-19T16:30:22+05:45",
-  "message": "style(downloader): match /downloader/ logo SVG and colors to project palette"
+  "sha": "dfa79185c7524f3dc9ec8c4bd65fc88fc864d4a5",
+  "shortSha": "dfa7918",
+  "date": "2026-12-19T16:32:23+05:45",
+  "message": "style(downloader): apply BiasAperture/fuse.ai theme with logo palette"
 }
