@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.41",
     date: "2026-12-19",
-    sha: "dfa79185c7524f3dc9ec8c4bd65fc88fc864d4a5",
-    title: "apply BiasAperture/fuse.ai theme with logo palette",
+    sha: "e0bd54563fc514bb0b1d038e12b9343d621e86a5",
+    title: "match BiasAperture pure white light canvas background",
     highlights: []
   },
   {
