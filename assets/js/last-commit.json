@@ -1,6 +1,6 @@
 {
-  "sha": "3c2a107ba70616a4a26586580e8e16c35bb932e8",
-  "shortSha": "3c2a107",
-  "date": "2026-12-18T14:15:41+05:45",
-  "message": "fix(pages): publish downloader-scripts page and installer (#132)"
+  "sha": "6e76de42d3ed59a691e981971e2a7f7451bee533",
+  "shortSha": "6e76de4",
+  "date": "2026-12-19T16:28:05+05:45",
+  "message": "feat(downloader): add short /downloader/ install page with extension setup"
 }

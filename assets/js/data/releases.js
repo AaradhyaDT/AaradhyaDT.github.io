@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.38",
-    date: "2026-12-18",
-    sha: "3c2a107ba70616a4a26586580e8e16c35bb932e8",
-    title: "publish downloader-scripts page and installer (#132)",
+    date: "2026-12-19",
+    sha: "6e76de42d3ed59a691e981971e2a7f7451bee533",
+    title: "add short /downloader/ install page with extension setup",
     highlights: []
   },
   {
