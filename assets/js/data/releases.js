@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.37",
+    version: "v60.38",
     date: "2026-12-18",
     sha: "3c2a107ba70616a4a26586580e8e16c35bb932e8",
     title: "publish downloader-scripts page and installer (#132)",
