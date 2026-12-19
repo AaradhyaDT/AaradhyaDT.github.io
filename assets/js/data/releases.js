@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.41",
+    version: "v60.42",
     date: "2026-12-19",
     sha: "e0bd54563fc514bb0b1d038e12b9343d621e86a5",
     title: "match BiasAperture pure white light canvas background",
