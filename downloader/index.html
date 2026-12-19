@@ -6,25 +6,26 @@
     <title>Universal Media Downloader — 3-Gate Sniffer, Extension &amp; Clipboard Hub</title>
     <meta name="description" content="Platform-agnostic Windows media downloader combining a live browser stream sniffer extension, yt-dlp, DOM/HLS parsing, headless Playwright interception, multi-link batching, and live per-file progress.">
     <link rel="canonical" href="https://aaradhyadt.github.io/downloader/">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23262624'/%3E%3Cpath d='M128 56 L128 164 M84 124 L128 168 L172 124' fill='none' stroke='%23E58F70' stroke-width='22' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M68 196 L188 196' fill='none' stroke='%23E8E6DC' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230f0e0c'/%3E%3Cg stroke-width='12' stroke-linecap='round' fill='none'%3E%3Cpath stroke='%23857c6f' d='M52 62 H106 M150 62 H204'/%3E%3Cpath stroke='%23857c6f' d='M74 92 H106 M150 92 H182'/%3E%3Cpath stroke='%236dbfaa' d='M96 122 H106 M150 122 H160'/%3E%3C/g%3E%3Cpath d='M128 40 V178 M94 146 L128 180 L162 146' fill='none' stroke='%23d4a85a' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 176 V208 H196 V176' fill='none' stroke='%23eeeae2' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <style>
         :root {
             color-scheme: light;
-            --bg-canvas: #f8f7f4;
+            --bg-canvas: #f8f6f2;
             --bg-surface: #ffffff;
-            --bg-subtle: #f1efe9;
-            --bg-code: #141820;
-            --text-primary: #141820;
-            --text-secondary: #4a5568;
-            --text-code: #e2e8f0;
-            --border-subtle: #e2dfd7;
-            --border-strong: #cbd5e1;
-            --accent: #9e4a2a;
-            --accent-hover: #7f3a20;
-            --accent-soft: #faeee8;
+            --bg-subtle: #efeae1;
+            --bg-code: #0f0e0c;
+            --text-primary: #171512;
+            --text-secondary: #4e483f;
+            --text-code: #eeeae2;
+            --border-subtle: #e0d9cc;
+            --border-strong: #c8beae;
+            --accent: #8c6520;
+            --accent-hover: #6e4f18;
+            --accent-soft: #f5ecd8;
+            --accent-secondary: #1e705c;
             --on-accent: #ffffff;
-            --shadow-sm: 0 1px 2px rgba(20, 24, 32, 0.05);
-            --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.07);
+            --shadow-sm: 0 1px 2px rgba(15, 14, 12, 0.05);
+            --shadow-md: 0 8px 24px rgba(15, 14, 12, 0.07);
             --radius: 12px;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -32,18 +33,19 @@
 
         html[data-theme="obsidian"] {
             color-scheme: dark;
-            --bg-canvas: #0d1117;
-            --bg-surface: #161b22;
-            --bg-subtle: #1f2630;
-            --bg-code: #090d12;
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --border-subtle: #2b3440;
-            --border-strong: #3b4656;
-            --accent: #e58f70;
-            --accent-hover: #f0ab91;
-            --accent-soft: #2e2320;
-            --on-accent: #090d12;
+            --bg-canvas: #0f0e0c;
+            --bg-surface: #181613;
+            --bg-subtle: #221f1a;
+            --bg-code: #0a0908;
+            --text-primary: #eeeae2;
+            --text-secondary: #b8b0a4;
+            --border-subtle: #2c2822;
+            --border-strong: #423c33;
+            --accent: #d4a85a;
+            --accent-hover: #e1b86d;
+            --accent-soft: #262015;
+            --accent-secondary: #6dbfaa;
+            --on-accent: #0f0e0c;
             --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
             --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
         }
@@ -161,16 +163,16 @@
             min-width: 92px;
             padding: 7px 12px;
             border-radius: 6px;
-            border: 1px solid #334155;
-            background: #1e293b;
-            color: #f8fafc;
+            border: 1px solid #3a342c;
+            background: #221f1a;
+            color: #eeeae2;
             font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
         }
 
-        .copy-btn:hover { background: #334155; }
-        .copy-btn:focus-visible { outline-color: #e58f70; }
+        .copy-btn:hover { background: #302b24; }
+        .copy-btn:focus-visible { outline-color: #d4a85a; }
 
         details { margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
         summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
@@ -193,6 +195,8 @@
 
         .tier-card h2 { margin: 0 0 10px; font-size: 1rem; }
         .tier-card p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+        .tier-card.live-sniffer { border-color: var(--accent-secondary); }
+        .tier-card.live-sniffer h2 { color: var(--accent-secondary); }
 
         dialog {
             width: min(420px, calc(100% - 40px));
@@ -237,9 +241,14 @@
         <header class="topbar">
             <a class="brand" href="./">
                 <svg width="28" height="28" viewBox="0 0 256 256" aria-hidden="true">
-                    <rect width="256" height="256" rx="56" fill="#262624"/>
-                    <path class="arrow" d="M128 56 L128 164 M84 124 L128 168 L172 124" fill="none" stroke="#E58F70" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M68 196 L188 196" fill="none" stroke="#E8E6DC" stroke-width="18" stroke-linecap="round"/>
+                    <rect width="256" height="256" rx="56" fill="#0f0e0c"/>
+                    <g stroke-width="12" stroke-linecap="round" fill="none">
+                        <path stroke="#857c6f" d="M52 62 H106 M150 62 H204"/>
+                        <path stroke="#857c6f" d="M74 92 H106 M150 92 H182"/>
+                        <path stroke="#6dbfaa" d="M96 122 H106 M150 122 H160"/>
+                    </g>
+                    <path class="arrow" d="M128 40 V178 M94 146 L128 180 L162 146" fill="none" stroke="#d4a85a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M60 176 V208 H196 V176" fill="none" stroke="#eeeae2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 Universal Media Downloader
             </a>
@@ -340,7 +349,7 @@
             </section>
 
             <section class="tier-grid" id="cascade" aria-label="Core capabilities">
-                <article class="tier-card">
+                <article class="tier-card live-sniffer">
                     <h2>Live Browser Sniffer</h2>
                     <p>Passively captures playing <code>.m3u8</code>, <code>.mpd</code>, <code>.mp4</code>, and <code>.webm</code> streams directly in your real browser tab with <code>Referer</code>/<code>Origin</code>/<code>User-Agent</code> intact — no headless launch needed.</p>
                 </article>

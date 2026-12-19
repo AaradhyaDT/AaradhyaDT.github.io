@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: access.js — aaradhyadt.github.io (v60.38)
+   MODULE: access.js — aaradhyadt.github.io (v60.39)
    Access control, VIP gates, and Google OAuth integration.
    ============================================================ */
 

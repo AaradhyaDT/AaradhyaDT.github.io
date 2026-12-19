@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.38",
+    version: "v60.39",
     date: "2026-12-19",
     sha: "6e76de42d3ed59a691e981971e2a7f7451bee533",
     title: "add short /downloader/ install page with extension setup",
