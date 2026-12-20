@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Universal Media Downloader — 3-Gate Sniffer, Extension &amp; Clipboard Hub</title>
     <meta name="description" content="Platform-agnostic Windows media downloader combining a live browser stream sniffer extension, yt-dlp, DOM/HLS parsing, headless Playwright interception, multi-link batching, and live per-file progress.">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://aaradhyadt.github.io/downloader/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230f0e0c'/%3E%3Cg stroke-width='12' stroke-linecap='round' fill='none'%3E%3Cpath stroke='%23857c6f' d='M52 62 H106 M150 62 H204'/%3E%3Cpath stroke='%23857c6f' d='M74 92 H106 M150 92 H182'/%3E%3Cpath stroke='%236dbfaa' d='M96 122 H106 M150 122 H160'/%3E%3C/g%3E%3Cpath d='M128 40 V178 M94 146 L128 180 L162 146' fill='none' stroke='%23d4a85a' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 176 V208 H196 V176' fill='none' stroke='%23eeeae2' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <style>
@@ -448,7 +449,7 @@
                 <div class="card-header">
                     <div>
                         <h2 id="launch-heading">One-click setup for Windows 10/11</h2>
-                        <p>Open PowerShell and paste this command to install prerequisites, clone the suite, fetch <code>yt-dlp.exe</code>, bind global hotkeys, and create a Desktop shortcut.</p>
+                        <p>Open PowerShell and paste this command to install prerequisites, download the suite (SHA-256 verified), fetch <code>yt-dlp.exe</code>, bind global hotkeys, and create a Desktop shortcut.</p>
                     </div>
                     <span class="badge">v2.0 &middot; PowerShell</span>
                 </div>
@@ -464,8 +465,8 @@
                 <details>
                     <summary>What this setup command does</summary>
                     <ul>
-                        <li>Checks for <code>git</code>, <code>python</code>, and <code>ffmpeg</code> and installs any missing ones via <code>winget</code>.</li>
-                        <li>Clones (or updates) <code>downloader-scripts</code> under <code>%USERPROFILE%\downloader-scripts</code> and downloads <code>yt-dlp.exe</code> if missing.</li>
+                        <li>Checks for <code>python</code> and <code>ffmpeg</code> and installs any missing ones via <code>winget</code>.</li>
+                        <li>Downloads <a href="./downloader-scripts.zip">downloader-scripts.zip</a> (<a href="./downloader-scripts.zip.sha256">SHA-256</a>), verifies the checksum, extracts (or updates) it under <code>%USERPROFILE%\downloader-scripts</code> and downloads <code>yt-dlp.exe</code> if missing.</li>
                         <li>Installs <code>pillow</code> for verified image downloads (to also install Gate 3 Chromium capture, run <code>$env:UMD_WITH_PLAYWRIGHT='1'</code> before the setup command).</li>
                         <li>Registers Start Menu hotkeys (<code>Ctrl+Alt+Y</code>, <code>Ctrl+Alt+M</code>, <code>Ctrl+Alt+V</code>), creates a Desktop shortcut, and launches the hub.</li>
                     </ul>
