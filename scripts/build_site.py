@@ -10,6 +10,7 @@ PUBLIC_ROOT_FILES = {
     "llms.txt", "llms-full.txt",
     "WinGovernor/index.html",
     "downloader/index.html", "downloader/install.ps1",
+    "downloader/downloader-scripts.zip", "downloader/downloader-scripts.zip.sha256",
     "downloader-scripts/index.html", "downloader-scripts/install.ps1",
 }
 PUBLIC_DATA_FILES = {

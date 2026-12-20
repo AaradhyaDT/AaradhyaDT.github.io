@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.42",
+    version: "v60.43",
     date: "2026-12-19",
     sha: "e09f5486d216e0d6626ef7d02189705cd9963754",
     title: "use looping 3-gate animated logo SVG in header",

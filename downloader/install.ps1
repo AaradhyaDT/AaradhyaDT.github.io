@@ -2,15 +2,18 @@
 .SYNOPSIS
     One-click setup for Universal Media Downloader (downloader-scripts).
 .DESCRIPTION
-    Installs missing prerequisites (Git, Python, FFmpeg) via winget, clones or updates
-    downloader-scripts, fetches yt-dlp.exe, installs Pillow, registers global hotkeys,
-    optionally registers the browser extension Native Messaging host, and creates a
-    Desktop shortcut.
+    Installs missing prerequisites (Python, FFmpeg) via winget, downloads the downloader-scripts
+    bundle (a zip from this site, SHA-256 verified) into the install folder, fetches yt-dlp.exe,
+    installs Pillow, registers global hotkeys, optionally registers the browser extension
+    Native Messaging host, and creates a Desktop shortcut. Re-running updates the scripts and
+    keeps cookies.txt, downloads.txt and yt-dlp.exe.
+    -DownloadOnly downloads, verifies and extracts the bundle, then stops (for inspection or testing).
 #>
 [CmdletBinding()]
 param(
     [string]$InstallDir = $(Join-Path $env:USERPROFILE "downloader-scripts"),
-    [string]$RepoUrl = "https://github.com/Aaradhya-Dev-Tamrakar/downloader-scripts.git",
+    [string]$BundleUrl = "https://aaradhyadt.github.io/downloader/downloader-scripts.zip",
+    [switch]$DownloadOnly,
     [switch]$WithPlaywright,
     [string]$ExtensionId = $env:UMD_EXTENSION_ID
 )
@@ -60,25 +63,48 @@ function Ensure-Python {
     }
 }
 
+# Downloads the zip and its SHA-256 file from the same site, verifies, then extracts over the install folder.
+# Files you created (cookies.txt, downloads.txt, yt-dlp.exe) are not in the zip, so they are kept.
+function Install-Bundle {
+    $ProgressPreference = "SilentlyContinue"   # Windows PowerShell 5.1 downloads are very slow with the progress bar
+    $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("umd-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $tmp -Force | Out-Null
+    try {
+        $zip = Join-Path $tmp "downloader-scripts.zip"
+        $sha = "$zip.sha256"
+        Write-Host "[+] Downloading the downloader-scripts bundle..." -ForegroundColor Cyan
+        Invoke-WebRequest -Uri $BundleUrl -OutFile $zip -UseBasicParsing
+        Invoke-WebRequest -Uri "$BundleUrl.sha256" -OutFile $sha -UseBasicParsing
+        $expected = ((Get-Content $sha -Raw).Trim() -split '\s+')[0]
+        if ($expected -notmatch '^[0-9a-fA-F]{64}$') {
+            throw "The checksum file is not a SHA-256 value. Nothing was installed."
+        }
+        $actual = (Get-FileHash -Path $zip -Algorithm SHA256).Hash
+        if ($actual -ne $expected) {   # PowerShell string comparison ignores case
+            throw "Checksum mismatch for the bundle (expected $expected, got $actual). Nothing was installed."
+        }
+        Write-Host "[OK] Checksum verified ($actual)." -ForegroundColor Green
+        New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
+        Expand-Archive -Path $zip -DestinationPath $InstallDir -Force
+        Write-Host "[OK] Installed to $InstallDir." -ForegroundColor Green
+    } finally {
+        Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+    }
+}
+
 Write-Host "=== Universal Media Downloader Setup ===" -ForegroundColor Cyan
-Ensure-WingetPackage -CmdName "git" -PackageId "Git.Git" -Label "Git"
+if ($DownloadOnly) {
+    Install-Bundle
+    Write-Host "Download-only mode: stopped before installing prerequisites, hotkeys or shortcuts." -ForegroundColor Yellow
+    return
+}
 Ensure-Python
 Ensure-WingetPackage -CmdName "ffmpeg" -PackageId "Gyan.FFmpeg" -Label "FFmpeg"
 
 # Refresh PATH in current session after winget installs
 Update-SessionPath
 
-if (Test-Path (Join-Path $InstallDir ".git")) {
-    Write-Host "[+] Updating existing install at $InstallDir..." -ForegroundColor Cyan
-    git -C $InstallDir pull --rebase --autostash
-    if ($LASTEXITCODE -ne 0) { throw "git pull failed in $InstallDir." }
-} else {
-    Write-Host "[+] Cloning repository into $InstallDir..." -ForegroundColor Cyan
-    git clone $RepoUrl $InstallDir
-    if ($LASTEXITCODE -ne 0) {
-        throw "git clone failed for $RepoUrl. The repository may be private; it needs to be public (or shared with you) for this one-click setup to work."
-    }
-}
+Install-Bundle
 
 $ytDlpExe = Join-Path $InstallDir "yt-dlp.exe"
 if (-not (Test-Path $ytDlpExe)) {

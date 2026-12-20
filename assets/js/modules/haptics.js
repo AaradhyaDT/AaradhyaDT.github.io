@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: haptics.js — aaradhyadt.github.io (v60.42)
+   MODULE: haptics.js — aaradhyadt.github.io (v60.43)
    Touch gesture recognition and haptic feedback.
    ============================================================ */
 

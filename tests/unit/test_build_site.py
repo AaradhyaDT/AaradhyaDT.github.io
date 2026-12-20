@@ -35,6 +35,7 @@ class BuildSiteTests(unittest.TestCase):
                      "assets/images/branding/nepal-flag.svg", "assets/js/data/graph-data.js",
                      "data/quantitative-claims.json", "WinGovernor/index.html",
                      "downloader/index.html", "downloader/install.ps1",
+                     "downloader/downloader-scripts.zip", "downloader/downloader-scripts.zip.sha256",
                      "downloader-scripts/index.html", "downloader-scripts/install.ps1"):
             self.assertTrue(BUILD.is_public(path), path)
         for path in ("AGENTS.md", "chat_history/private.md", "graphify-out/graph.json",
