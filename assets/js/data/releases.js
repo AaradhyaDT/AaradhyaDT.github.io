@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.43",
-    date: "2026-12-19",
-    sha: "e09f5486d216e0d6626ef7d02189705cd9963754",
-    title: "use looping 3-gate animated logo SVG in header",
+    date: "2026-12-20",
+    sha: "1d4d15a12d1884efb6de8c3a04927523814b469c",
+    title: "install from an unlisted verified zip (#133) (#134)",
     highlights: []
   },
   {

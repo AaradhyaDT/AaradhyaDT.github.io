@@ -1,6 +1,6 @@
 {
-  "sha": "e09f5486d216e0d6626ef7d02189705cd9963754",
-  "shortSha": "e09f548",
-  "date": "2026-12-19T16:36:42+05:45",
-  "message": "style(downloader): use looping 3-gate animated logo SVG in header"
+  "sha": "1d4d15a12d1884efb6de8c3a04927523814b469c",
+  "shortSha": "1d4d15a",
+  "date": "2026-12-20T07:47:56+05:45",
+  "message": "feat(downloader): install from an unlisted verified zip (#133) (#134)"
 }
