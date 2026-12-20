@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.44",
     date: "2026-12-20",
-    sha: "1d4d15a12d1884efb6de8c3a04927523814b469c",
-    title: "install from an unlisted verified zip (#133) (#134)",
+    sha: "9846ac977e5d7eef6bdf85d239d2e8f98b16fbd6",
+    title: "fetch the bundle with curl.exe, Invoke-WebRequest stalls (#133) (#135)",
     highlights: []
   },
   {
