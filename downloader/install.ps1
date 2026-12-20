@@ -63,6 +63,16 @@ function Ensure-Python {
     }
 }
 
+# curl.exe ships with Windows 10 1803+; on some machines Invoke-WebRequest stalls for a minute or more on the same URL, so try curl first.
+function Get-Remote([string]$Url, [string]$OutFile) {
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($curl) {
+        & $curl.Source -fsSL --retry 2 --max-time 120 -o $OutFile $Url
+        if ($LASTEXITCODE -eq 0) { return }
+    }
+    Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing
+}
+
 # Downloads the zip and its SHA-256 file from the same site, verifies, then extracts over the install folder.
 # Files you created (cookies.txt, downloads.txt, yt-dlp.exe) are not in the zip, so they are kept.
 function Install-Bundle {
@@ -73,8 +83,8 @@ function Install-Bundle {
         $zip = Join-Path $tmp "downloader-scripts.zip"
         $sha = "$zip.sha256"
         Write-Host "[+] Downloading the downloader-scripts bundle..." -ForegroundColor Cyan
-        Invoke-WebRequest -Uri $BundleUrl -OutFile $zip -UseBasicParsing
-        Invoke-WebRequest -Uri "$BundleUrl.sha256" -OutFile $sha -UseBasicParsing
+        Get-Remote $BundleUrl $zip
+        Get-Remote "$BundleUrl.sha256" $sha
         $expected = ((Get-Content $sha -Raw).Trim() -split '\s+')[0]
         if ($expected -notmatch '^[0-9a-fA-F]{64}$') {
             throw "The checksum file is not a SHA-256 value. Nothing was installed."

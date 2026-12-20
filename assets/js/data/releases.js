@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.43",
+    version: "v60.44",
     date: "2026-12-20",
     sha: "1d4d15a12d1884efb6de8c3a04927523814b469c",
     title: "install from an unlisted verified zip (#133) (#134)",
