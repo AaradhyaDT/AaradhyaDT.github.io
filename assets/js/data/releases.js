@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.44",
+    version: "v60.45",
     date: "2026-12-20",
     sha: "9846ac977e5d7eef6bdf85d239d2e8f98b16fbd6",
     title: "fetch the bundle with curl.exe, Invoke-WebRequest stalls (#133) (#135)",
