@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.46",
+    version: "v60.47",
     date: "2026-12-21",
     sha: "0a99560e13c53d93d0e9700846168eafd68733a1",
     title: "add brand border to KEC Music Club card (E-009)",
