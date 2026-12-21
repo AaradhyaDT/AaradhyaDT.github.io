@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.45",
-    date: "2026-12-20",
-    sha: "9846ac977e5d7eef6bdf85d239d2e8f98b16fbd6",
-    title: "fetch the bundle with curl.exe, Invoke-WebRequest stalls (#133) (#135)",
+    date: "2026-12-21",
+    sha: "b2b5b857965501671e2b760af967cbf4fdd2a507",
+    title: "add Leo Club of Damak Gold roles (E-010, E-011)",
     highlights: []
   },
   {
