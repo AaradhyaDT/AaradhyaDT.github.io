@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.46",
     date: "2026-12-21",
-    sha: "b2b5b857965501671e2b760af967cbf4fdd2a507",
-    title: "add Leo Club of Damak Gold roles (E-010, E-011)",
+    sha: "0a99560e13c53d93d0e9700846168eafd68733a1",
+    title: "add brand border to KEC Music Club card (E-009)",
     highlights: []
   },
   {
