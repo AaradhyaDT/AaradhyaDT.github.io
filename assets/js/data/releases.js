@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.45",
+    version: "v60.46",
     date: "2026-12-21",
     sha: "b2b5b857965501671e2b760af967cbf4fdd2a507",
     title: "add Leo Club of Damak Gold roles (E-010, E-011)",
