@@ -46,7 +46,7 @@ The website is intentionally built with **Vanilla HTML5, CSS3, and ES6+ JavaScri
 
 ### Prerequisites
 
-- Python 3.10+ (for verification and local dev server)
+- Python 3.11.5+ (for verification and local dev server)
 - Modern web browser (Chrome, Firefox, Safari, Edge)
 
 ### Local Dev Server
