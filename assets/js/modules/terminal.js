@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: terminal.js — aaradhyadt.github.io (v60.48)
+   MODULE: terminal.js — aaradhyadt.github.io (v60.49)
    Interactive retro-futuristic dev terminal widget.
    ============================================================ */
 
@@ -173,7 +173,7 @@
       stats: () => {
         const achvCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.achievement || []).length : 39;
         const projCount = typeof SEARCH_STATIC_INDEX !== 'undefined' ? (SEARCH_STATIC_INDEX.project || []).length : 30;
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.48';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.49';
         return `
 <span class="term-green">[ADT PORTFOLIO TELEMETRY ${currentVer}]</span><br>
   • <span class="term-gold">Published Projects:</span> ${projCount} verified repositories &amp; systems<br>
@@ -204,7 +204,7 @@
       },
       run: (arg) => {
         const sub = (arg || '').toLowerCase().trim();
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.48';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.49';
         if (sub === 'spark') {
           return `
 <span class="term-green">[SPARK TELEMETRY SIMULATOR ${currentVer}]</span><br>
@@ -383,7 +383,7 @@
         } else {
           checks.push('<span class="term-red">\u2717</span> Search index: SEARCH_STATIC_INDEX not found');
         }
-        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.48';
+        const currentVer = (typeof SITE_RELEASES !== 'undefined' && SITE_RELEASES[0]?.version) ? SITE_RELEASES[0].version : 'v60.49';
         return `<span class="term-green">[SITE HEALTHCHECK ${currentVer}]</span><br>` + checks.map(c => '  ' + c).join('<br>');
       },
       sound: () => {
@@ -424,13 +424,13 @@
 <span class="term-gold">╚═══════════════════════════════════════════════════════════════╝</span><br><br>
 <span class="term-cyan">▶ Master Creed:</span> "ENGINEERING INTELLIGENT SYSTEMS"<br>
 <span class="term-green">▶ Active Theme:</span> ${escapeHtml(theme)}<br><br>
-<span class="term-gold">● 1. Burnished Gold Leaf:</span> 24K gold foil on obsidian (Primary)<br>
+<span class="term-gold">● 1. Burnished Gold:</span> Gold on near-black (Primary)<br>
 <span class="term-gold">● 2. Cyber Emerald:</span> Crystalline jade &amp; gold filigree (Hardware/Robotics)<br>
 <span class="term-gold">● 3. Electric Violet:</span> Amethyst crystal &amp; copper bevel (AI/ML &amp; Vault)<br>
 <span class="term-gold">● 4. Electric Cyan:</span> High-voltage cyan &amp; neon flux (Systems Engineering)<br>
 <span class="term-gold">● 5. Crimson Ruby:</span> Faceted ruby crystal &amp; rose gold (Autonomous Robotics)<br>
 <span class="term-gold">● 6. Brushed Titanium:</span> High-relief steel systems crest (Foundational)<br>
-<span class="term-gold">● 7. Calligraphic Ink:</span> Sumi ink on handmade parchment (Light Mode)<br><br>
+<span class="term-gold">● 7. Dark Bronze:</span> Bronze on neutral grey (Light Mode)<br><br>
 <div class="term-brand-gallery" aria-label="ADT logo variants">
   <img src="assets/images/branding/adt-gold.webp" width="96" height="60" loading="lazy" alt="Gold Crest" />
   <img src="assets/images/branding/adt-emerald.webp" width="96" height="60" loading="lazy" alt="Emerald Crest" />
@@ -438,7 +438,7 @@
   <img src="assets/images/branding/adt-cyan.webp" width="96" height="60" loading="lazy" alt="Cyan Crest" />
   <img src="assets/images/branding/adt-ruby.webp" width="96" height="60" loading="lazy" alt="Ruby Crest" />
   <img src="assets/images/branding/adt-titanium.webp" width="96" height="60" loading="lazy" alt="Titanium Crest" />
-  <img src="assets/images/branding/adt-parchment.webp" width="96" height="60" loading="lazy" alt="Parchment Crest" />
+  <img src="assets/images/branding/adt-parchment.webp" width="96" height="60" loading="lazy" alt="Bronze Crest" />
 </div>
 <span class="term-muted">The site uses the gold crest in dark mode and the ink crest in light mode.</span>
 `;

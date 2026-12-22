@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.48)
+   MODULE: core.js — aaradhyadt.github.io (v60.49)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -308,7 +308,7 @@ function getBrandAssets(theme) {
       crestJpg: 'assets/images/branding/adt-parchment.jpg',
       icon: 'assets/images/branding/adt-parchment-icon-192.webp',
       favicon: 'assets/images/branding/adt-parchment-favicon.png',
-      alt: 'ADT Monogram — Calligraphic Ink on Parchment'
+      alt: 'ADT Monogram — Dark Bronze'
     };
   }
 
@@ -317,7 +317,7 @@ function getBrandAssets(theme) {
     crestJpg: 'assets/images/branding/adt-gold.jpg',
     icon: 'assets/images/branding/adt-gold-icon-192.webp',
     favicon: 'assets/images/branding/adt-gold-favicon.png',
-    alt: 'ADT Monogram — Burnished Gold Leaf'
+    alt: 'ADT Monogram — Burnished Gold'
   };
 }
 
