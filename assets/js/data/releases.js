@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.50",
     date: "2026-12-22",
-    sha: "dee2fa9f0043a837651d60b3f0c011566824451d",
-    title: "use the redrawn ADT logo across the site (#139) (#140)",
+    sha: "137a5410a28604b9f70e6f01069e68e34146c579",
+    title: "add Lab to keymap as 7, move Connect to 8, animate Fleet Orchestrator logo",
     highlights: []
   },
   {
