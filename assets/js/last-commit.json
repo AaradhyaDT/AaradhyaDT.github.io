@@ -1,6 +1,6 @@
 {
-  "sha": "137a5410a28604b9f70e6f01069e68e34146c579",
-  "shortSha": "137a541",
-  "date": "2026-12-22T23:52:00+05:45",
-  "message": "feat(nav): add Lab to keymap as 7, move Connect to 8, animate Fleet Orchestrator logo"
+  "sha": "2392d52a48b17b077dbdc8c1388d73c37fe90f61",
+  "shortSha": "2392d52",
+  "date": "2026-12-22T23:59:34+05:45",
+  "message": "chore(deps): upgrade pillow to 13.0.0 and soupsieve to 4.1.6, require Python 3.11.5+"
 }
