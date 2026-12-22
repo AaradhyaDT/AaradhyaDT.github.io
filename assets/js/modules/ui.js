@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: ui.js — aaradhyadt.github.io (v60.49)
+   MODULE: ui.js — aaradhyadt.github.io (v60.50)
    UI modals, count-up, skill radar, ATS resume, and overlays.
    ============================================================ */
 
@@ -391,10 +391,10 @@ function initLightbox() {
 
 
 
-/* ── Keyboard page navigation (1–7) ──────────────────────── */
+/* ── Keyboard page navigation (1–8) ──────────────────────── */
 // 1 → index.html  2 → projects.html  3 → experience.html
 // 4 → achievements.html  5 → about.html  6 → journey.html
-// 7 → contact.html
+// 7 → lab.html  8 → contact.html
 // 0 → toggle theme
 // ` → toggle hero date B.S. / A.D. (index.html only; no-op elsewhere)
 // Shift+2 → toggle Graph / Tree ecosystem view (projects.html only; no-op elsewhere)
@@ -418,7 +418,8 @@ function initKeyNav() {
     '4': 'achievements.html',
     '5': 'about.html',
     '6': 'journey.html',
-    '7': 'contact.html',
+    '7': 'lab.html',
+    '8': 'contact.html',
   };
   document.addEventListener('keydown', e => {
     const tag = (document.activeElement || {}).tagName || '';

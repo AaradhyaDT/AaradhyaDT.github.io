@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.49",
+    version: "v60.50",
     date: "2026-12-22",
     sha: "dee2fa9f0043a837651d60b3f0c011566824451d",
     title: "use the redrawn ADT logo across the site (#139) (#140)",

@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: shortcuts.js — aaradhyadt.github.io (v60.49)
+   MODULE: shortcuts.js — aaradhyadt.github.io (v60.50)
    Keyboard shortcuts cheat sheet HUD modal & navigation bindings.
    ============================================================ */
 
@@ -116,9 +116,13 @@ function openShortcutsModal() {
                 <span class="shortcut-label">Build Log</span>
                 <div class="shortcut-keys"><kbd>6</kbd></div>
               </a>
+              <a href="lab.html" class="shortcut-row shortcut-link">
+                <span class="shortcut-label">Lab</span>
+                <div class="shortcut-keys"><kbd>7</kbd></div>
+              </a>
               <a href="contact.html" class="shortcut-row shortcut-link">
                 <span class="shortcut-label">Connect</span>
-                <div class="shortcut-keys"><kbd>7</kbd></div>
+                <div class="shortcut-keys"><kbd>8</kbd></div>
               </a>
               <div class="shortcut-row">
                 <span class="shortcut-label">Scroll Top / Bottom</span>

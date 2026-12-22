@@ -1698,6 +1698,20 @@ html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
   :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit { animation: mark-light 0.3s ease-out both; }
   :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit-1 { animation-delay: 1.3s; }
   :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit-2 { animation-delay: 1.6s; }
+
+  .fo-hub, .fo-node { transform-box: fill-box; transform-origin: center; }
+  .fo-edge-top { stroke-dasharray: 44; }
+  .fo-edge-mid { stroke-dasharray: 32; }
+  .fo-edge-trunk { stroke-dasharray: 58; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-hub { animation: fo-hub-pulse 0.9s ease-out both; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-top { animation: fo-draw-top 0.38s 0.08s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-trunk { animation: fo-draw-trunk 0.52s 0.12s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-mid { animation: fo-draw-mid 0.32s 0.3s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node { animation: fo-node-pop 0.32s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-1 { animation-delay: 0.32s; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-2 { animation-delay: 0.26s; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-3 { animation-delay: 0.48s; }
+  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-4 { animation-delay: 0.52s; }
 }
 @keyframes mark-fall {
     0% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
@@ -1707,6 +1721,20 @@ html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
 }
 @keyframes mark-appear { from { opacity: 0; } }
 @keyframes mark-light { from { opacity: 0.15; } }
+@keyframes fo-hub-pulse {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.28); }
+    70% { transform: scale(0.96); }
+    100% { transform: scale(1); }
+}
+@keyframes fo-draw-top { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+@keyframes fo-draw-mid { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+@keyframes fo-draw-trunk { from { stroke-dashoffset: 58; } to { stroke-dashoffset: 0; } }
+@keyframes fo-node-pop {
+    0% { transform: scale(0.55); opacity: 0.25; }
+    65% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
 
 .opportunity-note {
   margin: var(--section-separator-gap, 5.5rem) var(--section-pad-x, 3rem) 4rem;

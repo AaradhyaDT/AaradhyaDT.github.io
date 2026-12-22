@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: tour.js — aaradhyadt.github.io (v60.49)
+   MODULE: tour.js — aaradhyadt.github.io (v60.50)
    Cross-page spotlight tour with keyboard navigation.
    ============================================================ */
 
@@ -13,7 +13,7 @@ const TOUR_STEPS = {
   'lab.html': [
     { sel: '#terminal-section', title: 'Dev Terminal', body: 'A live interactive command line — type "help" for a full command list, or try quick preset buttons like "skills", "projects", and "matrix".' },
     { sel: '#about-sign-in', title: 'Access Control', body: 'Optional browser-only Google Sign-In to unlock additional technical research notes and VIP specs.' },
-    { sel: '#keymap', title: 'Keymap & Display Guide', body: 'Complete keyboard shortcuts (1-7, 0, Shift+N, Shift+T, /, Esc) and 400-nit OLED display calibration benchmarks.' },
+    { sel: '#keymap', title: 'Keymap & Display Guide', body: 'Complete keyboard shortcuts (1-8, 0, Shift+N, Shift+T, /, Esc) and 400-nit OLED display calibration benchmarks.' },
   ],
   'projects.html': [
     { sel: '#page-header', title: 'Projects Portfolio', body: 'Explore 30 engineering projects across firmware, robotics, and ML with real-time tag search and count indicators.' },

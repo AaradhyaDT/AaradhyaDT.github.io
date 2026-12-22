@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: constants.js — aaradhyadt.github.io (v60.49)
+   MODULE: constants.js — aaradhyadt.github.io (v60.50)
    Site constants, social links, icons, and configuration metadata.
    ============================================================ */
 
@@ -30,7 +30,7 @@ const SITE = {
     { label: 'Background', labelShort: 'Background', href: '/experience.html', key: '3' },
     { label: 'About', labelShort: 'About', href: '/about.html', key: '5' },
     { label: 'Build Log', labelShort: 'Log', href: '/journey.html', key: '6' },
-    { label: 'Lab', labelShort: 'Lab', href: '/lab.html' },
+    { label: 'Lab', labelShort: 'Lab', href: '/lab.html', key: '7' },
   ],
 };
 

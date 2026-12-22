@@ -10,7 +10,7 @@ Handled primarily by `initKeyNav()` in [ui.js](../assets/js/modules/ui.js) (supp
 
 | Keybind | Action | Handler / File |
 | :--- | :--- | :--- |
-| `1` – `7` | Navigate to Home, Work, Background, Credentials, About, Build Log, Connect | `initKeyNav()` (`ui.js`) |
+| `1` – `8` | Navigate to Home, Work, Background, Credentials, About, Build Log, Lab, Connect | `initKeyNav()` (`ui.js`) |
 | `0` | Toggle Dark / Light theme (250 ms debounce) | `initKeyNav()` → `toggleTheme()` |
 | `?` or `Shift+/` | Open / close Keyboard Shortcuts HUD (`#shortcutsModal`) | `toggleShortcutsModal()` (`shortcuts.js`) |
 | `/` or `Ctrl+K` | Open Command Palette (`#cmdk`) | `cmdk.js` |
