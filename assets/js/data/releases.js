@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.49",
     date: "2026-12-22",
-    sha: "9d63ae845e899c40e73209c6102b4395327861e2",
-    title: "reveal ADT wordmark letter by letter (#137) (#138)",
+    sha: "dee2fa9f0043a837651d60b3f0c011566824451d",
+    title: "use the redrawn ADT logo across the site (#139) (#140)",
     highlights: []
   },
   {
