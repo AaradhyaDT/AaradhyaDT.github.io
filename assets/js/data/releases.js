@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.48",
-    date: "2026-12-21",
-    sha: "593e7d4267ab282485cc1e706c4b9d084914a322",
-    title: "improve logo banner contrast and optical sizing",
+    date: "2026-12-22",
+    sha: "9d63ae845e899c40e73209c6102b4395327861e2",
+    title: "reveal ADT wordmark letter by letter (#137) (#138)",
     highlights: []
   },
   {

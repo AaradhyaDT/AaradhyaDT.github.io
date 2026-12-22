@@ -1,6 +1,6 @@
 {
-  "sha": "593e7d4267ab282485cc1e706c4b9d084914a322",
-  "shortSha": "593e7d4",
-  "date": "2026-12-21T15:02:56+05:45",
-  "message": "style(experience): improve logo banner contrast and optical sizing"
+  "sha": "9d63ae845e899c40e73209c6102b4395327861e2",
+  "shortSha": "9d63ae8",
+  "date": "2026-12-22T22:39:16+05:45",
+  "message": "feat(nav): reveal ADT wordmark letter by letter (#137) (#138)"
 }
