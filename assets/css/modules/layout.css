@@ -154,13 +154,9 @@ noscript > nav.scrolled .nav-logo {
   overflow: hidden;
   white-space: nowrap;
   vertical-align: baseline;
-  transform: scaleX(1) translateX(0);
-  transform-origin: left baseline;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transition:
-    opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  clip-path: inset(0);
+  /* Must match the .nav-word transition so letters appear as the initials slide. */
+  transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-word:nth-child(2) .nav-rest {
@@ -184,20 +180,18 @@ noscript > nav.scrolled .nav-logo {
   }
 
   #nav.scrolled .nav-rest {
-    opacity: 0;
-    transform: scaleX(0) translateX(-4px);
+    clip-path: inset(0 100% 0 0);
     pointer-events: none;
   }
 }
 
 @media (hover: hover) and (min-width: 901px) {
-  #nav.scrolled .nav-logo:hover .nav-brand-text > span,
-  #nav.scrolled .nav-logo:hover .nav-rest {
+  #nav.scrolled .nav-logo:hover .nav-brand-text > span {
     transform: none;
   }
 
   #nav.scrolled .nav-logo:hover .nav-rest {
-    opacity: 0.95;
+    clip-path: inset(0);
     pointer-events: auto;
   }
 }
