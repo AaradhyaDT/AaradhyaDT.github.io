@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.48",
+    version: "v60.49",
     date: "2026-12-22",
     sha: "9d63ae845e899c40e73209c6102b4395327861e2",
     title: "reveal ADT wordmark letter by letter (#137) (#138)",
