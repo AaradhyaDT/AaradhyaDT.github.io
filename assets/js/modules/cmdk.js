@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: cmdk.js — aaradhyadt.github.io (v60.51)
+   MODULE: cmdk.js — aaradhyadt.github.io (v60.52)
    Command palette (Cmd+K) search and quick navigation.
    ============================================================ */
 

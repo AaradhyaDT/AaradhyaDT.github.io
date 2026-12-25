@@ -1652,13 +1652,19 @@ html[data-theme="light"] .shortcuts-modal-card::before {
   transform: scale(0.96) !important;
 }
 
-/* Project marks on Work and Projects */
+/* Project marks on Work and Projects: the SVG box is a full-height panel and its
+   padding is the mark's clear space. The parent sets --logo-col and --logo-pad. */
 .work-card-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  flex-shrink: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--logo-col);
+  height: 100%;
+  padding: var(--logo-pad);
   object-fit: contain;
+  border-right: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
 /* BiasAperture site/index.html and SPARK docs/site/index.html */

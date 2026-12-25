@@ -1195,12 +1195,18 @@ html[data-theme="light"] .stats-legend-item:hover {
   object-position: center;
 }
 .work-card-body {
+  --logo-col: 8.5rem;
+  --logo-pad: 1.5rem;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.65rem;
-  padding: 1.2rem 1.35rem 1.25rem;
+  padding: 1.2rem 1.35rem 1.25rem calc(var(--logo-col) + 1.35rem);
   flex: 1;
+}
+@media (max-width: 900px) {
+  .work-card-body { --logo-col: 4.5rem; --logo-pad: 0.75rem; }
 }
 .work-card-head {
   display: flex;
@@ -1239,6 +1245,9 @@ html[data-theme="light"] .stats-legend-item:hover {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .work-badge { padding-inline: 0; }
 }
 .work-card-desc {
   margin: 0;

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Super-NLM">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="20" x2="50" y2="44">
+      <stop offset="0" stop-color="#b79cff"/>
+      <stop offset=".6" stop-color="#8ab4f8"/>
+    </linearGradient>
+  </defs>
+  <!-- Three strands share the middle bar and fan out at both ends of the S -->
+  <g fill="none" stroke-width="5.6" stroke-linecap="round">
+    <path d="M52 4H27A14 14 0 0 0 27 32H37A14 14 0 0 1 37 60H12" stroke="#1a62dc"/>
+    <path d="M52 12H27A10 10 0 0 0 27 32H37A10 10 0 0 1 37 52H12" stroke="#4c8df6"/>
+    <path d="M52 20H27A6 6 0 0 0 27 32H37A6 6 0 0 1 37 44H12" stroke="url(#g)"/>
+  </g>
+</svg>

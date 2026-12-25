@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.51",
+    version: "v60.52",
     date: "2026-12-25",
     sha: "76db6df510c1a319fc896a883f62818b7ebb58b6",
     title: "give the Full profile link its own line and arrow hover",

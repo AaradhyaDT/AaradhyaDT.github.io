@@ -445,6 +445,39 @@
       border-radius: 8px;
     }
 
+    /* The panel bleeds through the card padding; when open it covers only the header. */
+    .project-summary:has(.work-card-logo) {
+      --logo-col: 5.5rem;
+      --logo-pad: 1rem;
+      --bleed-top: 1.5rem;
+      --bleed-left: 1.25rem;
+      padding-left: var(--logo-col);
+    }
+
+    details.project-card:not([open]) .project-summary:has(.work-card-logo) {
+      flex: 1;
+    }
+
+    .project-summary .work-card-logo {
+      top: calc(-1 * var(--bleed-top));
+      left: calc(-1 * var(--bleed-left));
+      height: calc(100% + var(--bleed-top) + 1.25rem);
+      border-radius: 7px 0 0 7px;
+    }
+
+    details.project-card[open] .work-card-logo {
+      border-radius: 7px 0 0 0;
+    }
+
+    @media (max-width: 480px) {
+      .project-summary:has(.work-card-logo) {
+        --logo-col: 4.5rem;
+        --logo-pad: 0.75rem;
+        --bleed-top: 1.25rem;
+        --bleed-left: 1rem;
+      }
+    }
+
     summary.project-summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 4px;
@@ -484,11 +517,17 @@
       transition: color .2s ease, transform .25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* The logo panel narrows the text column, so allow one more line */
+    .project-summary:has(.work-card-logo) .project-title {
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+    }
+
     details.project-card:hover .project-title {
       transform: translateY(-1px);
     }
 
-    details.project-card[open] .project-title {
+    details.project-card[open] .project-summary .project-title {
       -webkit-line-clamp: unset;
       line-clamp: unset;
       overflow: visible;
@@ -1777,7 +1816,7 @@ Your browser doesn't support embedded video.
 </details>
 <details class="project-card reveal" data-category="apps mcp" id="p-041">
 <summary class="project-summary">
-<div class="project-index">P — 041 <span class="project-date">Oct 2026</span></div>
+<div class="project-index"><img class="work-card-logo" src="assets/images/projects/agent-customization-sync/logo.svg" alt="" width="28" height="28">P — 041 <span class="project-date">Oct 2026</span></div>
 <h3 class="project-title">Agent-Customization-Sync — Cross-IDE Configuration Snapshot &amp; Transpilation</h3>
 <p class="mobile-project-summary"><span class="phone-copy">Snapshot and restore agent settings across IDEs.</span><span class="tablet-copy">Agent instructions and MCP configurations drift when the same development setup is maintained across multiple IDEs.</span></p>
 <span class="mobile-project-hint">Full details, evidence &amp; links</span>
@@ -1930,7 +1969,7 @@ Your browser doesn't support embedded video.
 <h2 class="projects-section-title" id="section-knowledge">AI, knowledge &amp; language<span class="projects-section-sub">Knowledge tools, language processing, and algorithmic resources.</span></h2>
 <details class="project-card reveal project-card--in-progress" data-category="apps aiml mcp" data-evidence-repo="Aaradhya-Dev-Tamrakar/super-nlm" id="p-031">
 <summary class="project-summary">
-<div class="project-index">P — 031 <span class="project-status">In Progress</span></div>
+<div class="project-index"><img class="work-card-logo" src="assets/images/projects/super-nlm/logo.svg" alt="" width="28" height="28">P — 031 <span class="project-status">In Progress</span></div>
 <h3 class="project-title">Super-NLM — Multi-Account NotebookLM Hub &amp; MCP Server</h3>
 <p class="mobile-project-summary"><span class="phone-copy">Search and manage notebooks across NotebookLM accounts.</span><span class="tablet-copy">Notebook collections spread across accounts are difficult to search, query, and maintain from one workflow.</span></p>
 <span class="mobile-project-hint">Full details, evidence &amp; links</span>
@@ -2135,7 +2174,7 @@ Your browser doesn't support embedded video.
 </details>
 <details class="project-card reveal project-card--in-progress" data-category="apps embedded" id="p-002">
 <summary class="project-summary">
-<div class="project-index">P — 002 <span class="project-status">In Progress</span></div>
+<div class="project-index"><img class="work-card-logo" src="assets/images/projects/alpha-superapp/logo.svg" alt="" width="28" height="28">P — 002 <span class="project-status">In Progress</span></div>
 <h3 class="project-title">Alpha Android Super-App</h3>
 <p class="mobile-project-summary"><span class="phone-copy">Modular personal tools in an Android application.</span><span class="tablet-copy">Personal Android tools need shared navigation and settings without coupling every feature into one screen.</span></p>
 <span class="mobile-project-hint">Full details, evidence &amp; links</span>
