@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.54",
     date: "2026-12-25",
-    sha: "e7136984a689b3f9d99807919f6312c218784681",
-    title: "add balancing robot logo and animate project logos only on hover (#144) (#146)",
+    sha: "38b7723973d83c3ebab3cf1808e9b9a478f39e72",
+    title: "add repo logos to 12 project cards (#148)",
     highlights: []
   },
   {
