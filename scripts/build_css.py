@@ -27,16 +27,6 @@ def minify_css(css_content: str) -> str:
     # Be cautious with pseudo-elements (:root, ::view-transition)
     css = re.sub(r"\s*:\s*", ":", css)
     
-    # 5. Restore space where needed (e.g. inside calc operators + and -)
-    # calc(100% - 2rem) requires space around - and +
-    def restore_calc_spaces(match):
-        expr = match.group(0)
-        expr = re.sub(r"([0-9a-zA-Z%remvwpxt\)]+)\-([0-9a-zA-Z%remvwpxt\(]+)", r"\1 - \2", expr)
-        expr = re.sub(r"([0-9a-zA-Z%remvwpxt\)]+)\+([0-9a-zA-Z%remvwpxt\(]+)", r"\1 + \2", expr)
-        return expr
-
-    css = re.sub(r"calc\([^)]+\)", restore_calc_spaces, css)
-    
     # 6. Remove trailing semicolons before closing braces
     css = re.sub(r";\}", "}", css)
     
