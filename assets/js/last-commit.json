@@ -1,6 +1,6 @@
 {
-  "sha": "ca499e67899637d43c0ca1bad7d2dde84c47a262",
-  "shortSha": "ca499e6",
-  "date": "2026-12-25T07:14:33+05:45",
-  "message": "style(cards): give project logos a full-height brand panel on home and projects"
+  "sha": "7848e425ee20bdf5b60343727e80d247a0fbc036",
+  "shortSha": "7848e42",
+  "date": "2026-12-25T07:20:59+05:45",
+  "message": "fix(cards): wrap home card headers and keep var() names intact when minifying (#141) (#142)"
 }
