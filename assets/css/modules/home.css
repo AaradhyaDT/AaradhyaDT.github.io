@@ -1271,6 +1271,19 @@ html[data-theme="light"] .stats-legend-item:hover {
   font-weight: 500;
 }
 .work-card-link--muted:hover { color: var(--text); }
+.hero-profile-link {
+  display: flex;
+  width: fit-content;
+  gap: 0.4rem;
+  margin: 0.25rem 0 -0.5rem;
+  font-size: 0.95rem;
+}
+.hero-profile-link span { transition: transform 0.25s ease; }
+.hero-profile-link:hover span,
+.hero-profile-link:focus-visible span { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-profile-link span { transition: none; }
+}
 @media (min-width: 601px) and (max-width: 1024px) {
   #hero .hero-content-row { gap: 1.5rem; }
   #hero .hero-actions a { min-height: 44px; }
