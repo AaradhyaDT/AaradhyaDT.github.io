@@ -1,6 +1,6 @@
 /* ============================================================
 
-   HOME WIDGETS — index.html-only status widgets (v60.52)
+   HOME WIDGETS — index.html-only status widgets (v60.53)
 
    Kathmandu clock · live date labels · last-commit badge.
 
