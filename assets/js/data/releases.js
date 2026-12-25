@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.54",
+    version: "v60.55",
     date: "2026-12-25",
     sha: "38b7723973d83c3ebab3cf1808e9b9a478f39e72",
     title: "add repo logos to 12 project cards (#148)",
