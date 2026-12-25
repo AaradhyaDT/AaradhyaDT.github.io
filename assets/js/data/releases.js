@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.55",
+    version: "v60.56",
     date: "2026-12-25",
     sha: "2602d9d748257af0f1a9f919facef205ec025f78",
     title: "add the logo set as build log entry 41 (#149) (#150)",
