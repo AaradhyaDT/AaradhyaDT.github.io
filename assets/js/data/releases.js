@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.55",
     date: "2026-12-25",
-    sha: "38b7723973d83c3ebab3cf1808e9b9a478f39e72",
-    title: "add repo logos to 12 project cards (#148)",
+    sha: "2602d9d748257af0f1a9f919facef205ec025f78",
+    title: "add the logo set as build log entry 41 (#149) (#150)",
     highlights: []
   },
   {
