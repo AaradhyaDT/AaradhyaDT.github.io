@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-site_automation.py — Hyper-Automation Engine for AaradhyaDT.github.io (v60.54)
+site_automation.py — Hyper-Automation Engine for AaradhyaDT.github.io (v60.55)
 
 Provides automated workflows for:
 - Automated site verification & diagnostics (via scripts/verify.py)
