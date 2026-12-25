@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.53",
+    version: "v60.54",
     date: "2026-12-25",
     sha: "e7136984a689b3f9d99807919f6312c218784681",
     title: "add balancing robot logo and animate project logos only on hover (#144) (#146)",
