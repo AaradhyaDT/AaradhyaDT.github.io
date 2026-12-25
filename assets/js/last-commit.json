@@ -1,6 +1,6 @@
 {
-  "sha": "76db6df510c1a319fc896a883f62818b7ebb58b6",
-  "shortSha": "76db6df",
-  "date": "2026-12-25T07:02:33+05:45",
-  "message": "style(hero): give the Full profile link its own line and arrow hover"
+  "sha": "ca499e67899637d43c0ca1bad7d2dde84c47a262",
+  "shortSha": "ca499e6",
+  "date": "2026-12-25T07:14:33+05:45",
+  "message": "style(cards): give project logos a full-height brand panel on home and projects"
 }
