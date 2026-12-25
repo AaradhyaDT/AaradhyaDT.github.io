@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.53",
     date: "2026-12-25",
-    sha: "ca499e67899637d43c0ca1bad7d2dde84c47a262",
-    title: "give project logos a full-height brand panel on home and projects",
+    sha: "e7136984a689b3f9d99807919f6312c218784681",
+    title: "add balancing robot logo and animate project logos only on hover (#144) (#146)",
     highlights: []
   },
   {

@@ -1,6 +1,6 @@
 {
-  "sha": "ae5eea2fce2b42542919c2d49c4caa421f5b173a",
-  "shortSha": "ae5eea2",
-  "date": "2026-12-25T07:30:17+05:45",
-  "message": "feat(journey): replace timeline effects with one scroll-led light (#143) (#145)"
+  "sha": "e7136984a689b3f9d99807919f6312c218784681",
+  "shortSha": "e713698",
+  "date": "2026-12-25T07:30:52+05:45",
+  "message": "feat(cards): add balancing robot logo and animate project logos only on hover (#144) (#146)"
 }
