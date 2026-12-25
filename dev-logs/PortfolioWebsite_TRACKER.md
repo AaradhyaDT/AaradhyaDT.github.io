@@ -4,6 +4,10 @@ Last updated: _2026-12-25_
 
 
 
+- **Build Log timeline light (`journey.html`)** — Replaced the looping spine stream, timed card cascade and scroll-progress line with one light that follows the reading position (65% of the viewport).
+  - The line is drawn through the measured node centres and bends into the nested branch, so milestones 7 to 1 light up too. Each milestone lights in the frame the light reaches it: one ripple, then its category colour runs down the card edge.
+  - Nothing moves at rest. Reduced motion keeps the lit and dim states without the glide, ripple or edge drop. Removed the page's duplicate reveal observer; the shared one in `core.js` handles entrances.
+
 - **Homepage and Lab (#120)** — Added Lab to the shared navbar, drawer and Explore cards. Moved the ADT collapse to transforms, self-hosted Latin fonts, split page styles, and deferred the graph, tour overlay and search data. In local Chrome at 4× CPU slowdown, six desktop transitions took 13 ms of layout work (previously 400 ms). Emulated mobile took 5 ms (previously 4 ms). Local Lighthouse reported 100 desktop and 99 mobile.
 
 - **Design-taste alignment (#104)**: Brought the site in line with the design-taste house look.
