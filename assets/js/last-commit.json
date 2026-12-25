@@ -1,6 +1,6 @@
 {
-  "sha": "2392d52a48b17b077dbdc8c1388d73c37fe90f61",
-  "shortSha": "2392d52",
-  "date": "2026-12-22T23:59:34+05:45",
-  "message": "chore(deps): upgrade pillow to 13.0.0 and soupsieve to 4.1.6, require Python 3.11.5+"
+  "sha": "76db6df510c1a319fc896a883f62818b7ebb58b6",
+  "shortSha": "76db6df",
+  "date": "2026-12-25T07:02:33+05:45",
+  "message": "style(hero): give the Full profile link its own line and arrow hover"
 }

@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.51",
-    date: "2026-12-22",
-    sha: "137a5410a28604b9f70e6f01069e68e34146c579",
-    title: "add Lab to keymap as 7, move Connect to 8, animate Fleet Orchestrator logo",
+    date: "2026-12-25",
+    sha: "76db6df510c1a319fc896a883f62818b7ebb58b6",
+    title: "give the Full profile link its own line and arrow hover",
     highlights: []
   },
   {
