@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.52",
+    version: "v60.53",
     date: "2026-12-25",
     sha: "ca499e67899637d43c0ca1bad7d2dde84c47a262",
     title: "give project logos a full-height brand panel on home and projects",

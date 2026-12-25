@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: core.js — aaradhyadt.github.io (v60.52)
+   MODULE: core.js — aaradhyadt.github.io (v60.53)
    Theme, navigation, layout, scroll, parallax, and date helpers.
    ============================================================ */
 
@@ -589,21 +589,6 @@ function initReveal() {
     { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
   );
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  // Wait for the mark itself, since the preview above it can fill a phone screen.
-  const marks = document.querySelectorAll('[data-logo-intro]');
-  if (!marks.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const intro = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio < 0.75) continue;
-      intro.unobserve(entry.target);
-      const card = entry.target.closest('.work-card, .project-card');
-      card.classList.add('logo-intro');
-      // SPARK's final light finishes at 1.9s.
-      setTimeout(() => card.classList.remove('logo-intro'), 1900);
-    }
-  }, { threshold: 0.75 });
-  marks.forEach(mark => intro.observe(mark));
 }
 
 

@@ -1682,7 +1682,7 @@ html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
     transform-origin: 128px 136px;
     transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .wg-needle { transform: rotate(315deg); }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .wg-needle { transform: rotate(315deg); }
 
   .brand-iris-blade, .brand-eye-iris, .brand-eye-pupil {
     transform-box: view-box;
@@ -1695,29 +1695,52 @@ html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
     :is(.work-card, .project-card):hover .brand-eye-pupil { transform: scale(3); }
   }
 
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fallen { transform-origin: 11.25px 84.5px; animation: mark-fall 1.1s 0.15s both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .pose { animation: mark-appear 0.15s both; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fallen { transform-origin: 11.25px 84.5px; animation: mark-fall 1.1s 0.15s both; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .pose { animation: mark-appear 0.15s both; }
   /* Delays match when the falling body sweeps past 30 and 60 degrees. */
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .pose-1 { animation-delay: 0.3s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .pose-2 { animation-delay: 0.67s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .pose-3 { animation-delay: 0.88s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit { animation: mark-light 0.3s ease-out both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit-1 { animation-delay: 1.3s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .lit-2 { animation-delay: 1.6s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .pose-1 { animation-delay: 0.3s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .pose-2 { animation-delay: 0.67s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .pose-3 { animation-delay: 0.88s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .lit { animation: mark-light 0.3s ease-out both; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .lit-1 { animation-delay: 1.3s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .lit-2 { animation-delay: 1.6s; }
 
-  .fo-hub, .fo-node { transform-box: fill-box; transform-origin: center; }
-  .fo-edge-top { stroke-dasharray: 44; }
-  .fo-edge-mid { stroke-dasharray: 32; }
-  .fo-edge-trunk { stroke-dasharray: 58; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-hub { animation: fo-hub-pulse 0.9s ease-out both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-top { animation: fo-draw-top 0.38s 0.08s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-trunk { animation: fo-draw-trunk 0.52s 0.12s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-edge-mid { animation: fo-draw-mid 0.32s 0.3s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node { animation: fo-node-pop 0.32s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-1 { animation-delay: 0.32s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-2 { animation-delay: 0.26s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-3 { animation-delay: 0.48s; }
-  :is(.work-card, .project-card):is(:hover, :focus-within, .logo-intro) .fo-node-4 { animation-delay: 0.52s; }
+  /* Fleet Orchestrator: docs/assets/brand/fleet-mark-dark-hover.svg */
+  .fm * { animation-duration:6s; animation-iteration-count:infinite; animation-timing-function:cubic-bezier(.4,0,.2,1) }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-hub { transform-box:fill-box; transform-origin:center; animation-name:fm-hub }
+  .fm-k { opacity:0 }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-oa { animation-name:fm-oa }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-ob { animation-name:fm-ob }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-oc { animation-name:fm-oc }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-ra { animation-name:fm-ra }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-rb { animation-name:fm-rb }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-rc { animation-name:fm-rc }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-wa { animation-name:fm-wa }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-wb { animation-name:fm-wb }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-wc { animation-name:fm-wc }
+  .fm-s { stroke-dasharray:.23 1; stroke-dashoffset:.23; opacity:0 }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-sa { animation-name:fm-sa }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-sb { animation-name:fm-sb }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-sc { animation-name:fm-sc }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .fm-sd { animation-name:fm-sd }
+
+  /* Agent-Customization-Sync: assets/logo.svg */
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .acs-arm { stroke-dasharray: 100 110; animation: acs-draw 0.6s 0.3s ease-out both; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .acs-copy { animation: acs-project 0.7s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .acs-copy-1 { --dy: 32px; animation-delay: 0.8s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .acs-copy-2 { --dy: 0px; animation-delay: 1s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .acs-copy-3 { --dy: -32px; animation-delay: 1.2s; }
+
+  /* Super-NLM: frontend/logo-animated.svg */
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .nlm-strand { animation: nlm-draw 1.1s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .nlm-strand:nth-child(2) { animation-delay: 0.15s; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .nlm-strand:nth-child(3) { animation-delay: 0.3s; }
+
+  /* Balancing robot: AaradhyaDT/AaradhyaDT assets/logos.svg */
+  .bot-lean, .bot-spin { transform-origin: 50px 72px; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .bot-roll { animation: bot-roll 4.8s ease-in-out infinite; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .bot-lean { animation: bot-lean 4.8s ease-in-out infinite; }
+  :is(.work-card, .project-card):is(:hover, :has(:focus-visible)) .bot-spin { animation: bot-spin 4.8s ease-in-out infinite; }
 }
 @keyframes mark-fall {
     0% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
@@ -1727,19 +1750,67 @@ html[data-theme="light"] .work-card-logo { --brand-lens-border: transparent; }
 }
 @keyframes mark-appear { from { opacity: 0; } }
 @keyframes mark-light { from { opacity: 0.15; } }
-@keyframes fo-hub-pulse {
-    0% { transform: scale(1); }
-    35% { transform: scale(1.28); }
-    70% { transform: scale(0.96); }
-    100% { transform: scale(1); }
+@keyframes fm-hub{0%,8%,46%,52%,55%,59%,62%,100%{transform:scale(1)}4%{transform:scale(1.12)}49%,57%,60%{transform:scale(1.1)}}
+@keyframes fm-oa{0%,6%{opacity:0;transform:none}8%{opacity:1}24%{opacity:1;transform:translate(44px,0)}26%,100%{opacity:0;transform:translate(44px,0)}}
+@keyframes fm-ob{0%,6%{opacity:0;transform:none}8%{opacity:1}26%{opacity:1;transform:translate(0,58px)}28%,100%{opacity:0;transform:translate(0,58px)}}
+@keyframes fm-oc{0%,6%{opacity:0;transform:none}8%{opacity:1}16%{transform:translate(0,28px)}28%{opacity:1;transform:translate(32px,28px)}30%,100%{opacity:0;transform:translate(32px,28px)}}
+@keyframes fm-ra{0%,32%{opacity:0;transform:none}34%{opacity:1}48%{opacity:1;transform:translate(-44px,0)}50%,100%{opacity:0;transform:translate(-44px,0)}}
+@keyframes fm-rc{0%,36%{opacity:0;transform:none}38%{opacity:1}44%{transform:translate(-32px,0)}55%{opacity:1;transform:translate(-32px,-28px)}57%,100%{opacity:0;transform:translate(-32px,-28px)}}
+@keyframes fm-rb{0%,38%{opacity:0;transform:none}40%{opacity:1}58%{opacity:1;transform:translate(0,-58px)}60%,100%{opacity:0;transform:translate(0,-58px)}}
+@keyframes fm-wa{0%,24%{fill:#eeeae2}28%,82%{fill:#6dbfaa}92%,100%{fill:#eeeae2}}
+@keyframes fm-wc{0%,28%{fill:#eeeae2}32%,82%{fill:#6dbfaa}92%,100%{fill:#eeeae2}}
+@keyframes fm-wb{0%,26%{fill:#eeeae2}29%,33%{fill:#e5736b}31%,35%{fill:#eeeae2}37%,82%{fill:#e5736b}92%,100%{fill:#eeeae2}}
+@keyframes fm-sa{0%,48%{opacity:0;stroke-dashoffset:.23}49%{opacity:1}53%,86%{opacity:1;stroke-dashoffset:0}94%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes fm-sc{0%,55%{opacity:0;stroke-dashoffset:.23}56%{opacity:1}60%,86%{opacity:1;stroke-dashoffset:0}94%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes fm-sb{0%,58%{opacity:0;stroke-dashoffset:.23}59%{opacity:1}63%,86%{opacity:1;stroke-dashoffset:0}94%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes fm-sd{0%,63%{opacity:0;stroke-dashoffset:.23}64%{opacity:1}76%,86%{opacity:1;stroke-dashoffset:0}94%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes acs-draw { from { stroke-dashoffset: 101; } to { stroke-dashoffset: 0; } }
+@keyframes acs-project {
+  from { transform: translate(-76px, var(--dy)); fill: #d4a85a; }
+  60% { fill: #d4a85a; }
+  to { transform: none; fill: #6dbfaa; }
 }
-@keyframes fo-draw-top { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
-@keyframes fo-draw-mid { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
-@keyframes fo-draw-trunk { from { stroke-dashoffset: 58; } to { stroke-dashoffset: 0; } }
-@keyframes fo-node-pop {
-    0% { transform: scale(0.55); opacity: 0.25; }
-    65% { transform: scale(1.18); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+/* 1.04, not 1: keeps the round cap from showing as a dot before the strand starts */
+@keyframes nlm-draw {
+  from { stroke-dasharray: 1 2; stroke-dashoffset: 1.04; }
+  to { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+}
+/* 9px of travel on a 14px wheel is 37 degrees */
+@keyframes bot-roll {
+  0% { transform: translateX(0px); }
+  10% { transform: translateX(9px); }
+  22% { transform: translateX(-7px); }
+  34% { transform: translateX(5px); }
+  46% { transform: translateX(-4px); }
+  58% { transform: translateX(3px); }
+  70% { transform: translateX(-2.5px); }
+  82% { transform: translateX(2px); }
+  92% { transform: translateX(-1px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes bot-lean {
+  0% { transform: rotate(-1.5deg); }
+  10% { transform: rotate(11deg); }
+  22% { transform: rotate(-10deg); }
+  34% { transform: rotate(7deg); }
+  46% { transform: rotate(-5deg); }
+  58% { transform: rotate(4deg); }
+  70% { transform: rotate(-3deg); }
+  82% { transform: rotate(2.5deg); }
+  92% { transform: rotate(-2deg); }
+  100% { transform: rotate(-1.5deg); }
+}
+@keyframes bot-spin {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(37deg); }
+  22% { transform: rotate(-29deg); }
+  34% { transform: rotate(20deg); }
+  46% { transform: rotate(-16deg); }
+  58% { transform: rotate(12deg); }
+  70% { transform: rotate(-10deg); }
+  82% { transform: rotate(8deg); }
+  92% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
 }
 
 .opportunity-note {
