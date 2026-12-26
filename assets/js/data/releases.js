@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.56",
+    version: "v60.58",
     date: "2026-12-25",
     sha: "8a707018144c0f3df7eda9fd5083497da8d7a68d",
     title: "add repository logo generator (#151) (#152)",

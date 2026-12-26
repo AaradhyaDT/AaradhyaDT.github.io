@@ -87,7 +87,7 @@ Rather than disconnected horizontal demos, ADT's core engineering repositories f
 | **Knowledge Systems & Sync** | [`super-nlm`](https://github.com/Aaradhya-Dev-Tamrakar/super-nlm) | Multi-account AI knowledge infrastructure: batch/queued querying, GitHub-to-Drive sync, and automated research ingestion. |
 | **Engineering Workflow Automation** | [`github-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/github-pilot) | Developer ergonomics: AI-assisted git automation, issue routing, and workflow orchestration. |
 | **OS-Level Agentic Control** | [`windows-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/windows-pilot) | Operating-system-level automation and agentic runtime interfaces extending beyond the browser. |
-| **Computing Environment & Kernel** | [`system-optimizer`](https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer) | Direct Win32 NT kernel memory optimization (`EmptyWorkingSet`, standby lists), process watchdogs, and hardware resource profiling. |
+| **Computing Environment & Kernel** | [`WinGovernor`](https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor) | Direct Win32 NT kernel memory optimization (`EmptyWorkingSet`, standby lists), process watchdogs, and hardware resource profiling. |
 
 ---
 

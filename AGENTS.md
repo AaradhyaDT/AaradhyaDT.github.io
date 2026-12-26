@@ -64,7 +64,7 @@ To avoid merge conflicts on `assets/js/last-commit.json` (bot-managed) and preve
 
 ### WinGovernor installer page
 
-- Maintain [WinGovernor/index.html](WinGovernor/index.html) using the published [WinGovernor releases](https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer/releases) and their setup instructions. Verify the supported OS versions, architectures, prerequisites, and download assets when updating the page.
+- Maintain [WinGovernor/index.html](WinGovernor/index.html) using the published [WinGovernor releases](https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases) and their setup instructions. Verify the supported OS versions, architectures, prerequisites, and download assets when updating the page.
 - For the Windows x64 desktop app, link the latest Stable executable and its checksum. Verify installation and removal against that release and the current PowerShell installer.
 - Linux and macOS previews provide read-only memory diagnostics. Match Linux archive and checksum links by architecture. For a source-only macOS release, show the required Apple Silicon SDK, source archive link, and build command. Advertise an installer only once the release actually includes one.
 

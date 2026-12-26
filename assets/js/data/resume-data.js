@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:bc448b07ff760d67).
+/* AUTO-GENERATED from data/master_cv.json (SSOT, updated 2026-12-16, sha256:6dc26a95d561ce99).
  * Do not hand-edit. Regenerate with: python scripts/compile_cv.py --sync-web */
 const RESUME_DATA = {
   "name": "Aaradhya Dev Tamrakar",

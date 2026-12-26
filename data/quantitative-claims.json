@@ -83,7 +83,7 @@
     },
     {
       "claim": "NovaOptimizer working-set reclamation",
-      "source_repo": "Aaradhya-Dev-Tamrakar/system-optimizer",
+      "source_repo": "Aaradhya-Dev-Tamrakar/WinGovernor",
       "source_path": "README.md",
       "source_commit": null,
       "metric": "Working-set RAM reclaimed",

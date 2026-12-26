@@ -92,7 +92,7 @@ Rather than disconnected horizontal project demos, ADT's ecosystem spans an inte
 | **Knowledge Systems & Sync** | [`super-nlm`](https://github.com/Aaradhya-Dev-Tamrakar/super-nlm) | Multi-account AI knowledge infrastructure: batch/queued queries, GitHub-to-Drive sync, and automated research ingestion. |
 | **Engineering Workflow Automation** | [`github-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/github-pilot) | Developer ergonomics: AI-assisted git automation, issue routing, and workflow orchestration. |
 | **OS-Level Agentic Control** | [`windows-pilot`](https://github.com/Aaradhya-Dev-Tamrakar/windows-pilot) | Operating-system-level automation and agentic runtime interfaces extending beyond the browser sandbox. |
-| **Computing Environment & Kernel** | [`WinGovernor (system-optimizer)`](https://github.com/Aaradhya-Dev-Tamrakar/system-optimizer) | Shipped Windows x64 memory & task governance desktop utility (.NET 10 / WPF) using Win32 NT kernel APIs, plus Linux/macOS read-only diagnostic previews. |
+| **Computing Environment & Kernel** | [`WinGovernor`](https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor) | Shipped Windows x64 memory & task governance desktop utility (.NET 10 / WPF) using Win32 NT kernel APIs, plus Linux/macOS read-only diagnostic previews. |
 
 ---
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: tour.js — aaradhyadt.github.io (v60.56)
+   MODULE: tour.js — aaradhyadt.github.io (v60.58)
    Cross-page spotlight tour with keyboard navigation.
    ============================================================ */
 
