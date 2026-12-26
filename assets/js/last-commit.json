@@ -1,6 +1,6 @@
 {
-  "sha": "8a707018144c0f3df7eda9fd5083497da8d7a68d",
-  "shortSha": "8a70701",
-  "date": "2026-12-25T08:37:38+05:45",
-  "message": "feat(scripts): add repository logo generator (#151) (#152)"
+  "sha": "660070928f9767094aa45b980aa1b20f8fb1bad2",
+  "shortSha": "6600709",
+  "date": "2026-12-26T14:34:04+05:45",
+  "message": "chore(wingovernor): update repo URLs from system-optimizer to WinGovernor"
 }

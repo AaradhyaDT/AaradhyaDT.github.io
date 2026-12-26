@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.58",
-    date: "2026-12-25",
-    sha: "8a707018144c0f3df7eda9fd5083497da8d7a68d",
-    title: "add repository logo generator (#151) (#152)",
+    date: "2026-12-26",
+    sha: "660070928f9767094aa45b980aa1b20f8fb1bad2",
+    title: "update repo URLs from system-optimizer to WinGovernor",
     highlights: []
   },
   {
