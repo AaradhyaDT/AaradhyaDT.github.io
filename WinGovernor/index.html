@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WinGovernor downloads for Windows, Linux and macOS</title>
-    <meta name="description" content="Install the WinGovernor desktop optimizer on Windows x64 or run read-only memory diagnostics on Ubuntu and Apple Silicon macOS.">
+    <meta name="description" content="Install the WinGovernor desktop optimizer on Windows x64/x86 or run read-only memory diagnostics on Ubuntu and Apple Silicon macOS.">
     <link rel="canonical" href="https://aaradhyadt.github.io/WinGovernor/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23262624'/%3E%3Cpath d='M181.7 82.3 A76 76 0 1 0 204 136' fill='none' stroke='%23E58F70' stroke-width='22' stroke-linecap='round'/%3E%3Cline x1='204' y1='136' x2='142' y2='136' stroke='%23E8E6DC' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='128' cy='136' r='14' fill='%23E8E6DC'/%3E%3C/svg%3E">
     <style>
@@ -271,16 +271,19 @@
             </section>
 
             <section class="card" id="install" aria-labelledby="install-heading">
-                <h2 id="install-heading">Windows desktop app (latest stable: v2.6.4)</h2>
-                <p>For x64 PCs running Windows 10 version 1607 or later, or Windows 11. To install or update to the latest stable release, open an administrator PowerShell window (64-bit PowerShell on 64-bit Windows), then paste this command.</p>
+                <h2 id="install-heading">Windows desktop app (latest stable: v2.6.5)</h2>
+                <p>For x64 and x86 PCs running Windows 10 version 1607 or later, or Windows 11 (built on .NET 10 LTS). To install or update to the latest stable release, open an administrator PowerShell window (64-bit PowerShell on 64-bit Windows), then paste this command.</p>
                 <div class="cmd-box">
                     <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/WinGovernor/main/install.ps1 | iex</code>
                     <button type="button" class="copy-btn" id="copy-command" aria-live="polite" title="Copy install command (c)" aria-keyshortcuts="c">Copy</button>
                 </div>
                 <div class="links">
-                    <a id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download WinGovernor.exe</a>
+                    <a id="download" href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe" title="Download WinGovernor.exe (d)" aria-keyshortcuts="d">Download WinGovernor.exe (x64)</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe.sha256">x64 SHA-256</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe">Download WinGovernor-x86.exe (x86)</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe.sha256">x86 SHA-256</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/blob/main/install.ps1">Inspect install.ps1</a>
-                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest">Release notes (v2.6.4)</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest">Release notes (v2.6.5)</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases">All releases</a>
                 </div>
 
@@ -296,9 +299,14 @@
                 <details>
                     <summary>Download the .exe instead</summary>
                     <p>
-                        <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe">WinGovernor.exe</a> is a standalone single file that needs no .NET install. To verify it, compare its hash with the <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe.sha256">SHA-256 checksum</a>. Support for 32-bit Windows 10 (<code>WinGovernor-x86.exe</code> on .NET 10 LTS) and double-click self-installing setup will ship in the next Stable release.
+                        <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe">WinGovernor.exe</a> (x64, <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor.exe.sha256">SHA-256</a>) and <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe">WinGovernor-x86.exe</a> (32-bit Windows 10, <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe.sha256">SHA-256</a>) are self-contained single-file binaries built on .NET 10 LTS that need no separate .NET install.
                     </p>
-                    <p>In PowerShell, verify the download with <code>(Get-FileHash .\WinGovernor.exe -Algorithm SHA256).Hash</code>.</p>
+                    <ul>
+                        <li><strong>Self-installer (default):</strong> Double-click the downloaded <code>.exe</code> to run guided setup into <code>%ProgramFiles%\WinGovernor</code>.</li>
+                        <li><strong>Direct install:</strong> Run <code>.\WinGovernor.exe --install</code> from an elevated PowerShell prompt to install or update directly into <code>%ProgramFiles%\WinGovernor</code>.</li>
+                        <li><strong>Portable mode:</strong> Run <code>.\WinGovernor.exe --portable</code> to launch without installing to Program Files or registering in Installed apps.</li>
+                    </ul>
+                    <p>In PowerShell, verify either download with <code>(Get-FileHash .\WinGovernor.exe -Algorithm SHA256).Hash</code> (or <code>.\WinGovernor-x86.exe</code>).</p>
                     <p>Releases are not signed yet, so Windows may warn you about an unknown publisher. See the <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor#code-signing-policy">code signing policy</a>.</p>
                 </details>
             </section>
@@ -317,12 +325,12 @@
                     <p>Each Windows tweak has its own switch, and you see only the ones that apply to your PC. WinGovernor saves your original value first, so Revert restores your exact prior state.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Hung log and updates</h2>
-                    <p>Logs unresponsive windows locally, notifies once in the tray when a new Stable release is ready, and offers an opt-in Insider channel for nightly builds.</p>
+                    <h2>Storage View and Unified Settings</h2>
+                    <p>Inspect disk usage and folder sizes in a read-only Storage View without deleting files, and manage preferences, exclusions, and update channels from one Unified Settings screen.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Protected install and uninstall</h2>
-                    <p>Installs under administrator-protected <code>%ProgramFiles%\WinGovernor</code> with SHA-256 checks and registers in Installed apps with interactive or quiet removal.</p>
+                    <h2>Hung log and updates</h2>
+                    <p>Logs unresponsive windows locally, notifies once in the tray when a new Stable release is ready, offers an opt-in Insider channel, and installs safely under administrator-protected <code>%ProgramFiles%\WinGovernor</code>.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Diagnostics CLI and MCP</h2>
