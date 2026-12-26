@@ -1,6 +1,6 @@
 {
-  "sha": "660070928f9767094aa45b980aa1b20f8fb1bad2",
-  "shortSha": "6600709",
-  "date": "2026-12-26T14:34:04+05:45",
-  "message": "chore(wingovernor): update repo URLs from system-optimizer to WinGovernor"
+  "sha": "2cbee06c391787677b12d0c0e96b65bede6a6a15",
+  "shortSha": "2cbee06",
+  "date": "2026-12-26T20:34:07+05:45",
+  "message": "feat(wingovernor): update download page for v2.6.5"
 }
