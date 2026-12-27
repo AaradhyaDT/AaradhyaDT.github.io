@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.61",
-    date: "2026-12-26",
-    sha: "d5dbb960d9430365924f13a3ee43cec8d397dbf1",
-    title: "update download page for v2.6.6",
+    date: "2026-12-27",
+    sha: "ca27c0fbd41423231378c8bdb4cfcfab79f9db60",
+    title: "update download page for v2.6.7",
     highlights: []
   },
   {
