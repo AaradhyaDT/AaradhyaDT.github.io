@@ -262,6 +262,13 @@ const SEARCH_STATIC_INDEX = {
   },
   {
     "type": "achievement",
+    "title": "HackerRank Orchestrate — February 2027 Edition",
+    "meta": "HackerRank · Feb 2027",
+    "href": "achievements.html#achv-39",
+    "text": "hackerrank hackerrank orchestrate — february 2027 edition participant badge for hackerrank orchestrate february 2027 (6 feb 2027, 6:00 pm ist / 6:15 pm npt). feb 2027"
+  },
+  {
+    "type": "achievement",
     "title": "KEC Music Club — Performer",
     "meta": "KEC Music Club · 2023–2026",
     "href": "achievements.html#achv-27",

@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.62",
+    version: "v60.63",
     date: "2026-12-29",
     sha: "1bff5487302f99ea6232c0beb4162a99800df2ad",
     title: "sync animated project logos and resize navbar crest",
