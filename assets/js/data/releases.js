@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.61",
+    version: "v60.62",
     date: "2026-12-27",
     sha: "ca27c0fbd41423231378c8bdb4cfcfab79f9db60",
     title: "update download page for v2.6.7",

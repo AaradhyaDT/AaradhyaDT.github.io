@@ -1,5 +1,5 @@
 /* ============================================================
-   MODULE: shortcuts.js — aaradhyadt.github.io (v60.61)
+   MODULE: shortcuts.js — aaradhyadt.github.io (v60.62)
    Keyboard shortcuts cheat sheet HUD modal & navigation bindings.
    ============================================================ */
 
