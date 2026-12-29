@@ -9,8 +9,8 @@ const SITE_RELEASES = [
   {
     version: "v60.63",
     date: "2026-12-29",
-    sha: "1bff5487302f99ea6232c0beb4162a99800df2ad",
-    title: "sync animated project logos and resize navbar crest",
+    sha: "471ec078ae68209d4555c10e4e3e8cffeefe4e58",
+    title: "add HackerRank Orchestrate Feb 2027 participant badge",
     highlights: []
   },
   {
