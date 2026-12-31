@@ -8,9 +8,9 @@
 const SITE_RELEASES = [
   {
     version: "v60.64",
-    date: "2026-12-29",
-    sha: "471ec078ae68209d4555c10e4e3e8cffeefe4e58",
-    title: "add HackerRank Orchestrate Feb 2027 participant badge",
+    date: "2026-12-31",
+    sha: "4a56af49750643ca8084f6e90338878a3aa80538",
+    title: "update landing page for v2.7.0 release",
     highlights: []
   },
   {
