@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE_RELEASES = [
   {
-    version: "v60.63",
+    version: "v60.64",
     date: "2026-12-29",
     sha: "471ec078ae68209d4555c10e4e3e8cffeefe4e58",
     title: "add HackerRank Orchestrate Feb 2027 participant badge",

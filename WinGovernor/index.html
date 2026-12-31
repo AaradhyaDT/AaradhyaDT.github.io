@@ -271,7 +271,7 @@
             </section>
 
             <section class="card" id="install" aria-labelledby="install-heading">
-                <h2 id="install-heading">Windows desktop app (latest stable: v2.6.7)</h2>
+                <h2 id="install-heading">Windows desktop app (latest stable: v2.7.0)</h2>
                 <p>For x64 and x86 PCs running Windows 10 version 1607 or later, or Windows 11 (built on .NET 10 LTS). To install or update to the latest stable release, open an administrator PowerShell window (64-bit PowerShell on 64-bit Windows), then paste this command.</p>
                 <div class="cmd-box">
                     <code id="install-command">irm https://raw.githubusercontent.com/Aaradhya-Dev-Tamrakar/WinGovernor/main/install.ps1 | iex</code>
@@ -283,7 +283,7 @@
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe">Download WinGovernor-x86.exe (x86)</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest/download/WinGovernor-x86.exe.sha256">x86 SHA-256</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/blob/main/install.ps1">Inspect install.ps1</a>
-                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest">Release notes (v2.6.7)</a>
+                    <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases/latest">Release notes (v2.7.0)</a>
                     <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor/releases">All releases</a>
                 </div>
 
@@ -306,8 +306,8 @@
                         <li><strong>Direct install:</strong> Run <code>.\WinGovernor.exe --install</code> from an elevated PowerShell prompt to install or update directly into <code>%ProgramFiles%\WinGovernor</code>.</li>
                         <li><strong>Portable mode:</strong> Run <code>.\WinGovernor.exe --portable</code> to launch without installing to Program Files or registering in Installed apps.</li>
                     </ul>
-                    <p>In PowerShell, verify either download with <code>(Get-FileHash .\WinGovernor.exe -Algorithm SHA256).Hash</code> (or <code>.\WinGovernor-x86.exe</code>).</p>
-                    <p>Releases are not signed yet, so Windows may warn you about an unknown publisher. See the <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor#code-signing-policy">code signing policy</a>.</p>
+                    <p>In PowerShell, verify either download with <code>(Get-FileHash .\WinGovernor.exe -Algorithm SHA256).Hash</code> (or <code>.\WinGovernor-x86.exe</code>) against its matching <code>.sha256</code> file before launching.</p>
+                    <p>Releases are not signed yet, so SmartScreen may warn you about an unknown publisher. Always verify the SHA-256 checksum first, then choose <strong>More info → Run anyway</strong>. See the <a href="https://github.com/Aaradhya-Dev-Tamrakar/WinGovernor#code-signing-policy">code signing policy</a>.</p>
                 </details>
             </section>
 
@@ -321,16 +321,16 @@
                     <p>Game, Work/Dev, Study, Online Call, and Idle each pause selected background services and calm bloat agents. Paused services restart on toggle off, exit, update, or crash recovery.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Tweaks you can undo</h2>
-                    <p>Each Windows tweak has its own switch, and you see only the ones that apply to your PC. WinGovernor saves your original value first, so Revert restores your exact prior state.</p>
+                    <h2>Startup Orchestration and Tweaks</h2>
+                    <p>Inventory startup entries with a review gate, snapshots, and on-demand dependency launch. Each Windows tweak saves its original value first, so Revert restores your exact prior state.</p>
                 </article>
                 <article class="tier-card">
-                    <h2>Storage View and Unified Settings</h2>
-                    <p>Inspect disk usage and folder sizes in a read-only Storage View without deleting files, and manage preferences, exclusions, and update channels from one Unified Settings screen.</p>
+                    <h2>Storage Cleaner and Unified Settings</h2>
+                    <p>Run read-only-by-default scans with Python environment and duplicate-build analyzers, reviewed cleanup manifests, confirmed quarantine with rollback/restore, and an optional off-by-default BYOK AI advisor. Manage preferences, exclusions, and update channels from one Unified Settings screen.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Hung log and updates</h2>
-                    <p>Logs unresponsive windows locally, automatically installs verified Stable releases while idle in the tray on managed installs (manual title-bar update always available), lets you switch between Stable and Insider directly in Settings, and installs safely under administrator-protected <code>%ProgramFiles%\WinGovernor</code>.</p>
+                    <p>Logs unresponsive windows locally, performs architecture-matched x64/x86 SHA-256 verification for idle Stable updates on managed installs (manual title-bar update always available), lets you switch between Stable and Insider directly in Settings, and installs safely under administrator-protected <code>%ProgramFiles%\WinGovernor</code>.</p>
                 </article>
                 <article class="tier-card">
                     <h2>Diagnostics CLI and MCP</h2>
